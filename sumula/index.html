@@ -314,9 +314,9 @@ const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
 function badge(t, size){
   const T = TEAMS[t], cls = "crest" + (size ? " " + size : "");
-  if(T.e && !badge.miss[t]) return `<span class="${cls}"><img src="escudos/${T.e}" alt="${esc(T.n)}" loading="lazy" data-crest="${t}"></span>`;
+  if(T.e && !badge.miss[t]) return `<span class="${cls}"><img src="escudos/${T.e}" alt="" loading="lazy" data-crest="${t}"></span>`;
   const ink = T.c1 === "#FFFFFF" && T.c2 === "#FFFFFF" ? "#E30613" : T.c2;
-  return `<span class="${cls} mono" style="background:${T.c1};color:${ink};border-color:${ink}" aria-label="${esc(T.n)}">${T.s}</span>`;
+  return `<span class="${cls} mono" style="background:${T.c1};color:${ink};border-color:${ink}" aria-hidden="true">${T.s}</span>`;
 }
 badge.miss = {};
 /* se um arquivo de escudo faltar, troca pelas iniciais */
@@ -383,7 +383,7 @@ function renderOnb(edit){
   $("#startBtn").textContent = edit ? "Salvar" : "Começar";
   $("#cancelOnb").style.display = edit ? "" : "none";
   $("#cancelOnb").onclick = () => $("#onb").classList.remove("show");
-  $("#teamsGrid").innerHTML = Object.keys(TEAMS).map(k => `<button data-team="${k}" class="${pickTeam === k ? "on" : ""}">${badge(k, "sm")}<span>${TEAMS[k].n}</span></button>`).join("");
+  $("#teamsGrid").innerHTML = Object.keys(TEAMS).map(k => `<button data-team="${k}" class="${pickTeam === k ? "on" : ""}">${badge(k)}<span>${TEAMS[k].n}</span></button>`).join("");
   $("#teamsGrid").querySelectorAll("button").forEach(b => b.onclick = () => {
     pickTeam = b.dataset.team;
     $("#teamsGrid").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
