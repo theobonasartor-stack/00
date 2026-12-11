@@ -1,4 +1,4 @@
-# Súmula · protótipo
+# Golbook · protótipo
 
 Protótipo de app estilo Letterboxd para futebol: nota de 1 a 10 para cada jogo, observações, etiquetas, "eu estava lá", listas, quatro jogos favoritos, página do jogo com a nota da galera e card para os stories.
 

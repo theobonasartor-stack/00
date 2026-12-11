@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1013">
-<title>Súmula · protótipo</title>
-<meta name="claude:search" content="Protótipo de app de diário de futebol no estilo Letterboxd: o torcedor dá nota de 1 a 10 aos jogos que viu, escreve observações, marca se estava no estádio e gera um card para os stories. Tem escudos dos clubes, página de cada jogo com a nota da galera, listas de jogos, quatro jogos favoritos e estatísticas do torcedor. Visual escuro com destaque verde-limão.">
+<title>Golbook · protótipo</title>
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd: o torcedor dá nota de 1 a 10 aos jogos que viu, escreve observações, marca se estava no estádio e gera um card para os stories. Tem escudos dos clubes, página de cada jogo com a nota da galera, listas de jogos, quatro jogos favoritos e estatísticas do torcedor. Visual escuro com destaque verde-limão.">
 <style>
 :root{
   color-scheme:dark;
@@ -175,7 +175,7 @@ button.card.row{width:100%;text-align:left}
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><div class="logo">S<b>Ú</b>MULA</div><span class="proto">protótipo</span></div>
+    <div class="brand"><div class="logo">G<b>O</b>LBOOK</div><span class="proto">protótipo</span></div>
     <div class="sub" id="greeting">O diário do torcedor</div>
   </header>
   <main id="view"></main>
@@ -193,7 +193,7 @@ button.card.row{width:100%;text-align:left}
 <div class="toast" id="toast" role="status"></div>
 
 <div class="onb" id="onb"><div class="in">
-  <div class="logo">S<b>Ú</b>MULA</div>
+  <div class="logo">G<b>O</b>LBOOK</div>
   <h1>Todo jogo que você viu, num lugar só.</h1>
   <p>Dê nota em um toque, conte como foi, monte listas e poste o card nos stories.</p>
   <div class="field"><label for="uname">Seu nome de usuário</label><input type="text" id="uname" maxlength="20" placeholder="ex.: theo.tigre" autocomplete="off"></div>
@@ -505,9 +505,9 @@ function viewJogo(id){
       ${m.stadium ? `<div class="where">${esc(m.stadium)}</div>` : ""}
       ${m.note ? `<div class="mnote">${esc(m.note)}</div>` : ""}
     </div>
-    <h2>Sua súmula</h2>`;
+    <h2>Seu registro</h2>`;
   if(lg) html += entryCard(Object.assign({m}, lg), false);
-  else html += `<div class="card"><div class="rate-row" id="quick" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div><div class="hint">Toque numa nota para assinar a súmula deste jogo.</div></div>`;
+  else html += `<div class="card"><div class="rate-row" id="quick" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div><div class="hint">Toque numa nota para registrar este jogo.</div></div>`;
   html += `<h2>Nota da galera</h2><div class="card crowd"><div class="avg"><div class="n">${fmt1(cr.avg)}</div><div class="l">${cr.total.toLocaleString("pt-BR")} notas</div></div>${bars(cr.counts, lg ? lg.nota : 0)}</div><p class="fine">Notas da galera são números de exemplo do protótipo.${lg ? " A barra verde é a sua." : ""}</p>`;
   const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
   html += `<h2>O que os amigos disseram</h2>` + (fr.length ? `<div class="list">${fr.map(([f, i]) => feedCard(f, i)).join("")}</div>` : `<div class="card empty">Ninguém que você segue registrou este jogo ainda.</div>`);
@@ -676,7 +676,7 @@ function openLog(id){
     <div class="field"><span class="lab">Onde você assistiu</span><div class="seg" id="sOnde">${Object.keys(ONDE).map(k => `<button data-o="${k}" class="${cur.onde === k ? "on" : ""}">${ONDE[k]}</button>`).join("")}</div></div>
     <div class="field"><span class="lab">Etiquetas</span><div class="tagset" id="sTags">${TAGS.map(t => `<button data-t="${esc(t)}" class="${cur.tags.includes(t) ? "on" : ""}" aria-pressed="${cur.tags.includes(t)}">${esc(t)}</button>`).join("")}</div></div>
     <div class="field"><label for="sCraque">Craque do jogo (opcional)</label><input type="text" id="sCraque" maxlength="40" value="${esc(cur.craque)}" placeholder="Nome do jogador"></div>
-    <div class="field"><label for="sTxt">Observações (opcional)</label><textarea id="sTxt" maxlength="280" placeholder="Como foi o jogo? Escreva como se fosse o árbitro preenchendo a súmula.">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
+    <div class="field"><label for="sTxt">Observações (opcional)</label><textarea id="sTxt" maxlength="280" placeholder="Como foi o jogo?">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
     <div class="actions"><button class="btn" id="sSave">Salvar</button><button class="btn primary" id="sCard">Salvar e gerar card</button></div>
     ${prev ? `<button class="btn ghost block" id="sDel" style="margin-top:10px;color:var(--danger)">Apagar registro</button>` : ""}
   `);
@@ -741,7 +741,7 @@ async function renderCard(id){
   const fav = isMine(m) ? u.team : m.h;
   ctx.fillStyle = teamTint(TEAMS[fav]); ctx.fillRect(0, 0, 1080, 18);
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  ctx.fillStyle = "#f3f4f6"; ctx.font = F(800, 60); ctx.fillText("SÚMULA", 90, 170);
+  ctx.fillStyle = "#f3f4f6"; ctx.font = F(800, 60); ctx.fillText("GOLBOOK", 90, 170);
   ctx.fillStyle = "#9aa3af"; ctx.font = F(500, 40);
   const head = `${compOf(m)} · ${fdate(m)}`; let hs = 40; while(ctx.measureText(head).width > 900 && hs > 28){ hs -= 2; ctx.font = F(500, hs); } ctx.fillText(head, 90, 240);
   // placar
@@ -783,7 +783,7 @@ async function renderCard(id){
   if(l.craque){ ctx.fillStyle = "#9aa3af"; ctx.font = F(600, 42); ctx.fillText(`Craque do jogo: ${l.craque}`, 90, Math.min(y + 10, 1740)); }
   ctx.fillStyle = "#2a2f38"; ctx.fillRect(90, 1790, 900, 2);
   ctx.fillStyle = "#f3f4f6"; ctx.font = F(700, 40); ctx.fillText(`@${u.name}`, 90, 1855);
-  ctx.textAlign = "right"; ctx.fillStyle = "#9aa3af"; ctx.font = F(500, 36); ctx.fillText("assinado na Súmula", 990, 1855);
+  ctx.textAlign = "right"; ctx.fillStyle = "#9aa3af"; ctx.font = F(500, 36); ctx.fillText("registrado no Golbook", 990, 1855);
   return c;
 }
 async function openCard(id){
@@ -793,7 +793,7 @@ async function openCard(id){
   const c = await renderCard(id);
   const cv = $("#cv"); if(!cv) return;
   cv.innerHTML = ""; cv.appendChild(c);
-  const fname = `sumula-${id}.png`;
+  const fname = `golbook-${id}.png`;
   const download = () => c.toBlob(async blob => {
     try{
       const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
@@ -806,7 +806,7 @@ async function openCard(id){
     c.toBlob(async blob => {
       try{
         const file = new File([blob], fname, {type:"image/png"});
-        if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Minha súmula"}); }
+        if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Meu Golbook"}); }
         else download();
       }catch(e){ if(e && e.name !== "AbortError") download(); }
     }, "image/png");
