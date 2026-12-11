@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1013">
+<title>Súmula · protótipo</title>
+<meta name="claude:search" content="Protótipo de app de diário de futebol no estilo Letterboxd: o torcedor dá nota de 1 a 10 aos jogos que viu, escreve observações, marca se estava no estádio e gera um card para os stories. Tem escudos dos clubes, página de cada jogo com a nota da galera, listas de jogos, quatro jogos favoritos e estatísticas do torcedor. Visual escuro com destaque verde-limão.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0e1013; --panel:#171a1f; --panel2:#1f232a; --line:#2a2f38;
+  --text:#f3f4f6; --muted:#9aa3af; --accent:#b8f35a; --accent-ink:#13200a;
+  --danger:#ff6b6b; --radius:16px; --plate:#f1f2f4;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{font:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px;position:relative}
+header.top{position:sticky;top:0;z-index:5;background:rgba(14,16,19,.92);backdrop-filter:blur(10px);padding:calc(14px + env(safe-area-inset-top)) 18px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.12em;font-size:18px}
+.logo b{color:var(--accent)}
+.proto{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+main{padding:16px 16px 8px}
+h2{font-size:15px;color:var(--muted);font-weight:600;margin:24px 4px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.hero{background:linear-gradient(160deg,#1c2230,#14171c);border:1px solid #33405a}
+.comp{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:14px 0 6px}
+.team{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:600}
+.score{font-size:32px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+
+/* escudos */
+.crest{width:48px;height:48px;border-radius:50%;background:var(--plate);display:grid;place-items:center;flex:none;box-shadow:0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.35)}
+.crest img{width:74%;height:74%;object-fit:contain;display:block}
+.crest.sm{width:34px;height:34px}
+.crest.xs{width:28px;height:28px}
+.crest.lg{width:84px;height:84px}
+.crest.mono{border:3px solid;font-weight:800;font-size:13px;letter-spacing:.02em}
+.crest.sm.mono,.crest.xs.mono{border-width:2px;font-size:10px}
+.crest.lg.mono{font-size:20px}
+
+.rate-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:12px}
+.rate-row button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:15px;padding:0}
+.rate-row button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.row .teams{flex:1;display:flex;flex-direction:column;gap:6px}
+.row .line{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.row .line span.g{margin-left:auto;font-weight:800;font-size:17px}
+.row .num{font-weight:800;color:var(--muted);width:20px;text-align:center;flex:none}
+.pill{font-size:13px;padding:4px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.done{background:rgba(184,243,90,.12);border-color:rgba(184,243,90,.4);color:var(--accent)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(14,16,19,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{background:none;border:0;padding:12px 0 14px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs svg{width:22px;height:22px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:14px}
+.stat .n{font-size:28px;font-weight:800}
+.stat .l{font-size:13px;color:var(--muted);margin-top:2px}
+.stat.accent .n{color:var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:28px 14px;font-size:14px;line-height:1.45}
+.entry{padding:12px 14px}
+.entry .top{display:flex;align-items:center;gap:10px}
+.entry .nota{margin-left:auto;font-weight:800;font-size:20px;color:var(--accent)}
+.entry .txt{margin-top:8px;font-size:15px;line-height:1.45}
+.entry .meta{margin-top:8px;font-size:13px;color:var(--muted);display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
+.entry .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;color:#cfe9a8;background:rgba(184,243,90,.06);border:1px solid rgba(184,243,90,.22);border-radius:99px;padding:3px 9px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px 14px;font-weight:600;font-size:14px;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.block{width:100%}
+.btn.ghost{background:none}
+.btn.danger{color:var(--danger);border-color:rgba(255,107,107,.4);background:none}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:13px;border:1px solid var(--line);flex:none}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--panel);border-radius:22px 22px 0 0;border:1px solid var(--line);padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;max-height:92vh;overflow:auto}
+.sheet.show{transform:none;visibility:visible;transition:transform .22s ease}
+.x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:14px;color:var(--muted)}
+.sheet .comp{padding-right:46px}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h3{margin:4px 0 2px;font-size:18px;padding-right:46px}
+.field{margin-top:16px}
+.field label,.field .lab{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:600;font-size:14px;min-height:44px}
+.seg button.on{border-color:var(--accent);color:var(--accent);background:rgba(184,243,90,.08)}
+input[type=text],input[type=search],textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font-size:16px;outline:none}
+input[type=text]:focus,input[type=search]:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:92px;resize:vertical}
+.count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.sheet .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-12px);opacity:0;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:11px 18px;border-radius:99px;z-index:30;transition:.2s;pointer-events:none;font-size:14px;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* onboarding */
+.onb{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:none}
+.onb.show{display:block}
+.onb .in{max-width:480px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 20px 40px}
+.onb h1{font-size:32px;line-height:1.08;margin:18px 0 10px}
+.onb p{color:var(--muted);margin:0 0 18px;line-height:1.45}
+.teams-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+.teams-grid button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.teams-grid button.on{border-color:var(--accent);background:rgba(184,243,90,.08)}
+/* card modal */
+.cardwrap{text-align:center}
+.cardwrap canvas{width:100%;max-width:300px;border-radius:16px;border:1px solid var(--line);display:block;margin:6px auto 14px}
+.note{font-size:13px;color:var(--muted);line-height:1.4;margin-top:10px;text-align:center}
+.fine{font-size:13px;color:var(--muted);margin:8px 4px 0}
+.banner{background:rgba(184,243,90,.08);border:1px dashed rgba(184,243,90,.35);color:#cfe9a8;font-size:13px;border-radius:12px;padding:9px 12px;line-height:1.4}
+.feed-item .top{display:flex;align-items:center;gap:10px;font-size:14px}
+.feed-item .top .who{font-weight:700}
+.feed-item .top .when{color:var(--muted);font-size:13px;margin-left:auto}
+.feed-item .m{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;width:100%;background:none;border:0;padding:0;text-align:left}
+.feed-item .m .n{margin-left:auto;color:var(--accent);font-weight:800;font-size:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--muted);min-height:40px}
+.chips button.on{border-color:var(--accent);color:var(--accent);background:rgba(184,243,90,.08)}
+.tagset{display:flex;flex-wrap:wrap;gap:8px}
+.tagset button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:9px 13px;font-size:14px;font-weight:600;color:var(--muted);min-height:40px}
+.tagset button.on{border-color:var(--accent);color:var(--accent);background:rgba(184,243,90,.08)}
+#view > .row,#lista .row{margin-bottom:10px}
+button.card.row{width:100%;text-align:left}
+.group{font-size:13px;color:var(--muted);margin:18px 4px 8px;font-weight:600}
+.row .when{font-size:13px;color:var(--muted);margin-top:2px}
+.like{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0;display:flex;align-items:center;gap:6px;min-height:40px}
+.like.on{color:var(--accent)}
+.search{margin:2px 0 4px}
+/* página do jogo */
+.back{background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;padding:6px 4px 12px;min-height:44px}
+.mhero{padding:16px 14px 18px;background:#171a1f;background:linear-gradient(100deg,color-mix(in srgb,var(--ch) 30%,#171a1f) 0%,#171a1f 42%,#171a1f 58%,color-mix(in srgb,var(--ca) 30%,#171a1f) 100%)}
+.mhero .score{font-size:42px}
+.mhero .where{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.mhero .mnote{margin-top:12px;font-size:14px;line-height:1.45;color:#d6dae0;text-align:center}
+.crowd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end}
+.crowd .avg .n{font-size:44px;font-weight:800;line-height:1;color:var(--accent)}
+.crowd .avg .l{font-size:13px;color:var(--muted);margin-top:6px}
+.bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;height:92px;align-items:end}
+.bars .b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.bars i{display:block;width:100%;background:#3a414d;border-radius:4px 4px 0 0}
+.bars i.me{background:var(--accent)}
+.bars span{font-size:12px;color:var(--muted)}
+/* listas */
+.lcard{width:100%;text-align:left;display:flex;flex-direction:column;gap:10px}
+.stk{display:flex;align-items:center;padding-left:8px}
+.stk .crest{margin-left:-8px;border:2px solid var(--panel)}
+.lt{font-weight:700;font-size:16px}
+.lm{font-size:13px;color:var(--muted)}
+.ldesc{color:#d6dae0;font-size:15px;line-height:1.45;margin:6px 0 0}
+.rm{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;color:var(--muted);flex:none}
+.pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-top:8px}
+.pick .on{margin-left:auto;color:var(--accent);font-weight:700}
+/* perfil */
+.prof{display:flex;align-items:center;gap:14px}
+.prof .who{font-size:20px;font-weight:800}
+.prof .tm{color:var(--muted);font-size:14px;margin-top:2px}
+.prof .btn{margin-left:auto}
+.favs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fav{aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px}
+.fav.empty-slot{border-style:dashed;color:var(--muted);font-size:26px;background:none}
+.fav .sc{font-weight:800;font-size:15px}
+.fav .yr{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">S<b>Ú</b>MULA</div><span class="proto">protótipo</span></div>
+    <div class="sub" id="greeting">O diário do torcedor</div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button data-tab="jogos" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.2 3.6h-3.6L9 9.2z"/></svg>Jogos</button>
+  <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg>Amigos</button>
+  <button data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path d="M13 7h8M13 16h8"/></svg>Listas</button>
+  <button data-tab="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Diário</button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="onb" id="onb"><div class="in">
+  <div class="logo">S<b>Ú</b>MULA</div>
+  <h1>Todo jogo que você viu, num lugar só.</h1>
+  <p>Dê nota em um toque, conte como foi, monte listas e poste o card nos stories.</p>
+  <div class="field"><label for="uname">Seu nome de usuário</label><input type="text" id="uname" maxlength="20" placeholder="ex.: theo.tigre" autocomplete="off"></div>
+  <div class="field"><span class="lab">Seu time do coração</span></div>
+  <div class="teams-grid" id="teamsGrid"></div>
+  <button class="btn primary block" id="startBtn">Começar</button>
+  <button class="btn ghost block" id="cancelOnb" style="margin-top:10px;display:none">Cancelar</button>
+  <p class="note">Protótipo com placares reais da temporada 2026 e finais históricas. Tudo o que você registra fica salvo só neste aparelho.</p>
+</div></div>
+
+<script>
+{
+/* ---------- dados ---------- */
+/* e = arquivo do escudo em escudos/ (Wikimedia Commons). Sem arquivo, o app desenha as iniciais. */
+const TEAMS = {
+  cri:{n:"Criciúma", s:"CRI", c1:"#FFD200", c2:"#111111", e:"cri.png"},
+  ava:{n:"Avaí", s:"AVA", c1:"#0055A4", c2:"#FFFFFF", e:"ava.png"},
+  cha:{n:"Chapecoense", s:"CHA", c1:"#00843D", c2:"#FFFFFF", e:"cha.png"},
+  cam:{n:"Atlético-MG", s:"CAM", c1:"#111111", c2:"#FFFFFF", e:"cam.png"},
+  cap:{n:"Athletico-PR", s:"CAP", c1:"#C8102E", c2:"#111111", e:"cap.png"},
+  bah:{n:"Bahia", s:"BAH", c1:"#0057B8", c2:"#FFFFFF", e:"bah.png"},
+  bot:{n:"Botafogo", s:"BOT", c1:"#111111", c2:"#FFFFFF", e:"bot.png"},
+  rbb:{n:"Bragantino", s:"RBB", c1:"#FFFFFF", c2:"#D2001E", e:"rbb.png"},
+  cor:{n:"Corinthians", s:"COR", c1:"#111111", c2:"#FFFFFF", e:"cor.png"},
+  cfc:{n:"Coritiba", s:"CFC", c1:"#00544D", c2:"#FFFFFF", e:"cfc.png"},
+  cru:{n:"Cruzeiro", s:"CRU", c1:"#0033A0", c2:"#FFFFFF", e:"cru.png"},
+  fla:{n:"Flamengo", s:"FLA", c1:"#C52613", c2:"#111111", e:"fla.png"},
+  flu:{n:"Fluminense", s:"FLU", c1:"#7A0019", c2:"#FFFFFF", e:"flu.png"},
+  for:{n:"Fortaleza", s:"FOR", c1:"#00428E", c2:"#FFFFFF", e:"for.png"},
+  gre:{n:"Grêmio", s:"GRE", c1:"#0D80BF", c2:"#111111", e:"gre.png"},
+  int:{n:"Internacional", s:"INT", c1:"#E5050F", c2:"#FFFFFF", e:"int.png"},
+  mir:{n:"Mirassol", s:"MIR", c1:"#FFD100", c2:"#00843D", e:"mir.png"},
+  nov:{n:"Novorizontino", s:"NOV", c1:"#FFD200", c2:"#111111", e:"nov.png"},
+  pal:{n:"Palmeiras", s:"PAL", c1:"#006437", c2:"#FFFFFF", e:"pal.png"},
+  rem:{n:"Remo", s:"REM", c1:"#002B7F", c2:"#FFFFFF", e:"rem.png"},
+  san:{n:"Santos", s:"SAN", c1:"#FFFFFF", c2:"#111111", e:"san.png"},
+  sao:{n:"São Paulo", s:"SAO", c1:"#FFFFFF", c2:"#E30613", e:"sao.png"},
+  vas:{n:"Vasco", s:"VAS", c1:"#111111", c2:"#FFFFFF", e:"vas.png"},
+  vit:{n:"Vitória", s:"VIT", c1:"#E30613", c2:"#111111", e:"vit.png"}
+};
+/* Jogos reais da temporada 2026, conferidos em notícias (dez. 2026), e finais históricas */
+const COMPS = {
+  cdb:"Copa do Brasil · Final",
+  br38:"Brasileirão · 38ª rodada",
+  bpo:"Série B · Playoff de acesso",
+  b38:"Série B · 38ª rodada",
+  b30:"Série B · 30ª rodada",
+  cl:"Clássicos"
+};
+const MATCHES = [
+  {id:"cdb-final", c:"cdb", h:"gre", a:"pal", gh:1, ga:2, date:"2026-12-06", stadium:"Mané Garrincha"},
+  {id:"br38-fla-cha", c:"br38", h:"fla", a:"cha", gh:0, ga:0, date:"2026-12-02", stadium:""},
+  {id:"br38-pal-cfc", c:"br38", h:"pal", a:"cfc", gh:1, ga:1, date:"2026-12-02", stadium:"Nubank Parque"},
+  {id:"br38-cru-int", c:"br38", h:"cru", a:"int", gh:3, ga:2, date:"2026-12-02", stadium:""},
+  {id:"br38-rbb-flu", c:"br38", h:"rbb", a:"flu", gh:2, ga:1, date:"2026-12-02", stadium:"Cícero de Souza Marques"},
+  {id:"br38-bah-cam", c:"br38", h:"bah", a:"cam", gh:2, ga:1, date:"2026-12-02", stadium:""},
+  {id:"br38-cap-sao", c:"br38", h:"cap", a:"sao", gh:1, ga:1, date:"2026-12-02", stadium:""},
+  {id:"br38-san-bot", c:"br38", h:"san", a:"bot", gh:4, ga:0, date:"2026-12-02", stadium:"Vila Belmiro"},
+  {id:"br38-vas-vit", c:"br38", h:"vas", a:"vit", gh:3, ga:0, date:"2026-12-02", stadium:""},
+  {id:"br38-gre-mir", c:"br38", h:"gre", a:"mir", gh:1, ga:0, date:"2026-12-02", stadium:""},
+  {id:"br38-rem-cor", c:"br38", h:"rem", a:"cor", gh:0, ga:3, date:"2026-12-02", stadium:""},
+  {id:"bpo-volta", c:"bpo", h:"for", a:"cri", gh:2, ga:0, date:"2026-11-28", stadium:"Arena Castelão"},
+  {id:"bpo-ida", c:"bpo", h:"cri", a:"for", gh:1, ga:0, date:"2026-11-22", stadium:"Heriberto Hülse"},
+  {id:"b38-cri-nov", c:"b38", h:"cri", a:"nov", gh:0, ga:1, date:"2026-11-14", stadium:"Heriberto Hülse", approx:true},
+  {id:"b30-cri-ava", c:"b30", h:"cri", a:"ava", gh:3, ga:0, date:"2026-09-27", stadium:"Heriberto Hülse"},
+  {id:"cl-lib25", c:"cl", lbl:"Libertadores 2025 · Final", h:"pal", a:"fla", gh:0, ga:1, date:"2025-11-29", stadium:"Monumental, Lima", note:"Gol de cabeça do Danilo no segundo tempo. Quarta Libertadores do Flamengo."},
+  {id:"cl-lib24", c:"cl", lbl:"Libertadores 2024 · Final", h:"cam", a:"bot", gh:1, ga:3, date:"2024-11-30", stadium:"Monumental, Buenos Aires", note:"Primeira Libertadores do Botafogo."},
+  {id:"cl-lib22", c:"cl", lbl:"Libertadores 2022 · Final", h:"fla", a:"cap", gh:1, ga:0, date:"2022-10-29", stadium:"Monumental, Guayaquil"},
+  {id:"cl-lib21", c:"cl", lbl:"Libertadores 2021 · Final", h:"pal", a:"fla", gh:2, ga:1, date:"2021-11-27", stadium:"Centenario, Montevidéu", note:"Decidida na prorrogação."},
+  {id:"cl-lib20", c:"cl", lbl:"Libertadores 2020 · Final", h:"pal", a:"san", gh:1, ga:0, date:"2021-01-30", stadium:"Maracanã", note:"A final da temporada 2020, jogada em janeiro de 2021."},
+  {id:"cl-lib06", c:"cl", lbl:"Libertadores 2006 · Final, volta", h:"int", a:"sao", gh:2, ga:2, date:"2006-08-16", stadium:"Beira-Rio", note:"O Inter tinha vencido a ida por 2 x 1 no Morumbi e ficou com a taça."},
+  {id:"cl-lib05", c:"cl", lbl:"Libertadores 2005 · Final, volta", h:"sao", a:"cap", gh:4, ga:0, date:"2005-07-14", stadium:"Morumbi", note:"Primeira final da Libertadores entre dois clubes brasileiros. A ida foi 1 x 1."},
+  {id:"cl-cdb91", c:"cl", lbl:"Copa do Brasil 1991 · Final, volta", h:"cri", a:"gre", gh:0, ga:0, date:"1991-06-02", stadium:"Heriberto Hülse", note:"Depois do 1 x 1 no Olímpico, o empate deu ao Criciúma o título pelo gol fora."}
+];
+/* Feed de exemplo. Novos itens vão sempre no fim: as curtidas salvas usam a posição. */
+const FEED = [
+  {who:"lucas.tigre", match:"bpo-ida", nota:9, onde:"estadio", txt:"Hülse cheio e gol do Marcelo Hermes. Saí do estádio achando que dava.", when:"22 nov.", d:"2026-11-22", likes:14},
+  {who:"ana.tricolor", match:"bpo-volta", nota:3, onde:"casa", txt:"Doeu. A vantagem da ida não segurou no Castelão.", when:"28 nov.", d:"2026-11-28", likes:6},
+  {who:"pedrinho.verdao", match:"cdb-final", nota:10, onde:"bar", txt:"Penta em Brasília. Sofri no final, mas valeu cada minuto.", when:"6 dez.", d:"2026-12-06", likes:31},
+  {who:"bia.peixe", match:"br38-san-bot", nota:9, onde:"estadio", txt:"Quatro a zero na Vila pra fechar o ano. Que noite.", when:"2 dez.", d:"2026-12-02", likes:12},
+  {who:"lucas.tigre", match:"cl-cdb91", nota:10, onde:"casa", txt:"Revi a reprise inteira de novo. O dia em que o Tigre parou o Brasil.", when:"3 dez.", d:"2026-12-03", likes:22, tags:["Título"]},
+  {who:"joao.galo", match:"cl-lib24", nota:4, onde:"bar", txt:"Ainda não consigo rever esse jogo inteiro.", when:"30 nov.", d:"2026-11-30", likes:8},
+  {who:"pedrinho.verdao", match:"cl-lib21", nota:10, onde:"casa", txt:"Prorrogação em Montevidéu. Até hoje lembro onde eu estava.", when:"27 nov.", d:"2026-11-27", likes:17, tags:["Título"]}
+];
+const SAMPLE_LISTS = [
+  {id:"x-hulse", who:"lucas.tigre", name:"Noites inesquecíveis no Hülse", desc:"Os jogos em casa que eu conto pros netos.", items:["cl-cdb91","bpo-ida","b30-cri-ava"]},
+  {id:"x-lib", who:"pedrinho.verdao", name:"Finais brasileiras da Libertadores", desc:"Quando a América foi decidida entre a gente.", items:["cl-lib05","cl-lib06","cl-lib20","cl-lib21","cl-lib22","cl-lib24","cl-lib25"]},
+  {id:"x-gol", who:"bia.peixe", name:"Goleadas de 2026", desc:"Três gols de diferença ou mais.", items:["br38-san-bot","br38-vas-vit","br38-rem-cor","b30-cri-ava"]}
+];
+const ONDE = {estadio:"Estádio", casa:"Em casa", bar:"No bar"};
+const TAGS = ["Virada","Golaço","Pênaltis","Clássico","Título","Chuva","Com a família","Primeira vez no estádio"];
+
+/* ---------- estado ---------- */
+const KEY = "resenha-proto-v2"; /* chave antiga mantida para não perder o que já foi salvo */
+let state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]};
+function load(){
+  try{ const s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){}
+  if(state.user && !TEAMS[state.user.team]) state.user = null;
+  if(!Array.isArray(state.lists)) state.lists = [];
+  if(!Array.isArray(state.favs) || state.favs.length !== 4) state.favs = [null,null,null,null];
+  if(!state.logs || typeof state.logs !== "object") state.logs = {};
+  if(!state.liked || typeof state.liked !== "object") state.liked = {};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+load();
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const M = id => MATCHES.find(m => m.id === id);
+const MES = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+const MESL = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const fdate = m => { const y = m.date.slice(0,4), mo = MES[+m.date.slice(5,7)-1]; return m.approx ? `${mo} ${y}` : `${+m.date.slice(8,10)} ${mo} ${y}`; };
+const compOf = m => m.lbl || COMPS[m.c];
+const isMine = m => m.h === state.user.team || m.a === state.user.team;
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+function badge(t, size){
+  const T = TEAMS[t], cls = "crest" + (size ? " " + size : "");
+  if(T.e && !badge.miss[t]) return `<span class="${cls}"><img src="escudos/${T.e}" alt="${esc(T.n)}" loading="lazy" data-crest="${t}"></span>`;
+  const ink = T.c1 === "#FFFFFF" && T.c2 === "#FFFFFF" ? "#E30613" : T.c2;
+  return `<span class="${cls} mono" style="background:${T.c1};color:${ink};border-color:${ink}" aria-label="${esc(T.n)}">${T.s}</span>`;
+}
+badge.miss = {};
+/* se um arquivo de escudo faltar, troca pelas iniciais */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if(img.tagName === "IMG" && img.dataset.crest){
+    const t = img.dataset.crest; badge.miss[t] = true;
+    const span = img.parentNode, T = TEAMS[t];
+    span.classList.add("mono"); span.style.background = T.c1; span.style.color = T.c2; span.style.borderColor = T.c2; span.textContent = T.s;
+  }
+}, true);
+const teamTint = T => [T.c1, T.c2].find(c => c !== "#FFFFFF" && c !== "#111111") || "#FFFFFF";
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 1800); }
+
+/* notas da galera: números de exemplo, sempre iguais para o mesmo jogo */
+function seeded(s){ let h = 2166136261; for(const ch of s){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function crowd(m){
+  const r = seeded(m.id);
+  const decisive = ["cdb","bpo","cl"].includes(m.c);
+  const mu = Math.max(3.5, Math.min(9, 5 + Math.min(m.gh + m.ga, 5) * .45 + (decisive ? 1.3 : 0) + (r() - .5)));
+  const n = Math.round((m.c === "cl" ? 900 : 120) + r() * 600);
+  const w = Array.from({length:10}, (_, i) => Math.exp(-(((i + 1 - mu) ** 2) / (2 * 1.9 ** 2))) * (.8 + r() * .4));
+  const sw = w.reduce((a, b) => a + b, 0);
+  const counts = w.map(x => Math.round(x / sw * n));
+  const mine = state.logs[m.id]; if(mine) counts[mine.nota - 1]++;
+  const total = counts.reduce((a, b) => a + b, 0);
+  const avg = counts.reduce((s, c, i) => s + c * (i + 1), 0) / total;
+  return {counts, total, avg};
+}
+const fmt1 = x => x.toFixed(1).replace(".", ",");
+function bars(counts, me){
+  const mx = Math.max(...counts, 1);
+  return `<div class="bars" role="img" aria-label="Distribuição das notas de 1 a 10">${counts.map((v, i) => `<div class="b"><i class="${me === i + 1 ? "me" : ""}" style="height:${Math.max(3, v / mx * 100)}%"></i><span>${i + 1}</span></div>`).join("")}</div>`;
+}
+
+/* ---------- navegação ---------- */
+let tab = "jogos", stack = [], ys = [];
+function go(t){ tab = t; stack = []; ys = []; render(); window.scrollTo(0, 0); }
+function push(v){ ys.push(window.scrollY); stack.push(v); render(); window.scrollTo(0, 0); }
+function back(){ stack.pop(); const y = ys.pop() || 0; render(); window.scrollTo(0, y); }
+function render(){
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if(state.user) $("#greeting").textContent = `@${state.user.name} · ${TEAMS[state.user.team].n}`;
+  const top = stack[stack.length - 1];
+  if(top) (top.k === "jogo" ? viewJogo : viewLista)(top.id);
+  else ({jogos:viewJogos, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
+}
+$$("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.tab));
+function bindCommon(){
+  $$("[data-open]").forEach(b => b.onclick = () => push({k:"jogo", id:b.dataset.open}));
+  $$("[data-list]").forEach(b => b.onclick = () => push({k:"lista", id:b.dataset.list}));
+  $$("[data-edit]").forEach(b => b.onclick = () => openLog(b.dataset.edit));
+  $$("[data-card]").forEach(b => b.onclick = () => openCard(b.dataset.card));
+  $$("[data-like]").forEach(b => b.onclick = () => { const i = b.dataset.like; state.liked[i] = !state.liked[i]; save(); const s = window.scrollY; render(); window.scrollTo(0, s); });
+  const bk = $("#back"); if(bk) bk.onclick = back;
+}
+
+/* ---------- onboarding ---------- */
+let pickTeam = null;
+function renderOnb(edit){
+  pickTeam = edit && state.user ? state.user.team : null;
+  $("#uname").value = edit && state.user ? state.user.name : "";
+  $("#startBtn").textContent = edit ? "Salvar" : "Começar";
+  $("#cancelOnb").style.display = edit ? "" : "none";
+  $("#cancelOnb").onclick = () => $("#onb").classList.remove("show");
+  $("#teamsGrid").innerHTML = Object.keys(TEAMS).map(k => `<button data-team="${k}" class="${pickTeam === k ? "on" : ""}">${badge(k, "sm")}<span>${TEAMS[k].n}</span></button>`).join("");
+  $("#teamsGrid").querySelectorAll("button").forEach(b => b.onclick = () => {
+    pickTeam = b.dataset.team;
+    $("#teamsGrid").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+  $("#startBtn").onclick = () => {
+    const name = $("#uname").value.trim().replace(/\s+/g, ".").toLowerCase() || "torcedor";
+    if(!pickTeam){ toast("Escolha seu time"); return; }
+    state.user = {name, team: pickTeam}; save();
+    $("#onb").classList.remove("show"); go(edit ? "diario" : "jogos");
+  };
+  $("#onb").classList.add("show"); $("#onb").scrollTo(0, 0);
+}
+
+/* ---------- peças ---------- */
+function matchRow(m, i){
+  const lg = state.logs[m.id];
+  return `<button class="card row" data-open="${m.id}">
+      ${i ? `<span class="num">${i}</span>` : ""}
+      <div class="teams">
+        <div class="line">${badge(m.h, "sm")}${TEAMS[m.h].n}<span class="g">${m.gh}</span></div>
+        <div class="line">${badge(m.a, "sm")}${TEAMS[m.a].n}<span class="g">${m.ga}</span></div>
+        <div class="when">${m.c === "cl" ? esc(m.lbl) + " · " : ""}${fdate(m)}${m.stadium ? " · " + esc(m.stadium) : ""}</div>
+      </div>
+      <span class="pill ${lg ? "done" : ""}">${lg ? "Nota " + lg.nota : "Dar nota"}</span>
+    </button>`;
+}
+function entryCard(l, withMatch){
+  const m = l.m;
+  return `<div class="card entry">
+      ${withMatch ? `<button class="top" data-open="${m.id}" style="width:100%;background:none;border:0;padding:0;text-align:left">${badge(m.h, "sm")}<span style="font-weight:700">${TEAMS[m.h].s} ${m.gh} x ${m.ga} ${TEAMS[m.a].s}</span>${badge(m.a, "sm")}<span class="nota">${l.nota}</span></button>`
+        : `<div class="top"><span style="font-weight:700">Sua nota</span><span class="nota">${l.nota}</span></div>`}
+      ${l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
+      <div class="meta"><span class="pill ${l.onde === "estadio" ? "done" : ""}">${l.onde === "estadio" ? "Eu estava lá" : ONDE[l.onde]}</span>${(l.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}${withMatch ? `<span>${esc(compOf(m))} · ${fdate(m)}</span>` : ""}</div>
+      <div class="actions"><button class="btn" data-edit="${m.id}">Editar</button><button class="btn primary" data-card="${m.id}">Gerar card</button></div>
+    </div>`;
+}
+function feedCard(f, i){
+  const m = M(f.match), liked = !!state.liked[i];
+  return `<div class="card feed-item">
+      <div class="top"><div class="avatar">${esc(f.who[0].toUpperCase())}</div><span class="who">@${esc(f.who)}</span><span class="when">${f.when}</span></div>
+      <button class="m" data-open="${m.id}">${badge(m.h, "xs")}${TEAMS[m.h].s} ${m.gh} x ${m.ga} ${TEAMS[m.a].s}${badge(m.a, "xs")}<span class="n">${f.nota}</span></button>
+      <div class="entry" style="padding:0"><div class="txt">${esc(f.txt)}</div>
+      <div class="meta"><span class="pill ${f.onde === "estadio" ? "done" : ""}">${f.onde === "estadio" ? "Eu estava lá" : ONDE[f.onde]}</span>${(f.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+      <button class="like ${liked ? "on" : ""}" data-like="${i}" aria-pressed="${liked}">♥ ${f.likes + (liked ? 1 : 0)}</button></div></div>
+    </div>`;
+}
+const allLists = () => state.lists.map(l => Object.assign({mine:true}, l)).concat(SAMPLE_LISTS);
+function crestStack(items){
+  const seen = [];
+  items.map(M).filter(Boolean).forEach(m => [m.h, m.a].forEach(t => { if(!seen.includes(t)) seen.push(t); }));
+  return seen.slice(0, 8).map(t => badge(t, "sm")).join("");
+}
+function listCard(l){
+  return `<button class="card lcard" data-list="${l.id}">
+      ${l.items.length ? `<div class="stk">${crestStack(l.items)}</div>` : ""}
+      <div><div class="lt">${esc(l.name)}</div><div class="lm">${l.mine ? "Sua lista" : "@" + esc(l.who)} · ${plural(l.items.length, "jogo", "jogos")}</div></div>
+    </button>`;
+}
+
+/* ---------- Jogos ---------- */
+let filtro = "todos", busca = "";
+function viewJogos(){
+  const my = state.user.team;
+  const meus = MATCHES.filter(m => m.h === my || m.a === my).sort((a, b) => b.date.localeCompare(a.date));
+  const mine = meus[0];
+  let html = `<input type="search" id="busca" class="search" placeholder="Buscar time, estádio ou campeonato" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos">`;
+  html += `<div id="topo">`;
+  if(mine){
+    const lg = state.logs[mine.id];
+    html += `<h2>Último jogo do seu time</h2><div class="card hero">
+      <div class="comp"><span>${esc(compOf(mine))}</span><span>${fdate(mine)}</span></div>
+      <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h)}${TEAMS[mine.h].n}</div><div class="score">${mine.gh} x ${mine.ga}</div><div class="team">${badge(mine.a)}${TEAMS[mine.a].n}</div></button>
+      <div class="rate-row" id="quick">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${lg && lg.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div>
+      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar." : "Toque na nota e pronto: o jogo vai para o seu diário."}</div>
+    </div>`;
+    if(meus.length > 1) html += `<h2>Outros jogos do ${TEAMS[my].n}</h2><div class="list">` + meus.slice(1).map(m => matchRow(m)).join("") + `</div>`;
+  } else {
+    html += `<h2>Seu time</h2><div class="card empty">Ainda não temos jogos do ${TEAMS[my].n} neste protótipo.</div>`;
+  }
+  html += `</div>`;
+  const chips = [["todos","Todos"],["cdb","Copa do Brasil"],["br38","Brasileirão"],["serieb","Série B"],["cl","Clássicos"]];
+  html += `<h2 id="todosT">Todos os jogos</h2><div class="chips">` + chips.map(([k, t]) => `<button data-f="${k}" class="${filtro === k ? "on" : ""}">${t}</button>`).join("") + `</div><div id="lista"></div>`;
+  html += `<p class="fine">Placares reais da temporada 2026 e finais históricas. Escudos: Wikimedia Commons.</p>`;
+  $("#view").innerHTML = html;
+
+  const drawList = () => {
+    const q = norm(busca.trim());
+    $("#topo").style.display = q ? "none" : "";
+    $("#todosT").textContent = q ? "Resultados" : "Todos os jogos";
+    let lista = MATCHES.filter(m => q || !meus.includes(m) || !mine)
+      .filter(m => filtro === "todos" || m.c === filtro || (filtro === "serieb" && m.c.startsWith("b")));
+    if(q) lista = lista.filter(m => norm([TEAMS[m.h].n, TEAMS[m.a].n, TEAMS[m.h].s, TEAMS[m.a].s, m.stadium, compOf(m), m.date.slice(0, 4)].join(" ")).includes(q));
+    let atual = "";
+    $("#lista").innerHTML = lista.map(m => { let h = ""; if(m.c !== atual){ atual = m.c; h = `<div class="group">${COMPS[m.c]}</div>`; } return h + matchRow(m); }).join("") || `<div class="card empty">Nenhum jogo encontrado.</div>`;
+    $$("#lista [data-open]").forEach(b => b.onclick = () => push({k:"jogo", id:b.dataset.open}));
+  };
+  drawList();
+  $("#busca").oninput = e => { busca = e.target.value; drawList(); };
+  const qk = $("#quick");
+  if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(mine.id, +b.dataset.n));
+  $$("#topo [data-open]").forEach(b => b.onclick = () => push({k:"jogo", id:b.dataset.open}));
+  $$("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; $$("[data-f]").forEach(x => x.classList.toggle("on", x === b)); drawList(); });
+}
+function quickRate(id, n){
+  const prev = state.logs[id];
+  state.logs[id] = Object.assign({onde:"casa", craque:"", txt:"", tags:[]}, prev || {}, {nota:n, ts: prev ? prev.ts : Date.now()});
+  save(); toast(prev ? "Nota atualizada" : "Registrado no diário");
+  const s = window.scrollY; render(); window.scrollTo(0, s); openLog(id);
+}
+
+/* ---------- página do jogo ---------- */
+function viewJogo(id){
+  const m = M(id); if(!m){ back(); return; }
+  const lg = state.logs[id], cr = crowd(m), H = TEAMS[m.h], A = TEAMS[m.a];
+  let html = `<button class="back" id="back">‹ Voltar</button>
+    <div class="card mhero" style="--ch:${teamTint(H)};--ca:${teamTint(A)}">
+      <div class="comp"><span>${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
+      <div class="match"><div class="team">${badge(m.h, "lg")}${H.n}</div><div class="score">${m.gh} x ${m.ga}</div><div class="team">${badge(m.a, "lg")}${A.n}</div></div>
+      ${m.stadium ? `<div class="where">${esc(m.stadium)}</div>` : ""}
+      ${m.note ? `<div class="mnote">${esc(m.note)}</div>` : ""}
+    </div>
+    <h2>Sua súmula</h2>`;
+  if(lg) html += entryCard(Object.assign({m}, lg), false);
+  else html += `<div class="card"><div class="rate-row" id="quick" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div><div class="hint">Toque numa nota para assinar a súmula deste jogo.</div></div>`;
+  html += `<h2>Nota da galera</h2><div class="card crowd"><div class="avg"><div class="n">${fmt1(cr.avg)}</div><div class="l">${cr.total.toLocaleString("pt-BR")} notas</div></div>${bars(cr.counts, lg ? lg.nota : 0)}</div><p class="fine">Notas da galera são números de exemplo do protótipo.${lg ? " A barra verde é a sua." : ""}</p>`;
+  const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
+  html += `<h2>O que os amigos disseram</h2>` + (fr.length ? `<div class="list">${fr.map(([f, i]) => feedCard(f, i)).join("")}</div>` : `<div class="card empty">Ninguém que você segue registrou este jogo ainda.</div>`);
+  const inL = allLists().filter(l => l.items.includes(id));
+  html += `<h2>Nas listas</h2>` + (inL.length ? `<div class="list">${inL.map(listCard).join("")}</div>` : "") + `<button class="btn block" id="addList" style="margin-top:10px">Adicionar a uma lista</button>`;
+  $("#view").innerHTML = html;
+  bindCommon();
+  const qk = $("#quick"); if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(id, +b.dataset.n));
+  $("#addList").onclick = () => openAddToList(id);
+}
+
+/* ---------- Amigos ---------- */
+function viewFeed(){
+  const order = FEED.map((f, i) => i).sort((a, b) => FEED[b].d.localeCompare(FEED[a].d));
+  $("#view").innerHTML = `<div class="banner">Feed de exemplo. Na versão real, aqui aparecem as pessoas que você segue.</div><h2>Amigos</h2><div class="list">` + order.map(i => feedCard(FEED[i], i)).join("") + `</div>`;
+  bindCommon();
+}
+
+/* ---------- Listas ---------- */
+function viewListas(){
+  let html = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin-top:6px">Suas listas</h2><button class="btn primary" id="newL">Nova lista</button></div>`;
+  html += state.lists.length ? `<div class="list">${state.lists.map(l => listCard(Object.assign({mine:true}, l))).join("")}</div>`
+    : `<div class="card empty">Junte jogos que combinam: “Vi no estádio”, “Viradas que me fizeram gritar”, “Finais que doeram”.</div>`;
+  html += `<h2>Listas da galera</h2><div class="list">${SAMPLE_LISTS.map(listCard).join("")}</div><p class="fine">Listas de exemplo.</p>`;
+  $("#view").innerHTML = html;
+  bindCommon();
+  $("#newL").onclick = () => openListForm();
+}
+function viewLista(id){
+  const l = allLists().find(x => x.id === id); if(!l){ back(); return; }
+  const ms = l.items.map(M).filter(Boolean);
+  const vistos = ms.filter(m => state.logs[m.id]).length;
+  let html = `<button class="back" id="back">‹ Voltar</button>
+    <div class="card"><div class="stk" style="margin-bottom:12px">${crestStack(l.items)}</div><div class="lt" style="font-size:22px;line-height:1.15">${esc(l.name)}</div>
+    <div class="lm" style="margin-top:6px">${l.mine ? "Sua lista" : "por @" + esc(l.who)} · ${plural(ms.length, "jogo", "jogos")} · você registrou ${vistos}</div>
+    ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}</div><div class="list" style="margin-top:12px">`;
+  html += ms.length ? ms.map((m, i) => l.mine
+      ? `<div style="display:flex;gap:8px;align-items:center">${matchRow(m, i + 1).replace('class="card row"', 'class="card row" style="flex:1"')}<button class="rm" data-rm="${m.id}" aria-label="Tirar da lista">✕</button></div>`
+      : matchRow(m, i + 1)).join("")
+    : `<div class="card empty">Lista vazia. Abra um jogo e toque em “Adicionar a uma lista”.</div>`;
+  html += `</div>`;
+  if(l.mine) html += `<div class="sheet-actions" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px"><button class="btn" id="edL">Editar nome</button><button class="btn danger" id="delL">Excluir lista</button></div>`;
+  $("#view").innerHTML = html;
+  bindCommon();
+  if(l.mine){
+    const own = state.lists.find(x => x.id === id);
+    $$("[data-rm]").forEach(b => b.onclick = () => { own.items = own.items.filter(x => x !== b.dataset.rm); save(); const s = window.scrollY; render(); window.scrollTo(0, s); toast("Tirado da lista"); });
+    $("#edL").onclick = () => openListForm(null, own);
+    $("#delL").onclick = () => ask(`Excluir a lista “${own.name}”?`, "Excluir", () => { state.lists = state.lists.filter(x => x.id !== id); save(); toast("Lista excluída"); back(); });
+  }
+}
+function openListForm(addId, edit){
+  openSheet(`<h3>${edit ? "Editar lista" : "Nova lista"}</h3>
+    <div class="field"><label for="lName">Nome</label><input type="text" id="lName" maxlength="60" placeholder="ex.: Jogos que vi no estádio" value="${edit ? esc(edit.name) : ""}"></div>
+    <div class="field"><label for="lDesc">Descrição (opcional)</label><textarea id="lDesc" maxlength="200" placeholder="Sobre o que é essa lista?">${edit ? esc(edit.desc || "") : ""}</textarea></div>
+    <div class="actions"><button class="btn" id="lCancel">Cancelar</button><button class="btn primary" id="lSave">${edit ? "Salvar" : "Criar lista"}</button></div>`);
+  $("#lCancel").onclick = closeSheet;
+  $("#lSave").onclick = () => {
+    const name = $("#lName").value.trim(); if(!name){ toast("Dê um nome para a lista"); return; }
+    const desc = $("#lDesc").value.trim();
+    if(edit){ edit.name = name; edit.desc = desc; }
+    else state.lists.unshift({id:"l" + Date.now().toString(36), name, desc, items: addId ? [addId] : [], ts: Date.now()});
+    save(); closeSheet(); toast(edit ? "Lista salva" : addId ? "Lista criada com o jogo" : "Lista criada");
+    const s = window.scrollY; render(); window.scrollTo(0, s);
+  };
+  setTimeout(() => $("#lName").focus(), 250);
+}
+function openAddToList(id){
+  const m = M(id);
+  const draw = () => {
+    openSheet(`<h3>Adicionar a uma lista</h3><div class="comp" style="margin-top:4px"><span>${TEAMS[m.h].n} ${m.gh} x ${m.ga} ${TEAMS[m.a].n}</span></div>
+      ${state.lists.length ? state.lists.map(l => `<button class="card pick" data-tg="${l.id}"><span style="font-weight:600">${esc(l.name)}</span><span class="lm">${l.items.length}</span><span class="on">${l.items.includes(id) ? "✓ Na lista" : "Adicionar"}</span></button>`).join("") : `<div class="card empty" style="margin-top:12px">Você ainda não tem listas.</div>`}
+      <button class="btn primary block" id="newWith" style="margin-top:14px">Nova lista com este jogo</button>`);
+    $$("[data-tg]").forEach(b => b.onclick = () => {
+      const l = state.lists.find(x => x.id === b.dataset.tg);
+      if(l.items.includes(id)) l.items = l.items.filter(x => x !== id); else l.items.push(id);
+      save(); const s = window.scrollY; render(); window.scrollTo(0, s); draw();
+    });
+    $("#newWith").onclick = () => openListForm(id);
+  };
+  draw();
+}
+
+/* ---------- Diário (perfil) ---------- */
+function stats(){
+  const logs = Object.entries(state.logs).map(([id, l]) => Object.assign({m:M(id)}, l)).filter(l => l.m);
+  const n = logs.length;
+  const media = n ? (logs.reduce((s, l) => s + l.nota, 0) / n) : 0;
+  const est = logs.filter(l => l.onde === "estadio");
+  const my = state.user.team;
+  const meusNoEstadio = est.filter(l => l.m.h === my || l.m.a === my);
+  const vitorias = meusNoEstadio.filter(l => (l.m.h === my && l.m.gh > l.m.ga) || (l.m.a === my && l.m.ga > l.m.gh)).length;
+  const counts = Array(10).fill(0); logs.forEach(l => counts[l.nota - 1]++);
+  const estadios = new Set(est.map(l => l.m.stadium).filter(Boolean)).size;
+  return {logs, n, media, est:est.length, estadios, counts, pe: meusNoEstadio.length ? Math.round(vitorias / meusNoEstadio.length * 100) : null};
+}
+function viewDiario(){
+  const s = stats(), T = TEAMS[state.user.team];
+  let html = `<div class="card prof">${badge(state.user.team, "lg")}<div><div class="who">@${esc(state.user.name)}</div><div class="tm">Torce para o ${esc(T.n)}</div></div><button class="btn" id="edProf">Editar</button></div>`;
+  html += `<h2>Quatro jogos favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
+    const m = id && M(id);
+    return m ? `<button class="fav" data-fav="${i}" aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}">${badge(m.h, "sm")}<span class="sc">${m.gh} x ${m.ga}</span>${badge(m.a, "sm")}<span class="yr">${m.date.slice(0, 4)}</span></button>`
+      : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
+  }).join("") + `</div>`;
+  html += `<h2>Números</h2><div class="stats">
+    <div class="card stat"><div class="n">${s.n}</div><div class="l">jogos registrados</div></div>
+    <div class="card stat"><div class="n">${s.n ? fmt1(s.media) : "–"}</div><div class="l">nota média</div></div>
+    <div class="card stat"><div class="n">${s.est}</div><div class="l">no estádio${s.estadios ? ` · ${plural(s.estadios, "estádio", "estádios")}` : ""}</div></div>
+    <div class="card stat accent"><div class="n">${s.pe === null ? "–" : s.pe + "%"}</div><div class="l">pé-quente: vitórias do ${esc(T.n)} com você no estádio</div></div>
+  </div>`;
+  if(s.n) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
+  html += `<h2>Seu diário</h2>`;
+  if(!s.n){ html += `<div class="card empty">Nenhum jogo ainda. Vá em Jogos e toque numa nota.</div>`; }
+  else {
+    let mes = "";
+    html += s.logs.sort((a, b) => b.m.date.localeCompare(a.m.date) || b.ts - a.ts).map(l => {
+      const k = l.m.date.slice(0, 7); let h = "";
+      if(k !== mes){ mes = k; h = `<div class="group">${MESL[+k.slice(5, 7) - 1]} de ${k.slice(0, 4)}</div>`; }
+      return h + `<div style="margin-bottom:10px">${entryCard(l, true)}</div>`;
+    }).join("");
+  }
+  html += `<div style="margin-top:22px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
+  $("#view").innerHTML = html;
+  bindCommon();
+  $("#edProf").onclick = () => renderOnb(true);
+  $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
+  $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
+}
+function openFavPicker(slot){
+  const cur = state.favs[slot];
+  const logged = MATCHES.filter(m => state.logs[m.id]), rest = MATCHES.filter(m => !state.logs[m.id]);
+  const row = m => `<button class="card pick" data-pf="${m.id}">${badge(m.h, "xs")}<span style="font-weight:600">${TEAMS[m.h].s} ${m.gh} x ${m.ga} ${TEAMS[m.a].s}</span>${badge(m.a, "xs")}<span class="on">${state.favs.includes(m.id) ? "✓" : m.date.slice(0, 4)}</span></button>`;
+  openSheet(`<h3>Jogo favorito ${slot + 1}</h3>
+    ${cur ? `<div class="actions" style="margin-top:12px"><button class="btn" id="pfOpen">Abrir jogo</button><button class="btn danger" id="pfRm">Remover</button></div>` : ""}
+    ${logged.length ? `<div class="group">Do seu diário</div>${logged.map(row).join("")}` : ""}
+    <div class="group">${logged.length ? "Outros jogos" : "Escolha um jogo"}</div>${rest.map(row).join("")}`);
+  if(cur){
+    $("#pfOpen").onclick = () => { closeSheet(); push({k:"jogo", id:cur}); };
+    $("#pfRm").onclick = () => { state.favs[slot] = null; save(); closeSheet(); render(); };
+  }
+  $$("[data-pf]").forEach(b => b.onclick = () => {
+    const id = b.dataset.pf, j = state.favs.indexOf(id);
+    if(j >= 0) state.favs[j] = state.favs[slot];
+    state.favs[slot] = id; save(); closeSheet(); render(); toast("Favorito salvo");
+  });
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){ $("#sheet").innerHTML = `<div class="grab"></div><button class="x" id="xBtn" aria-label="Fechar">✕</button>` + html; $("#xBtn").onclick = closeSheet; $("#scrim").classList.add("show"); $("#sheet").scrollTop = 0; requestAnimationFrame(() => $("#sheet").classList.add("show")); }
+function closeSheet(){ $("#sheet").classList.remove("show"); $("#scrim").classList.remove("show"); }
+$("#scrim").onclick = closeSheet;
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+function ask(msg, ok, fn){
+  openSheet(`<h3>${esc(msg)}</h3><div class="actions"><button class="btn" id="aNo">Cancelar</button><button class="btn danger" id="aOk">${esc(ok)}</button></div>`);
+  $("#aNo").onclick = closeSheet; $("#aOk").onclick = () => { closeSheet(); fn(); };
+}
+
+function openLog(id){
+  const m = M(id);
+  const prev = state.logs[id];
+  const cur = Object.assign({nota:0, onde:"casa", craque:"", txt:"", tags:[]}, prev || {});
+  openSheet(`
+    <div class="comp"><span>${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
+    <h3>${TEAMS[m.h].n} ${m.gh} x ${m.ga} ${TEAMS[m.a].n}</h3>
+    <div class="field"><span class="lab">Sua nota</span><div class="rate-row" id="sNota" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${cur.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+    <div class="field"><span class="lab">Onde você assistiu</span><div class="seg" id="sOnde">${Object.keys(ONDE).map(k => `<button data-o="${k}" class="${cur.onde === k ? "on" : ""}">${ONDE[k]}</button>`).join("")}</div></div>
+    <div class="field"><span class="lab">Etiquetas</span><div class="tagset" id="sTags">${TAGS.map(t => `<button data-t="${esc(t)}" class="${cur.tags.includes(t) ? "on" : ""}" aria-pressed="${cur.tags.includes(t)}">${esc(t)}</button>`).join("")}</div></div>
+    <div class="field"><label for="sCraque">Craque do jogo (opcional)</label><input type="text" id="sCraque" maxlength="40" value="${esc(cur.craque)}" placeholder="Nome do jogador"></div>
+    <div class="field"><label for="sTxt">Observações (opcional)</label><textarea id="sTxt" maxlength="280" placeholder="Como foi o jogo? Escreva como se fosse o árbitro preenchendo a súmula.">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
+    <div class="actions"><button class="btn" id="sSave">Salvar</button><button class="btn primary" id="sCard">Salvar e gerar card</button></div>
+    ${prev ? `<button class="btn ghost block" id="sDel" style="margin-top:10px;color:var(--danger)">Apagar registro</button>` : ""}
+  `);
+  let nota = cur.nota, onde = cur.onde, tags = cur.tags.slice();
+  $("#sNota").querySelectorAll("button").forEach(b => b.onclick = () => { nota = +b.dataset.n; $("#sNota").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#sOnde").querySelectorAll("button").forEach(b => b.onclick = () => { onde = b.dataset.o; $("#sOnde").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#sTags").querySelectorAll("button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); });
+  $("#sTxt").oninput = e => $("#cnt").textContent = e.target.value.length;
+  const refresh = () => { const s = window.scrollY; render(); window.scrollTo(0, s); };
+  const commit = () => {
+    if(!nota){ toast("Escolha uma nota de 1 a 10"); return false; }
+    const p = state.logs[id];
+    state.logs[id] = {nota, onde, tags, craque: $("#sCraque").value.trim(), txt: $("#sTxt").value.trim(), ts: p ? p.ts : Date.now()};
+    save(); return true;
+  };
+  $("#sSave").onclick = () => { if(commit()){ closeSheet(); toast("Salvo no diário"); refresh(); } };
+  $("#sCard").onclick = () => { if(commit()){ refresh(); openCard(id); } };
+  if(prev) $("#sDel").onclick = () => ask("Apagar este jogo do seu diário?", "Apagar", () => {
+    delete state.logs[id]; state.favs = state.favs.map(f => f === id ? null : f); save(); toast("Registro apagado"); refresh();
+  });
+}
+
+/* ---------- card para compartilhar ---------- */
+const imgCache = {};
+function crestImg(t){
+  const T = TEAMS[t];
+  if(!T.e || badge.miss[t]) return Promise.resolve(null);
+  return imgCache[t] || (imgCache[t] = fetch("escudos/" + T.e)
+    .then(r => { if(!r.ok) throw new Error("sem escudo"); return r.blob(); })
+    .then(b => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(new Blob([b], {type:"image/png"})); }))
+    .catch(() => null));
+}
+function wrap(ctx, text, maxW){
+  const words = text.split(/\s+/); const lines = []; let line = "";
+  for(const w of words){ const t = line ? line + " " + w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if(line) lines.push(line); return lines;
+}
+function drawBadge(ctx, t, x, y, r, img){
+  const T = TEAMS[t];
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if(img){
+    ctx.fillStyle = "#f1f2f4"; ctx.fill(); ctx.restore();
+    const s = r * 1.48; ctx.drawImage(img, x - s / 2, y - s / 2, s, s);
+  } else {
+    ctx.fillStyle = T.c1; ctx.fill(); ctx.restore();
+    const ink = T.c1 === "#FFFFFF" ? "#E30613" : T.c2;
+    ctx.lineWidth = 10; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = "800 58px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(T.s, x, y + 3);
+  }
+}
+async function renderCard(id){
+  const m = M(id), l = state.logs[id], u = state.user;
+  const [ih, ia] = await Promise.all([crestImg(m.h), crestImg(m.a)]);
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const ctx = c.getContext("2d");
+  const F = (w, s) => `${w} ${s}px system-ui, -apple-system, Segoe UI, Roboto, sans-serif`;
+  const g = ctx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, "#1b2230"); g.addColorStop(1, "#0b0d10");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  const fav = isMine(m) ? u.team : m.h;
+  ctx.fillStyle = teamTint(TEAMS[fav]); ctx.fillRect(0, 0, 1080, 18);
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.fillStyle = "#f3f4f6"; ctx.font = F(800, 60); ctx.fillText("SÚMULA", 90, 170);
+  ctx.fillStyle = "#9aa3af"; ctx.font = F(500, 40);
+  const head = `${compOf(m)} · ${fdate(m)}`; let hs = 40; while(ctx.measureText(head).width > 900 && hs > 28){ hs -= 2; ctx.font = F(500, hs); } ctx.fillText(head, 90, 240);
+  // placar
+  drawBadge(ctx, m.h, 200, 470, 112, ih); drawBadge(ctx, m.a, 880, 470, 112, ia);
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#f3f4f6"; ctx.font = F(800, 128); ctx.fillText(`${m.gh} x ${m.ga}`, 540, 515);
+  const fitName = (t, x) => { let sz = 46; do { ctx.font = F(700, sz); sz -= 2; } while(ctx.measureText(t).width > 300 && sz > 28); ctx.fillText(t, x, 660); }; fitName(TEAMS[m.h].n, 200); fitName(TEAMS[m.a].n, 880);
+  // nota
+  ctx.textAlign = "left"; ctx.fillStyle = "#9aa3af"; ctx.font = F(600, 40); ctx.fillText("MINHA NOTA", 90, 820);
+  ctx.fillStyle = "#b8f35a"; ctx.font = F(900, 300); ctx.fillText(String(l.nota), 80, 1100);
+  const nw = ctx.measureText(String(l.nota)).width;
+  ctx.fillStyle = "#6b7280"; ctx.font = F(800, 110); ctx.fillText("/10", 100 + nw, 1100);
+  for(let i = 0; i < 10; i++){ ctx.fillStyle = i < l.nota ? "#b8f35a" : "#2a2f38"; ctx.beginPath(); ctx.roundRect(90 + i * 92, 1150, 76, 26, 13); ctx.fill(); }
+  let y = 1290;
+  if(l.onde === "estadio"){
+    ctx.font = F(800, 40); let label = m.stadium ? `EU ESTAVA LÁ · ${m.stadium.toUpperCase()}` : "EU ESTAVA LÁ";
+    if(ctx.measureText(label).width > 836) label = "EU ESTAVA LÁ";
+    const w = ctx.measureText(label).width + 64;
+    ctx.fillStyle = "rgba(184,243,90,.14)"; ctx.beginPath(); ctx.roundRect(90, y - 58, w, 84, 42); ctx.fill();
+    ctx.strokeStyle = "#b8f35a"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#b8f35a"; ctx.fillText(label, 122, y); y += 110;
+  } else {
+    ctx.fillStyle = "#9aa3af"; ctx.font = F(600, 40); ctx.fillText(`Assisti ${ONDE[l.onde].toLowerCase()}`, 90, y); y += 90;
+  }
+  if(l.tags && l.tags.length){
+    ctx.fillStyle = "#cfe9a8"; ctx.font = F(600, 38);
+    const t = wrap(ctx, l.tags.join("  ·  "), 900).slice(0, 2); t.forEach(s => { ctx.fillText(s, 90, y); y += 56; }); y += 30;
+  }
+  if(l.txt){
+    ctx.fillStyle = "#f3f4f6"; ctx.font = F("italic 500", 50);
+    const limit = l.craque ? 1660 : 1740;
+    const room = Math.max(1, Math.floor((limit - y) / 66) + 1);
+    const lines = wrap(ctx, `“${l.txt}”`, 900);
+    const shown = lines.slice(0, Math.min(6, room));
+    if(lines.length > shown.length) shown[shown.length - 1] = shown[shown.length - 1].replace(/\s*\S*$/, "") + "…”";
+    shown.forEach(t => { ctx.fillText(t, 90, y); y += 66; });
+    y += 20;
+  }
+  if(l.craque){ ctx.fillStyle = "#9aa3af"; ctx.font = F(600, 42); ctx.fillText(`Craque do jogo: ${l.craque}`, 90, Math.min(y + 10, 1740)); }
+  ctx.fillStyle = "#2a2f38"; ctx.fillRect(90, 1790, 900, 2);
+  ctx.fillStyle = "#f3f4f6"; ctx.font = F(700, 40); ctx.fillText(`@${u.name}`, 90, 1855);
+  ctx.textAlign = "right"; ctx.fillStyle = "#9aa3af"; ctx.font = F(500, 36); ctx.fillText("assinado na Súmula", 990, 1855);
+  return c;
+}
+async function openCard(id){
+  openSheet(`<div class="cardwrap"><h3>Seu card</h3><div id="cv"><p class="note">Montando o card…</p></div>
+    <div class="actions" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" id="dl">Baixar imagem</button><button class="btn primary" id="sh">Compartilhar</button></div>
+    <p class="note">No app de verdade, o botão abre direto os stories do Instagram.</p></div>`);
+  const c = await renderCard(id);
+  const cv = $("#cv"); if(!cv) return;
+  cv.innerHTML = ""; cv.appendChild(c);
+  const fname = `sumula-${id}.png`;
+  const download = () => c.toBlob(async blob => {
+    try{
+      const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+      if(dl){ await dl.save({filename: fname, data: blob}); return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+    }catch(e){ toast("Download cancelado"); }
+  }, "image/png");
+  $("#dl").onclick = download;
+  $("#sh").onclick = () => {
+    c.toBlob(async blob => {
+      try{
+        const file = new File([blob], fname, {type:"image/png"});
+        if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Minha súmula"}); }
+        else download();
+      }catch(e){ if(e && e.name !== "AbortError") download(); }
+    }, "image/png");
+  };
+}
+
+/* ---------- início ---------- */
+if(!state.user) renderOnb(); else go("jogos");
+}
+</script>
+</body>
+</html>
