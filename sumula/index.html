@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08130d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão e Carioca, com escudos de 436 clubes. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. O diário guarda cada jogo como um ingresso com a nota no canhoto. Visual escuro de gramado à noite com destaque amarelo.">
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão e Carioca, com escudos de 436 clubes. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -90,7 +90,6 @@ h2 .lnk{font-family:var(--fb);font-size:14px;font-weight:600;color:var(--acc);ba
 .row .when b{color:var(--ink);font-weight:600}
 .row .num{font-family:var(--fd);font-weight:800;color:var(--muted);width:20px;text-align:center;flex:none;font-size:18px}
 .ct{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);white-space:nowrap}
-.ct::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
 .pill{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);white-space:nowrap;flex:none}
 .pill.done{background:rgba(255,216,74,.12);border-color:rgba(255,216,74,.45);color:var(--acc);font-weight:700}
 .group{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--ink);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
@@ -221,7 +220,6 @@ textarea{min-height:92px;resize:vertical}
 .cc .cm{font-size:13px;color:var(--muted)}
 .cc .ch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .cc .ch b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cc .dot{position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--cc)}
 
 /* página do jogo */
 .back{background:none;border:0;color:var(--muted);font-weight:600;font-size:16px;padding:6px 2px 12px;min-height:44px}
@@ -303,7 +301,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .fav .sc{font-family:var(--fd);font-weight:800;font-size:19px;line-height:1}
 .fav .cr{display:flex}
 .fav .cr .crest+.crest{margin-left:-7px}
-.mhero .comp span:last-child{white-space:nowrap}
+.mhero .comp > span:last-child{white-space:nowrap}
 .fav .fy{height:30px;display:grid;place-items:center;border-top:2px dashed rgba(255,255,255,.16);font-family:var(--fd);font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.04em}
 .fav.empty-slot{border:1px dashed var(--line2);color:var(--muted);font-size:24px;background:none;align-items:center;justify-content:center;-webkit-mask:none;mask:none}
 .hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
@@ -361,6 +359,87 @@ button.hb{text-align:left;min-height:36px}
 .tact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .tit .yrs{color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- v4: logos dos campeonatos ---- */
+.clogo{width:44px;height:44px;border-radius:12px;background:var(--plate);display:grid;place-items:center;flex:none;box-shadow:0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.35);overflow:hidden}
+.clogo img{width:76%;height:76%;object-fit:contain;display:block}
+.clogo.xs{width:22px;height:22px;border-radius:6px;box-shadow:none}
+.clogo.xs img{width:84%;height:84%}
+.clogo.sm{width:30px;height:30px;border-radius:8px}
+.clogo.lg{width:68px;height:68px;border-radius:18px}
+.clogo.wide{display:inline-flex;align-items:center;width:auto;height:auto;background:none;box-shadow:none;border-radius:6px}
+.clogo.wide img{width:auto;height:30px;max-width:100%}
+.clogo.wide.xs{border-radius:3px}
+.clogo.wide.xs img{height:15px}
+.clogo.wide.sm img{height:20px}
+.clogo.wide.lg img{height:40px}
+.cc .clogo.wide{height:44px;max-width:100%}
+.cc .clogo.wide img{height:auto;max-height:34px;border-radius:6px}
+.clogo.none{background:color-mix(in srgb,var(--cc) 22%,var(--panel2))}
+.clogo.none i{width:36%;height:36%;border-radius:50%;background:var(--cc)}
+.ct{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);white-space:nowrap}
+.ct > span:empty{display:none}
+.comp .cl{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.comp > span:last-child{flex:none;white-space:nowrap}
+.cc{background:radial-gradient(150px 110px at 100% 0,color-mix(in srgb,var(--cc) 20%,transparent),transparent 75%),var(--panel)}
+.cc .clogo{margin-bottom:4px}
+.cban{display:flex;align-items:center;gap:14px;margin:2px 0 6px;padding:18px 16px;border-radius:20px;border:1px solid var(--line2);
+  background:radial-gradient(260px 160px at 100% 0,color-mix(in srgb,var(--cc) 26%,transparent),transparent 75%),linear-gradient(150deg,color-mix(in srgb,var(--cc) 10%,var(--panel)),var(--panel))}
+.cban .cn{font-family:var(--fd);font-size:28px;font-weight:800;line-height:1.05}
+.cban .tm{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* ---- v4: placar de estádio e cores dos dois times ---- */
+.placar{display:flex;align-items:center;gap:6px}
+.placar span{position:relative;font-family:var(--fd);font-weight:800;font-size:46px;line-height:1;min-width:48px;height:64px;padding:0 8px;display:grid;place-items:center;border-radius:10px;color:#fff;
+  background:linear-gradient(#22302a 0 50%,#18241d 50%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 12px rgba(0,0,0,.45)}
+.placar span::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.55)}
+.placar i{font-style:normal;font-family:var(--fd);font-weight:700;color:rgba(255,255,255,.75);font-size:22px}
+.mhero .placar span{font-size:52px;min-width:54px;height:72px}
+@media (max-width:390px){.mhero .placar span{font-size:42px;min-width:44px;height:60px;padding:0 6px}.mhero .crest.lg{width:70px;height:70px}.placar{gap:4px}}
+.pitch.duo{background:
+    radial-gradient(75% 95% at -5% 55%,color-mix(in srgb,var(--ch) 42%,transparent),transparent 70%),
+    radial-gradient(75% 95% at 105% 55%,color-mix(in srgb,var(--ca) 42%,transparent),transparent 70%),
+    radial-gradient(ellipse at 50% -30%,rgba(255,248,214,.2),transparent 62%),
+    radial-gradient(circle at 50% 50%,transparent 0 58px,rgba(255,255,255,.1) 59px 61px,transparent 62px),
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.1) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+    repeating-linear-gradient(90deg,#123a26 0 46px,#0f301f 46px 92px)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.facts.c{justify-content:center;margin:10px 0 2px}
+.facts span{font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(8,19,13,.5);color:#f1f5ef;border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.mini.duo,.mini{background:radial-gradient(130px 70px at 100% 0,color-mix(in srgb,var(--ch,#163023) 22%,transparent),transparent 80%),radial-gradient(130px 70px at 100% 100%,color-mix(in srgb,var(--ca,#163023) 22%,transparent),transparent 80%),var(--panel)}
+.ticket{background:radial-gradient(200px 130px at 0 0,color-mix(in srgb,var(--ch,#18392a) 26%,transparent),transparent 75%),radial-gradient(200px 130px at calc(100% - 76px) 100%,color-mix(in srgb,var(--ca,#18392a) 24%,transparent),transparent 75%),linear-gradient(160deg,#18392a,#10261a)}
+.ticket .stub .nl{font-size:10px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15;padding:0 4px;text-transform:uppercase;letter-spacing:.06em}
+.ticket .tk-comp .ct{color:var(--muted)}
+.hum{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);padding:4px 10px 4px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);background:color-mix(in srgb,var(--hc) 12%,transparent)}
+.hum i{width:9px;height:9px;border-radius:50%;background:var(--hc)}
+
+/* ---- v4: tela de avaliação ---- */
+.rate-big{display:flex;align-items:baseline;gap:12px;min-height:58px}
+.rate-big b{font-family:var(--fd);font-size:64px;font-weight:800;color:var(--acc);line-height:.85;min-width:40px}
+.rate-big span{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--ink);line-height:1.1}
+.meter button{transition:background .12s,border-color .12s}
+.meter button.fill{background:rgba(255,216,74,.2);border-color:rgba(255,216,74,.5);color:var(--acc)}
+.humor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.humor button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px;text-align:left;line-height:1.15}
+.humor button i{width:12px;height:12px;border-radius:50%;background:var(--hc);flex:none;opacity:.6}
+.humor button.on{border-color:var(--hc);background:color-mix(in srgb,var(--hc) 16%,var(--panel2))}
+.humor button.on i{opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--hc) 28%,transparent)}
+@media (max-width:360px){.humor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.more{margin-top:16px;border:1px solid var(--line2);border-radius:14px;padding:0 12px;background:rgba(255,255,255,.02)}
+details.more summary{min-height:50px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted);margin-left:auto}
+details.more[open] summary::after{content:"–"}
+details.more .cnt{color:var(--muted);font-weight:500}
+details.more[open]{padding-bottom:14px}
+details.more .field:first-of-type{margin-top:2px}
+.sheet .facts span{background:rgba(255,255,255,.05);color:#d8e7dc;border-color:var(--line2)}
+
+/* ---- v4: temas do card ---- */
+.themes{display:flex;gap:8px;overflow-x:auto;margin:10px -18px 4px;padding:2px 18px 6px;scrollbar-width:none}
+.themes::-webkit-scrollbar{display:none}
+.themes button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px;white-space:nowrap}
+.themes button i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a) 0 55%,var(--b) 55%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.themes button.on{border-color:var(--acc);color:var(--acc);background:rgba(255,216,74,.08)}
 </style>
 </head>
 <body>
@@ -477,6 +556,53 @@ const penTxt = m => m.pen ? `pên. ${m.pen.replace("-", " x ")}` : "";
 const ck = (c, s) => c + "-" + s;
 const isLeague = m => m.f === "Pontos corridos" || /ª rodada$/.test(m.f || "");
 const cdot = c => `<span class="ct" style="--cc:${CCOL[c] || "#888"}">`;
+/* logo do campeonato numa plaquinha clara (os de nome comprido ficam mais largos) */
+const WIDE = {pau:1, car:1};
+/* as finais antigas usam o logo do torneio delas */
+const logoC = m => m.c !== "cl" ? m.c : /^Libertadores/.test(m.lbl || "") ? "lib" : /^Copa do Brasil/.test(m.lbl || "") ? "cdb" : "cl";
+/* etiqueta pequena do campeonato: logo + nome (nos logos que já trazem o nome, só o ano) */
+const ctag = (c, txt) => `<span class="ct">${clogo(c, "xs")}<span>${esc(WIDE[c] ? txt.replace(chip(c), "").trim() : txt)}</span></span>`;
+function clogo(c, size){
+  const cls = "clogo" + (size ? " " + size : "") + (WIDE[c] ? " wide" : "");
+  if(!c || c === "cl") return `<span class="${cls} none" style="--cc:${CCOL.cl}" aria-hidden="true"><i></i></span>`;
+  return `<span class="${cls}"><img src="ligas/${c}.png" alt="" loading="lazy"></span>`;
+}
+/* placar no estilo das placas de estádio */
+const placar = m => `<div class="placar" aria-label="${m.gh} a ${m.ga}"><span>${m.gh}</span><i>x</i><span>${m.ga}</span></div>`;
+/* cores dos dois times para o fundo do jogo */
+const duo = m => `--ch:${teamTint(TEAMS[m.h])};--ca:${teamTint(TEAMS[m.a])}`;
+
+/* avaliação */
+const NOTAL = ["", "Pra esquecer", "Horrível", "Ruim", "Fraco", "Morno", "Ok", "Bom jogo", "Muito bom", "Jogaço", "Histórico"];
+const HUMOR = [["extase","Em êxtase","#ffd84a"],["feliz","Feliz","#62e08c"],["alivio","Aliviado","#7ec8ff"],["neutro","Indiferente","#9bb0a2"],["frustrado","Frustrado","#ff9f43"],["revolta","Revoltado","#ff6b6b"]];
+const HUM = Object.fromEntries(HUMOR.map(([k, n, c]) => [k, {n, c}]));
+const MOM_JOGO = ["Virada","Golaço","Gol no fim","Defesaça","Atuação de gala","Arbitragem polêmica","Expulsão","Jogo truncado"];
+const MOM_VOCE = ["Primeira vez no estádio","Com a família","Com os amigos","Debaixo de chuva","Viajei pro jogo","Assisti sozinho"];
+const TAGFIX = {"Chuva":"Debaixo de chuva"};
+/* clássicos reconhecidos automaticamente */
+const DERBY = {};
+[["fla","flu","Fla-Flu"],["fla","vas","Clássico dos Milhões"],["fla","bot","Clássico da Rivalidade"],["flu","vas","Clássico dos Gigantes"],["flu","bot","Clássico Vovô"],["vas","bot","Clássico da Amizade"],
+ ["cor","pal","Dérbi"],["cor","sao","Majestoso"],["cor","san","Clássico Alvinegro"],["pal","sao","Choque-Rei"],["pal","san","Clássico da Saudade"],["sao","san","San-São"],
+ ["gre","int","Gre-Nal"],["cam","cru","Clássico Mineiro"],["bah","vit","Ba-Vi"],["cap","cfc","Atletiba"],["ceara","for","Clássico-Rei"],
+ ["sport","nautico","Clássico dos Clássicos"],["sport","santa-cruz","Clássico das Multidões"],["nautico","santa-cruz","Clássico das Emoções"],
+ ["ava","figueirense","Clássico da Capital"],["goias","vila-nova","Clássico Goiano"],["goias","atletico-goianiense","Clássico Goiano"],["vila-nova","atletico-goianiense","Clássico Goiano"],
+ ["rem","paysandu","Re-Pa"],["crb","csa","Clássico Alagoano"],["ponte-preta","guarani","Dérbi Campineiro"],["juventude","caxias","Ca-Ju"],
+ ["boca-juniors","river-plate","Superclássico"],["racing","independiente","Clássico de Avellaneda"],["penarol","nacional","Clássico uruguaio"],["cerro-porteno","olimpia","Superclássico paraguaio"],
+ ["universitario","alianza-lima","Clássico peruano"],["colo-colo","universidad-de-chile","Superclássico chileno"]
+].forEach(([a, b, n]) => { DERBY[a + "|" + b] = n; DERBY[b + "|" + a] = n; });
+/* fatos que o app já sabe sobre o jogo: ninguém precisa marcar */
+function factsOf(m){
+  const f = [];
+  const dz = DERBY[m.h + "|" + m.a]; if(dz) f.push(dz);
+  if(m.c !== "cl"){
+    const ch = CHAMP.get(ck(m.c, m.s)), leg = otherLeg(m);
+    if(m.f === "Final" && ch && (!leg || m.iv === "Volta") && (ch.ch === m.h || ch.ch === m.a)) f.push(`${TEAMS[ch.ch].n} campeão`);
+    else if(/^(Final|Semifinal)$/.test(m.f || "")) f.push(m.f);
+  } else f.push("Final");
+  if(m.pen) f.push("Pênaltis"); else if(m.aet) f.push("Prorrogação");
+  if(Math.abs(m.gh - m.ga) >= 3) f.push("Goleada");
+  return f;
+}
 
 function badge(t, size){
   const T = TEAMS[t] || {n:t, s:"?", c1:"#2a2f38", c2:"#f3f4f6"}, cls = "crest" + (size ? " " + size : "");
@@ -737,7 +863,7 @@ function matchRow(m, i, ctx){
   const quando = m.date ? fdate(m) : "sem data";
   const fase = phaseOf(m);
   const where = ctx === "fase" ? [m.iv, quando] : ctx === "comp" ? [fase, quando] : [m.lbl ? "" : fase, quando];
-  const tag = ctx ? "" : `${cdot(m.c)}${esc(m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}</span>`;
+  const tag = ctx ? "" : `${ctag(logoC(m), m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}`;
   const extra = [penTxt(m), m.aet && !m.pen ? "prorrogação" : ""].filter(Boolean).join(" · ");
   return `<button class="row" data-open="${m.id}">
       ${i ? `<span class="num">${i}</span>` : ""}
@@ -751,8 +877,8 @@ function matchRow(m, i, ctx){
 }
 function miniCard(m, soAno){
   const r = result(m);
-  return `<button class="card mini" data-open="${m.id}">
-      <div class="yr">${cdot(m.c)}${esc(chip(m.c))}</span><span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : fdate(m)}</span></div>
+  return `<button class="card mini" data-open="${m.id}" style="${duo(m)}">
+      <div class="yr">${ctag(logoC(m), chip(m.c))}<span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : fdate(m)}</span></div>
       <div class="ln${r < 0 ? " lo" : ""}">${badge(m.h, "xs")}<span>${esc(TEAMS[m.h].n)}</span><b>${m.gh}</b></div>
       <div class="ln${r > 0 ? " lo" : ""}">${badge(m.a, "xs")}<span>${esc(TEAMS[m.a].n)}</span><b>${m.ga}</b></div>
     </button>`;
@@ -760,15 +886,15 @@ function miniCard(m, soAno){
 /* registro no diário em forma de ingresso: o canhoto guarda a nota */
 function entryCard(l, withMatch){
   const m = l.m;
-  return `<div class="ticket">
+  return `<div class="ticket" style="${duo(m)}">
       <div class="main">
-        ${withMatch ? `<div class="tk-comp">${cdot(m.c)}${esc(m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}</span><span>${fdate(m)}</span></div>
+        ${withMatch ? `<div class="tk-comp">${ctag(logoC(m), m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}<span>${fdate(m)}</span></div>
         <button class="tk-m" data-open="${m.id}">${badge(m.h, "sm")}<span>${esc(TEAMS[m.h].s)}</span><b>${m.gh} x ${m.ga}</b><span>${esc(TEAMS[m.a].s)}</span>${badge(m.a, "sm")}</button>` : ""}
         ${l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
-        <div class="meta">${l.onde === "estadio" ? `<span class="pill done">Eu estava lá</span>` : `<span class="pill">${ONDE[l.onde]}</span>`}${(l.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}</div>
+        <div class="meta">${l.onde === "estadio" ? `<span class="pill done">Eu estava lá</span>` : `<span class="pill">${ONDE[l.onde]}</span>`}${l.humor && HUM[l.humor] ? `<span class="hum" style="--hc:${HUM[l.humor].c}"><i></i>${HUM[l.humor].n}</span>` : ""}${(l.tags || []).map(t => `<span class="tag">${esc(TAGFIX[t] || t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}</div>
         <div class="actions"><button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm primary" data-card="${m.id}">Gerar card</button></div>
       </div>
-      <div class="stub"><span class="l">nota</span><span class="n">${l.nota}</span></div>
+      <div class="stub"><span class="l">nota</span><span class="n">${l.nota}</span><span class="nl">${NOTAL[l.nota] || ""}</span></div>
     </div>`;
 }
 function feedCard(f, i){
@@ -872,9 +998,9 @@ function viewInicio(){
   let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(state.user.name)}.</div></div>`;
   if(mine){
     const lg = state.logs[mine.id];
-    html += `<div class="pitch mhero">
-      <div class="comp"><span>${esc(compOf(mine))}</span><span>${fdate(mine)}</span></div>
-      <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div><div class="score">${mine.gh} x ${mine.ga}</div><div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
+    html += `<div class="pitch mhero duo" style="${duo(mine)}">
+      <div class="comp"><span class="cl">${clogo(logoC(mine), "xs")}<span>${esc(compOf(mine))}</span></span><span>${fdate(mine)}</span></div>
+      <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div>${placar(mine)}<div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
       <div class="rate-row" id="quick">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${lg && lg.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div>
       <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar." : `Último jogo do ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
@@ -984,7 +1110,7 @@ function drawCamps(){
   $("#xBody").innerHTML = `<div class="cgrid">` + CORDER.map(c => {
     const L = MATCHES.filter(m => m.c === c);
     const last = [...CHAMP.values()].filter(x => x.c === c).sort((a, b) => b.s - a.s)[0];
-    return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}"><span class="dot"></span>
+    return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}">${clogo(c)}
       <div class="cn">${esc(c === "cl" ? "Finais históricas" : chip(c))}</div>
       <div class="cm">${c === "cl" ? "antes de 2020" : plural(L.length, "jogo", "jogos")}</div>
       ${last ? `<div class="ch">${badge(last.ch, "xs")}<span><b>${esc(TEAMS[last.ch].n)}</b><br>campeão ${last.s}</span></div>` : ""}
@@ -1024,12 +1150,13 @@ function viewJogo(id){
     info.push(`${m.iv === "Volta" ? "Ida" : "Volta"}: <button class="tlink" data-open="${leg.id}">${esc(TEAMS[leg.h].n)} ${leg.gh} x ${leg.ga} ${esc(TEAMS[leg.a].n)}</button> · agregado ${esc(H.s)} ${gH} x ${gA} ${esc(A.s)}`);
   }
   const ch = CHAMP.get(key);
-  if(m.f === "Final" && ch && (!leg || m.iv === "Volta")) info.push(`<b>${esc(TEAMS[ch.ch].n)} campeão</b>`);
+  if(m.f === "Final" && ch && (!leg || m.iv === "Volta") && !factsOf(m).includes(`${TEAMS[ch.ch].n} campeão`)) info.push(`<b>${esc(TEAMS[ch.ch].n)} campeão</b>`);
   const tbl = m.c !== "cl" && ((isLeague(m) && TAB[key]) || (m.f === "Fase de grupos" && TAB[key + "-" + m.d]));
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="pitch mhero">
-      <div class="comp"><span>${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
-      <div class="match"><button class="team tbtn" data-team="${m.h}">${badge(m.h, "lg")}${esc(H.n)}</button><div class="score">${m.gh} x ${m.ga}</div><button class="team tbtn" data-team="${m.a}">${badge(m.a, "lg")}${esc(A.n)}</button></div>
+    <div class="pitch mhero duo" style="${duo(m)}">
+      <div class="comp"><span class="cl">${clogo(logoC(m), "xs")}<span>${esc(compOf(m))}</span></span><span>${fdate(m)}</span></div>
+      <div class="match"><button class="team tbtn" data-team="${m.h}">${badge(m.h, "lg")}${esc(H.n)}</button>${placar(m)}<button class="team tbtn" data-team="${m.a}">${badge(m.a, "lg")}${esc(A.n)}</button></div>
+      ${factsOf(m).length ? `<div class="facts c">${factsOf(m).map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
       ${m.stadium ? `<div class="where">${esc(m.stadium)}</div>` : ""}
       ${info.length ? `<div class="where">${info.join("<br>")}</div>` : ""}
       ${m.note ? `<div class="mnote">${esc(m.note)}</div>` : ""}
@@ -1077,7 +1204,7 @@ function viewComp(c){
   if(!COMPN[c]){ back(); return; }
   const L = MATCHES.filter(m => m.c === c);
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="chead" style="--cc:${CCOL[c]};margin:2px 2px 6px"><span class="cdot"></span><div><div class="cn">${esc(c === "cl" ? "Finais históricas" : COMPN[c])}</div><div class="tm">${esc(CDESC[c])} · ${plural(L.length, "jogo", "jogos")}</div></div></div>`;
+    <div class="cban" style="--cc:${CCOL[c]}">${clogo(c, "lg")}<div><div class="cn">${esc(c === "cl" ? "Finais históricas" : COMPN[c])}</div><div class="tm">${esc(CDESC[c])} · ${plural(L.length, "jogo", "jogos")}</div></div></div>`;
   if(c === "cl"){
     html += `<div id="cLista" style="margin-top:10px"></div>`;
     $("#view").innerHTML = html; bindCommon();
@@ -1103,7 +1230,7 @@ function viewTemp(id, top){
   const seasons = [...new Set(MATCHES.filter(m => m.c === c).map(m => m.s))].sort((a, b) => b - a);
   const my = state.user.team;
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="card"><button class="chead tbtn" data-comp="${c}" style="--cc:${CCOL[c]};text-align:left"><span class="cdot"></span><div><div class="cn">${esc(compName(c, s))} ${s}</div><div class="tm">${plural(L.length, "jogo", "jogos")} na base</div></div></button>
+    <div class="card"><button class="chead tbtn" data-comp="${c}" style="--cc:${CCOL[c]};text-align:left">${clogo(c)}<div><div class="cn">${esc(compName(c, s))} ${s}</div><div class="tm">${plural(L.length, "jogo", "jogos")} na base</div></div></button>
     ${ch ? `<div class="champ">${badge(ch.ch, "lg")}<div><div class="k">Campeão</div><button class="nm tbtn" data-team="${ch.ch}">${esc(TEAMS[ch.ch].n)}</button><div class="vi">Vice: <button class="tlink" data-team="${ch.vi}">${esc(TEAMS[ch.vi].n)}</button></div></div></div>` : ""}
     </div>
     <div class="chips" id="tsSeas" style="margin-top:12px">${seasons.map(x => `<button data-s="${x}" class="${x === s ? "on" : ""}">${x}</button>`).join("")}</div>`;
@@ -1167,7 +1294,7 @@ function viewTime(id){
     const shown = tAllCamp ? cs : cs.slice(0, 6);
     html += `<h2>Campanhas${cs.length > 6 && !tAllCamp ? ` <button class="lnk" id="moreCamp">Ver todas</button>` : ""}</h2><div class="card" style="padding:2px 2px">` + shown.map(([c, s]) => {
       const cp = campaign(id, c, s);
-      return `<button class="camp" data-temp="${c}|${s}" data-mode="${hasTable(ck(c, s)) ? "tabela" : "jogos"}"><span class="y">${s}</span><span>${cdot(c)}${esc(chip(c))}</span></span><span class="r${cp.top ? " c" : ""}">${esc(cp.r)}</span></button>`;
+      return `<button class="camp" data-temp="${c}|${s}" data-mode="${hasTable(ck(c, s)) ? "tabela" : "jogos"}"><span class="y">${s}</span><span>${ctag(c, chip(c))}</span><span class="r${cp.top ? " c" : ""}">${esc(cp.r)}</span></button>`;
     }).join("") + `</div>`;
   }
   html += `<h2>Jogos</h2><div class="chips" id="tComp">${comps.map(([k, t]) => `<button data-c="${k}" class="${tc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
@@ -1361,28 +1488,48 @@ function ask(msg, ok, fn){
 function openLog(id){
   const m = M(id);
   const prev = state.logs[id];
-  const cur = Object.assign({nota:0, onde:"casa", craque:"", txt:"", tags:[]}, prev || {});
+  const cur = Object.assign({nota:0, onde:"casa", humor:"", craque:"", txt:"", tags:[]}, prev || {});
+  const fixT = t => TAGFIX[t] || t;
+  let tags = cur.tags.map(fixT);
+  const extra = tags.filter(t => !MOM_JOGO.includes(t) && !MOM_VOCE.includes(t));   /* etiquetas antigas continuam guardadas */
+  tags = tags.filter(t => !extra.includes(t));
+  const facts = factsOf(m);
+  const tagBtns = L => L.map(t => `<button data-t="${esc(t)}" class="${tags.includes(t) ? "on" : ""}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join("");
   openSheet(`
-    <div class="comp"><span>${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
+    <div class="comp"><span class="cl">${clogo(m.c, "xs")}${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
     <h3>${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}</h3>
-    <div class="field"><span class="lab">Sua nota</span><div class="rate-row" id="sNota" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${cur.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+    ${facts.length ? `<div class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+    <div class="field"><span class="lab">Sua nota</span>
+      <div class="rate-big"><b id="rN">${cur.nota || "–"}</b><span id="rL">${cur.nota ? NOTAL[cur.nota] : "Toque numa nota de 1 a 10"}</span></div>
+      <div class="rate-row meter" id="sNota" style="margin-top:10px">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${cur.nota === i + 1 ? "on" : cur.nota > i + 1 ? "fill" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+    <div class="field"><span class="lab">Como você saiu do jogo?</span><div class="humor" id="sHum">${HUMOR.map(([k, n, c]) => `<button data-h="${k}" style="--hc:${c}" class="${cur.humor === k ? "on" : ""}" aria-pressed="${cur.humor === k}"><i></i>${n}</button>`).join("")}</div></div>
     <div class="field"><span class="lab">Onde você assistiu</span><div class="seg" id="sOnde">${Object.keys(ONDE).map(k => `<button data-o="${k}" class="${cur.onde === k ? "on" : ""}">${ONDE[k]}</button>`).join("")}</div></div>
-    <div class="field"><span class="lab">Etiquetas</span><div class="tagset" id="sTags">${TAGS.map(t => `<button data-t="${esc(t)}" class="${cur.tags.includes(t) ? "on" : ""}" aria-pressed="${cur.tags.includes(t)}">${esc(t)}</button>`).join("")}</div></div>
-    <div class="field"><label for="sCraque">Craque do jogo (opcional)</label><input type="text" id="sCraque" maxlength="40" value="${esc(cur.craque)}" placeholder="Nome do jogador"></div>
-    <div class="field"><label for="sTxt">Observações (opcional)</label><textarea id="sTxt" maxlength="280" placeholder="Como foi o jogo?">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
+    <div class="field"><label for="sTxt">Sua resenha <span style="font-weight:500">(opcional)</span></label><textarea id="sTxt" maxlength="280" placeholder="Como foi? O que vai ficar na memória?">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
+    <details class="more" id="sMore" ${tags.length || cur.craque ? "open" : ""}><summary>Mais detalhes <span id="mCnt" class="cnt"></span></summary>
+      <div class="field"><span class="lab">O que marcou o jogo</span><div class="tagset" id="sMJ">${tagBtns(MOM_JOGO)}</div></div>
+      <div class="field"><span class="lab">E pra você</span><div class="tagset" id="sMV">${tagBtns(MOM_VOCE)}</div></div>
+      <div class="field"><label for="sCraque">Craque do jogo</label><input type="text" id="sCraque" maxlength="40" value="${esc(cur.craque)}" placeholder="Nome do jogador"></div>
+    </details>
     <div class="actions"><button class="btn" id="sSave">Salvar</button><button class="btn primary" id="sCard">Salvar e gerar card</button></div>
     ${prev ? `<button class="btn ghost block" id="sDel" style="margin-top:10px;color:var(--danger)">Apagar registro</button>` : ""}
   `);
-  let nota = cur.nota, onde = cur.onde, tags = cur.tags.slice();
-  $("#sNota").querySelectorAll("button").forEach(b => b.onclick = () => { nota = +b.dataset.n; $("#sNota").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
-  $("#sOnde").querySelectorAll("button").forEach(b => b.onclick = () => { onde = b.dataset.o; $("#sOnde").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
-  $("#sTags").querySelectorAll("button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); });
+  let nota = cur.nota, onde = cur.onde, humor = cur.humor;
+  const cnt = () => { const n = tags.length + ($("#sCraque").value.trim() ? 1 : 0); $("#mCnt").textContent = n ? `· ${n} ${n === 1 ? "item" : "itens"}` : ""; };
+  $$("#sNota button").forEach(b => b.onclick = () => {
+    nota = +b.dataset.n;
+    $$("#sNota button").forEach(x => { const v = +x.dataset.n; x.classList.toggle("on", v === nota); x.classList.toggle("fill", v < nota); });
+    $("#rN").textContent = nota; $("#rL").textContent = NOTAL[nota];
+  });
+  $$("#sHum button").forEach(b => b.onclick = () => { humor = humor === b.dataset.h ? "" : b.dataset.h; $$("#sHum button").forEach(x => { x.classList.toggle("on", x.dataset.h === humor); x.setAttribute("aria-pressed", x.dataset.h === humor); }); });
+  $$("#sOnde button").forEach(b => b.onclick = () => { onde = b.dataset.o; $$("#sOnde button").forEach(x => x.classList.toggle("on", x === b)); });
+  $$("#sMJ button, #sMV button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); cnt(); });
+  $("#sCraque").oninput = cnt; cnt();
   $("#sTxt").oninput = e => $("#cnt").textContent = e.target.value.length;
-  const refresh = () => { const s = window.scrollY; render(); window.scrollTo(0, s); };
+  const refresh = () => rerender();
   const commit = () => {
-    if(!nota){ toast("Escolha uma nota de 1 a 10"); return false; }
+    if(!nota){ toast("Escolha uma nota de 1 a 10"); $("#sNota").scrollIntoView({block:"center", behavior:"smooth"}); return false; }
     const p = state.logs[id];
-    state.logs[id] = {nota, onde, tags, craque: $("#sCraque").value.trim(), txt: $("#sTxt").value.trim(), ts: p ? p.ts : Date.now()};
+    state.logs[id] = {nota, onde, humor, tags: extra.concat(tags), craque: $("#sCraque").value.trim(), txt: $("#sTxt").value.trim(), ts: p ? p.ts : Date.now()};
     save(); return true;
   };
   $("#sSave").onclick = () => { if(commit()){ closeSheet(); toast("Salvo no diário"); refresh(); } };
@@ -1394,113 +1541,244 @@ function openLog(id){
 
 /* ---------- card para compartilhar ---------- */
 const imgCache = {};
-function crestImg(t){
-  const T = TEAMS[t];
-  if(!T.e || badge.miss[t]) return Promise.resolve(null);
-  return imgCache[t] || (imgCache[t] = fetch("escudos/" + T.e)
-    .then(r => { if(!r.ok) throw new Error("sem escudo"); return r.blob(); })
+function loadImg(key, url){
+  return imgCache[key] || (imgCache[key] = fetch(url)
+    .then(r => { if(!r.ok) throw new Error("sem imagem"); return r.blob(); })
     .then(b => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(new Blob([b], {type:"image/png"})); }))
     .catch(() => null));
 }
+function crestImg(t){
+  const T = TEAMS[t];
+  if(!T.e || badge.miss[t]) return Promise.resolve(null);
+  return loadImg("t:" + t, "escudos/" + T.e);
+}
+const logoImg = c => !c || c === "cl" ? Promise.resolve(null) : loadImg("c:" + c, `ligas/${c}.png`);
 function wrap(ctx, text, maxW){
   const words = text.split(/\s+/); const lines = []; let line = "";
   for(const w of words){ const t = line ? line + " " + w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
   if(line) lines.push(line); return lines;
 }
-function drawBadge(ctx, t, x, y, r, img){
+/* cores */
+const rgb = h => { h = h.replace("#", ""); if(h.length === 3) h = h.replace(/./g, x => x + x); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const hex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const isWhite = c => lum(c) > .8;
+/* temas do card: as cores de um dos times, do campeonato ou o gramado */
+function cardThemes(m){
+  const th = [];
+  [m.h, m.a].forEach(t => {
+    const T = TEAMS[t];
+    let pc = isWhite(T.c1) ? T.c2 : T.c1, sc = pc === T.c1 ? T.c2 : T.c1;
+    if(isWhite(pc)){ pc = "#2d5641"; sc = "#ffffff"; }
+    th.push({k:"t:" + t, lbl:T.n, team:t, pc, sc});
+  });
+  const lc = logoC(m);
+  if(lc !== "cl") th.push({k:"c:" + lc, lbl:chip(lc), comp:lc, pc:({pau:"#1f3c94", car:"#10284a"})[lc] || CCOL[lc], sc:"#ffffff"});
+  th.push({k:"g", lbl:"Gramado", pc:"#14402a", sc:"#ffffff"});
+  return th;
+}
+function drawCrest(ctx, t, x, y, s, img){
   const T = TEAMS[t];
   ctx.save();
-  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
   if(img){
-    ctx.fillStyle = "#f1f2f4"; ctx.fill(); ctx.restore();
-    const s = r * 1.48, k = Math.min(s / img.width, s / img.height), w = img.width * k, h = img.height * k;
+    ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    const k = Math.min(s / img.width, s / img.height), w = img.width * k, h = img.height * k;
     ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
   } else {
-    ctx.fillStyle = T.c1; ctx.fill(); ctx.restore();
-    const ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
-    ctx.lineWidth = 10; ctx.strokeStyle = ink; ctx.stroke();
-    ctx.fillStyle = ink; ctx.font = "800 58px system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+    const r = s / 2 - 6, ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = T.c1; ctx.fill();
+    ctx.lineWidth = 9; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = `800 54px "Barlow Condensed", system-ui, sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(T.s, x, y + 3);
   }
+  ctx.restore();
 }
-async function renderCard(id){
+async function renderCard(id, themeKey){
   const m = M(id), l = state.logs[id], u = state.user;
-  const [ih, ia] = await Promise.all([crestImg(m.h), crestImg(m.a)]);
-  try{ await Promise.all([document.fonts.load('800 72px "Barlow Condensed"'), document.fonts.load("600 40px Barlow"), document.fonts.load("italic 500 50px Barlow")]); }catch(e){}
-  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const themes = cardThemes(m);
+  const th = themes.find(t => t.k === themeKey) || themes[0];
+  const [ih, ia, il] = await Promise.all([crestImg(m.h), crestImg(m.a), logoImg(logoC(m))]);
+  try{ await Promise.all([document.fonts.load('800 72px "Barlow Condensed"'), document.fonts.load('700 44px "Barlow Condensed"'), document.fonts.load("600 40px Barlow"), document.fonts.load("700 40px Barlow"), document.fonts.load("italic 500 50px Barlow")]); }catch(e){}
+  const W = 1080, H = 1920;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
   const F = (w, s) => `${w} ${s}px Barlow, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`;
   const FD = (w, s) => `${w} ${s}px "Barlow Condensed", "Arial Narrow", system-ui, sans-serif`;
-  const g = ctx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, "#143823"); g.addColorStop(1, "#06100a");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
-  ctx.fillStyle = "rgba(255,255,255,.025)"; for(let x = 0; x < 1080; x += 180) ctx.fillRect(x, 0, 90, 1920);
-  const fav = isMine(m) ? u.team : m.h;
-  ctx.fillStyle = teamTint(TEAMS[fav]); ctx.fillRect(0, 0, 1080, 18);
-  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  ctx.font = FD(800, 72); let lx = 90; [["G", "#f3f4f6"], ["O", "#ffd84a"], ["LBOOK", "#f3f4f6"]].forEach(([t, c]) => { ctx.fillStyle = c; ctx.fillText(t, lx, 170); lx += ctx.measureText(t).width + 4; });
-  ctx.fillStyle = "#9bb0a2"; ctx.font = F(500, 40);
-  const head = `${compOf(m)} · ${fdate(m)}`; let hs = 40; while(ctx.measureText(head).width > 900 && hs > 24){ hs -= 2; ctx.font = F(500, hs); } ctx.fillText(head, 90, 240);
-  // placar
-  drawBadge(ctx, m.h, 200, 470, 112, ih); drawBadge(ctx, m.a, 880, 470, 112, ia);
-  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#f3f4f6"; ctx.font = FD(800, 150); ctx.fillText(`${m.gh} x ${m.ga}`, 540, 522);
-  if(m.pen){ ctx.fillStyle = "#9bb0a2"; ctx.font = F(600, 36); ctx.fillText(penTxt(m), 540, 575); }
-  const fitName = (t, x) => { let sz = 46; do { ctx.font = F(700, sz); sz -= 2; } while(ctx.measureText(t).width > 300 && sz > 24); ctx.fillText(t, x, 660); }; ctx.fillStyle = "#f3f4f6"; fitName(TEAMS[m.h].n, 200); fitName(TEAMS[m.a].n, 880);
-  // nota
-  ctx.textAlign = "left"; ctx.fillStyle = "#9bb0a2"; ctx.font = F(600, 40); ctx.fillText("MINHA NOTA", 90, 820);
-  ctx.fillStyle = "#ffd84a"; ctx.font = FD(800, 330); ctx.fillText(String(l.nota), 80, 1100);
-  const nw = ctx.measureText(String(l.nota)).width;
-  ctx.fillStyle = "#6f8677"; ctx.font = FD(800, 120); ctx.fillText("/10", 100 + nw, 1100);
-  for(let i = 0; i < 10; i++){ ctx.fillStyle = i < l.nota ? "#ffd84a" : "#21402f"; ctx.beginPath(); ctx.roundRect(90 + i * 92, 1150, 76, 26, 13); ctx.fill(); }
-  let y = 1290;
-  if(l.onde === "estadio"){
-    ctx.font = F(800, 40); const st = (m.stadium || "").split(",")[0]; let label = st ? `EU ESTAVA LÁ · ${st.toUpperCase()}` : "EU ESTAVA LÁ";
-    if(ctx.measureText(label).width > 836) label = "EU ESTAVA LÁ";
-    const w = ctx.measureText(label).width + 64;
-    ctx.fillStyle = "rgba(255,216,74,.14)"; ctx.beginPath(); ctx.roundRect(90, y - 58, w, 84, 42); ctx.fill();
-    ctx.strokeStyle = "#ffd84a"; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = "#ffd84a"; ctx.fillText(label, 122, y); y += 110;
+  const sp = v => { if("letterSpacing" in ctx) ctx.letterSpacing = v; };
+  const fit = (txt, w0, max, min, wgt, fam) => { let s = max; do { ctx.font = (fam || F)(wgt, s); s -= 2; } while(ctx.measureText(txt).width > w0 && s > min); };
+
+  /* fundo */
+  const g = ctx.createLinearGradient(0, 0, W * .35, H);
+  if(th.k === "g"){ g.addColorStop(0, "#17472c"); g.addColorStop(1, "#06100a"); }
+  else { g.addColorStop(0, mix(th.pc, "#000000", lum(th.pc) > .5 ? .5 : .3)); g.addColorStop(1, mix(th.pc, "#000000", .86)); }
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if(th.k === "g"){
+    ctx.fillStyle = "rgba(255,255,255,.035)"; for(let y = 0; y < H; y += 160) ctx.fillRect(0, y, W, 80);
+    ctx.strokeStyle = "rgba(255,255,255,.09)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(W / 2, H / 2, 230, 0, Math.PI * 2); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+  } else if(th.team){
+    ctx.save(); ctx.globalAlpha = .08; ctx.fillStyle = th.sc; for(let x = 35; x < W; x += 150) ctx.fillRect(x, 0, 75, H); ctx.restore();
   } else {
-    ctx.fillStyle = "#9bb0a2"; ctx.font = F(600, 40); ctx.fillText(`Assisti ${ONDE[l.onde].toLowerCase()}`, 90, y); y += 90;
+    ctx.save(); ctx.globalAlpha = .06; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 28; for(let x = -H; x < W; x += 120){ ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + H, 0); ctx.stroke(); } ctx.restore();
   }
-  if(l.tags && l.tags.length){
-    ctx.fillStyle = "#ffe7a0"; ctx.font = F(600, 38);
-    const t = wrap(ctx, l.tags.join("  ·  "), 900).slice(0, 2); t.forEach(s => { ctx.fillText(s, 90, y); y += 56; }); y += 30;
+  /* marca d'água: escudo do time ou logo do campeonato */
+  const wm = th.team ? (th.team === m.h ? ih : ia) : th.comp ? il : null;
+  if(wm && !(th.comp && WIDE[th.comp])){
+    ctx.save(); ctx.globalAlpha = th.team ? .16 : .12; ctx.translate(860, 300); ctx.rotate(-.18);
+    const s = 820, k = Math.min(s / wm.width, s / wm.height); ctx.drawImage(wm, -wm.width * k / 2, -wm.height * k / 2, wm.width * k, wm.height * k); ctx.restore();
   }
-  if(l.txt){
-    ctx.fillStyle = "#f3f4f6"; ctx.font = F("italic 500", 50);
-    const limit = l.craque ? 1660 : 1740;
-    const room = Math.max(1, Math.floor((limit - y) / 66) + 1);
-    const lines = wrap(ctx, `“${l.txt}”`, 900);
-    const shown = lines.slice(0, Math.min(6, room));
-    if(lines.length > shown.length) shown[shown.length - 1] = shown[shown.length - 1].replace(/\s*\S*$/, "") + "…”";
-    shown.forEach(t => { ctx.fillText(t, 90, y); y += 66; });
-    y += 20;
+  const vg = ctx.createRadialGradient(W / 2, H * .55, 300, W / 2, H * .55, 1200); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)");
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+
+  /* planeja o miolo do ingresso para saber a altura dele */
+  const X0 = 110, X1 = 970, R = 34, NR = 36, TW = X1 - X0, STUB = 360;
+  const paper = "#f6f2e7", ink = "#16211b", muted = "#6c736b";
+  const st = (m.stadium || "").split(",")[0];
+  ctx.font = F(700, 30);
+  const inPill = l.onde === "estadio" && st && ctx.measureText(`Eu estava lá · ${st}`).width <= 520;
+  const p1 = l.onde === "estadio" ? (inPill ? `Eu estava lá · ${st}` : "Eu estava lá") : `Assisti ${ONDE[l.onde].toLowerCase()}`;
+  const hum = l.humor && HUM[l.humor] ? HUM[l.humor] : null;
+  const twoRows = !!hum && 150 + ctx.measureText(p1).width + 48 + 14 + ctx.measureText(hum.n).width + 78 > 930;
+  const fx = factsOf(m), marks = fx.concat((l.tags || []).map(x => TAGFIX[x] || x).filter(x => !fx.includes(x)));
+  ctx.font = F(700, 32); const mk = marks.length ? wrap(ctx, marks.join("  ·  "), 780).slice(0, 2) : [];
+  let hb = (twoRows ? 74 : 0) + 86 + (mk.length ? mk.length * 46 + 22 : 0);
+  const craqueH = l.craque ? 72 : 0, MAXB = 460;
+  ctx.font = F("italic 500", 44);
+  let ql = l.txt ? wrap(ctx, `“${l.txt}”`, 780) : [];
+  const qn = Math.max(0, Math.min(6, ql.length, Math.floor((MAXB - hb - craqueH) / 58)));
+  if(ql.length > qn && qn) ql = ql.slice(0, qn), ql[qn - 1] = ql[qn - 1].replace(/\s*\S*$/, "") + "…”"; else ql = ql.slice(0, qn);
+  hb += ql.length * 58 + craqueH;
+  /* posição: o ingresso fica no meio do card, com a marca em cima e o @ embaixo */
+  const endRel = l.craque ? hb - 48 : ql.length ? hb - 52 : mk.length ? hb - 68 : (twoRows ? 74 : 0);
+  const total = 630 + endRel + 70 + STUB;
+  const T = Math.round(Math.max(240, (H - (total + 150 + 110)) / 2 + 150)), YP = T + 630 + endRel + 70, Y0 = T, Y1 = YP + STUB;
+
+  /* topo */
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.font = FD(800, 78); let lx = 110;
+  ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 16;
+  [["G", "#f6f7f2"], ["O", "#ffd84a"], ["LBOOK", "#f6f7f2"]].forEach(([t, cc]) => { ctx.fillStyle = cc; ctx.fillText(t, lx, T - 70); lx += ctx.measureText(t).width + 4; });
+  ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MEU INGRESSO", 970, T - 80); sp("0px");
+  ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+
+  /* o ingresso */
+  const stub = th.k === "g" ? "#14402a" : th.pc, sink = cr(stub, "#ffffff") >= cr(stub, "#16211b") ? "#ffffff" : "#16211b";
+  const tk = document.createElement("canvas"); tk.width = W; tk.height = H;
+  const t = tk.getContext("2d");
+  t.fillStyle = paper; t.beginPath(); t.roundRect(X0, Y0, TW, Y1 - Y0, R); t.fill();
+  t.save(); t.beginPath(); t.roundRect(X0, Y0, TW, Y1 - Y0, R); t.clip(); t.fillStyle = stub; t.fillRect(X0, YP, TW, Y1 - YP); t.restore();
+  /* marca d'água clarinha no papel */
+  if(wm && !(th.comp && WIDE[th.comp])){ t.save(); t.globalAlpha = .045; const s = Math.min(560, YP - T - 520), k = Math.min(s / wm.width, s / wm.height); t.drawImage(wm, W / 2 - wm.width * k / 2, (T + 500 + YP) / 2 - wm.height * k / 2, wm.width * k, wm.height * k); t.restore(); }
+  /* recortes do canhoto */
+  t.globalCompositeOperation = "destination-out";
+  [X0, X1].forEach(x => { t.beginPath(); t.arc(x, YP, NR, 0, Math.PI * 2); t.fill(); });
+  t.globalCompositeOperation = "source-over";
+  t.strokeStyle = "rgba(22,33,27,.35)"; t.lineWidth = 4; t.setLineDash([16, 14]); t.beginPath(); t.moveTo(X0 + NR + 14, YP); t.lineTo(X1 - NR - 14, YP); t.stroke(); t.setLineDash([]);
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.drawImage(tk, 0, 0); ctx.restore();
+
+  /* cabeçalho: logo do campeonato, nome e data */
+  const wide = WIDE[logoC(m)], lw = il ? (wide ? 176 : 104) : 0, lh = 104;
+  if(il){
+    ctx.save(); ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,.12)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.beginPath(); ctx.roundRect(150, T + 36, lw, lh, 22); ctx.fill(); ctx.restore();
+    const k = Math.min((lw - 28) / il.width, (lh - 28) / il.height);
+    ctx.drawImage(il, 150 + lw / 2 - il.width * k / 2, T + 36 + lh / 2 - il.height * k / 2, il.width * k, il.height * k);
   }
-  if(l.craque){ ctx.fillStyle = "#9bb0a2"; ctx.font = F(600, 42); ctx.fillText(`Craque do jogo: ${l.craque}`, 90, Math.min(y + 10, 1740)); }
-  ctx.fillStyle = "#21402f"; ctx.fillRect(90, 1790, 900, 2);
-  ctx.fillStyle = "#f3f4f6"; ctx.font = F(700, 40); ctx.fillText(`@${u.name}`, 90, 1855);
-  ctx.textAlign = "right"; ctx.fillStyle = "#9bb0a2"; ctx.font = F(500, 36); ctx.fillText("registrado no Golbook", 990, 1855);
+  const tx = il ? 150 + lw + 26 : 150, tw = X1 - 40 - tx;
+  const cname = m.lbl ? m.lbl.split(" · ")[0] : `${compName(m.c, m.s)} ${m.s}`;
+  const cfase = m.lbl ? m.lbl.split(" · ").slice(1).join(" · ") : phaseOf(m);
+  ctx.textAlign = "left"; ctx.fillStyle = ink; fit(cname, tw, 48, 30, 800, FD); ctx.fillText(cname, tx, T + 82);
+  ctx.fillStyle = muted; const sub = [cfase, fdate(m)].filter(Boolean).join(" · "); fit(sub, tw, 32, 22, 600); ctx.fillText(sub, tx, T + 126);
+  ctx.strokeStyle = "rgba(22,33,27,.14)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(150, T + 176); ctx.lineTo(930, T + 176); ctx.stroke();
+
+  /* placar */
+  const CY = T + 342;
+  drawCrest(ctx, m.h, 262, CY, 176, ih); drawCrest(ctx, m.a, 818, CY, 176, ia);
+  const tile = (v, x) => {
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#18241d"; ctx.beginPath(); ctx.roundRect(x, CY - 84, 116, 168, 16); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.roundRect(x, CY - 84, 116, 84, [16, 16, 0, 0]); ctx.fill();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
+    fit(String(v), 100, 132, 70, 800, FD); ctx.fillText(String(v), x + 58, CY + 8);
+    ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(x, CY - 2, 116, 4);
+  };
+  tile(m.gh, 540 - 22 - 116); tile(m.ga, 540 + 22);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "center"; ctx.fillStyle = ink;
+  [[m.h, 262], [m.a, 818]].forEach(([tm, x]) => { fit(TEAMS[tm].n, 290, 40, 24, 700); ctx.fillText(TEAMS[tm].n, x, T + 492); });
+  const info = [m.pen ? penTxt(m) : m.aet ? "na prorrogação" : "", inPill ? "" : st].filter(Boolean).join(" · ");
+  if(info){ ctx.fillStyle = muted; fit(info, 760, 30, 22, 600); ctx.fillText(info, 540, T + 548); }
+
+  /* o que você viveu */
+  let y = T + 630;
+  const pill = (txt, x, opt) => {
+    ctx.font = F(700, 30); const w = ctx.measureText(txt).width + 48 + (opt.dot ? 30 : 0);
+    ctx.beginPath(); ctx.roundRect(x, y - 40, w, 58, 29);
+    if(opt.fill){ ctx.fillStyle = opt.fill; ctx.fill(); } else { ctx.strokeStyle = "rgba(22,33,27,.28)"; ctx.lineWidth = 3; ctx.stroke(); }
+    let px = x + 24;
+    if(opt.dot){ ctx.fillStyle = opt.dot; ctx.beginPath(); ctx.arc(px + 9, y - 11, 10, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(22,33,27,.35)"; ctx.lineWidth = 2; ctx.stroke(); px += 30; }
+    ctx.textAlign = "left"; ctx.fillStyle = opt.ink || ink; ctx.fillText(txt, px, y);
+    return x + w + 14;
+  };
+  let px = pill(p1, 150, l.onde === "estadio" ? {fill: ink, ink: "#ffd84a"} : {});
+  if(hum){ if(twoRows){ y += 74; px = 150; } pill(hum.n, px, {dot: hum.c}); }
+  y += 86;
+  if(mk.length){
+    ctx.textAlign = "left"; ctx.fillStyle = ink; ctx.font = F(700, 32);
+    mk.forEach(s => { ctx.fillText(s, 150, y); y += 46; });
+    y += 22;
+  }
+  if(ql.length){ ctx.fillStyle = ink; ctx.font = F("italic 500", 44); ql.forEach(s => { ctx.fillText(s, 150, y + 6); y += 58; }); }
+  if(l.craque){ ctx.fillStyle = muted; ctx.font = F(600, 32); ctx.fillText(`Craque do jogo: ${l.craque}`, 150, y + 24); }
+
+  /* canhoto: a nota */
+  ctx.textAlign = "left"; ctx.fillStyle = sink; ctx.globalAlpha = .75; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MINHA NOTA", 150, YP + 76); sp("0px"); ctx.globalAlpha = 1;
+  ctx.font = FD(800, 250); ctx.fillText(String(l.nota), 138, YP + 298);
+  const nw = ctx.measureText(String(l.nota)).width;
+  ctx.globalAlpha = .55; ctx.font = FD(800, 90); ctx.fillText("/10", 150 + nw, YP + 298); ctx.globalAlpha = 1;
+  ctx.textAlign = "right"; fit(NOTAL[l.nota], 380, 70, 40, 800, FD); ctx.fillText(NOTAL[l.nota].toUpperCase(), 930, YP + 162);
+  for(let i = 0; i < 10; i++){ ctx.globalAlpha = i < l.nota ? 1 : .22; ctx.fillStyle = sink; ctx.beginPath(); ctx.roundRect(566 + i * 37, YP + 192, 31, 20, 10); ctx.fill(); }
+  ctx.globalAlpha = .5; const rnd = seeded(id + "|" + u.name); let bx = 640;
+  while(bx < 930){ const w = 2 + Math.floor(rnd() * 3) * 2; ctx.fillRect(bx, YP + 248, w, 58); bx += w + 3 + Math.floor(rnd() * 3) * 2; }
+  ctx.globalAlpha = 1;
+
+  /* rodapé */
+  ctx.textAlign = "left"; ctx.fillStyle = "#f6f7f2"; ctx.font = F(700, 38); ctx.fillText(`@${u.name}`, 110, Y1 + 96);
+  ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = F(500, 32); ctx.fillText("registrado no Golbook", 970, Y1 + 96);
   return c;
 }
 async function openCard(id){
-  openSheet(`<div class="cardwrap"><h3>Seu card</h3><div id="cv"><p class="note">Montando o card…</p></div>
+  const m = M(id), themes = cardThemes(m);
+  let cur = (themes.find(t => t.team && t.team === state.user.team) || themes[0]).k;
+  openSheet(`<div class="cardwrap"><h3>Seu card</h3>
+    <div class="themes" id="cTh" role="radiogroup" aria-label="Tema do card">${themes.map(t => `<button data-k="${t.k}" role="radio" aria-checked="${t.k === cur}" class="${t.k === cur ? "on" : ""}"><i style="--a:${t.pc};--b:${t.k === "g" ? "#0b2416" : t.sc}"></i>${esc(t.lbl)}</button>`).join("")}</div>
+    <div id="cv"><p class="note">Montando o card…</p></div>
     <div class="actions" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" id="dl">Baixar imagem</button><button class="btn primary" id="sh">Compartilhar</button></div>
     <p class="note">No app de verdade, o botão abre direto os stories do Instagram.</p></div>`);
-  const c = await renderCard(id);
-  const cv = $("#cv"); if(!cv) return;
-  cv.innerHTML = ""; cv.appendChild(c);
+  let c = null, seq = 0;
+  const draw = async () => {
+    const my = ++seq;
+    const cv0 = await renderCard(id, cur);
+    const cv = $("#cv"); if(!cv || my !== seq) return;
+    c = cv0; cv.innerHTML = ""; cv.appendChild(c);
+  };
+  $$("#cTh button").forEach(b => b.onclick = () => {
+    cur = b.dataset.k; $$("#cTh button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); draw();
+  });
+  await draw();
   const fname = `golbook-${id}.png`;
-  const download = () => c.toBlob(async blob => {
+  const download = () => c && c.toBlob(async blob => {
     try{
       const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
       if(dl){ await dl.save({filename: fname, data: blob}); return; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
     }catch(e){ toast("Download cancelado"); }
   }, "image/png");
-  $("#dl").onclick = download;
+  const dlb = $("#dl"); if(!dlb) return;
+  dlb.onclick = download;
   $("#sh").onclick = () => {
+    if(!c) return;
     c.toBlob(async blob => {
       try{
         const file = new File([blob], fname, {type:"image/png"});
