@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08130d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão e Carioca, com escudos de 436 clubes. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação oficial de cada Brasileirão e de cada grupo, os campeões de cada temporada, a página de cada clube com títulos, campanhas e retrospecto, e os jogos que aconteceram neste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Visual escuro de gramado à noite com destaque amarelo.">
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão e Carioca, com escudos de 436 clubes. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. O diário guarda cada jogo como um ingresso com a nota no canhoto. Visual escuro de gramado à noite com destaque amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+body{background:radial-gradient(ellipse 90% 340px at 50% -80px,rgba(255,216,74,.07),transparent 70%) no-repeat,var(--bg)}
 body{min-height:100vh;overflow-x:clip;font-size:16px;line-height:1.45}
 img{max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -75,8 +76,10 @@ h2 .lnk{font-family:var(--fb);font-size:14px;font-weight:600;color:var(--acc);ba
 .list{display:flex;flex-direction:column;gap:10px}
 
 /* linha de jogo */
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px}
-button.card.row{width:100%;text-align:left}
+.row{display:flex;align-items:center;gap:12px;padding:12px 4px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;border-radius:0}
+.row:hover{background:rgba(255,255,255,.02)}
+.rows .row:last-child{border-bottom:0}
+.mynota{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-family:var(--fd);font-weight:800;font-size:20px;display:grid;place-items:center}
 .row .teams{flex:1;display:flex;flex-direction:column;gap:6px}
 .row .line{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600}
 .row .line .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -90,13 +93,12 @@ button.card.row{width:100%;text-align:left}
 .ct::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
 .pill{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);white-space:nowrap;flex:none}
 .pill.done{background:rgba(255,216,74,.12);border-color:rgba(255,216,74,.45);color:var(--acc);font-weight:700}
-#lista .row,#tLista .row,#hLista .row{margin-bottom:10px}
 .group{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--ink);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
 .group::after{content:"";flex:1;height:1px;background:var(--line)}
 
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(8,19,13,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav.tabs button{background:none;border:0;padding:11px 0 13px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs button{background:none;border:0;padding:10px 0 12px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600}
 nav.tabs button.on{color:var(--acc)}
 nav.tabs svg{width:23px;height:23px}
 
@@ -295,10 +297,15 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .prof .tm{color:var(--muted);font-size:14px;margin-top:2px}
 .prof .btn{margin-left:auto}
 .favs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.fav{aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(170deg,#163a27,#0f2419);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
-.fav .sc{font-family:var(--fd);font-weight:800;font-size:19px}
-.fav .yr{font-size:13px;color:var(--muted)}
-.fav.empty-slot{border-style:dashed;color:var(--muted);font-size:24px;background:none}
+.fav{aspect-ratio:3/4.3;border:0;border-radius:12px;background:linear-gradient(170deg,#1d4630,#112a1d);display:flex;flex-direction:column;padding:0;overflow:hidden;
+  --cut:radial-gradient(circle 7px at 0 calc(100% - 30px),#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% calc(100% - 30px),#0000 96%,#000) right/51% 100% no-repeat;-webkit-mask:var(--cut);mask:var(--cut)}
+.fav .fa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 4px 4px}
+.fav .sc{font-family:var(--fd);font-weight:800;font-size:19px;line-height:1}
+.fav .cr{display:flex}
+.fav .cr .crest+.crest{margin-left:-7px}
+.mhero .comp span:last-child{white-space:nowrap}
+.fav .fy{height:30px;display:grid;place-items:center;border-top:2px dashed rgba(255,255,255,.16);font-family:var(--fd);font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.04em}
+.fav.empty-slot{border:1px dashed var(--line2);color:var(--muted);font-size:24px;background:none;align-items:center;justify-content:center;-webkit-mask:none;mask:none}
 .hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
 .hb i{display:block;height:10px;border-radius:99px;background:var(--cc,var(--acc))}
 .hb span:last-child{text-align:right;font-family:var(--fd);font-size:17px;font-weight:700}
@@ -315,6 +322,44 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .champ .vi{font-size:14px;color:var(--muted);margin-top:2px}
 button.hb{text-align:left;min-height:36px}
 .h2hhead .team{font-size:14px}
+/* início */
+.hello{margin:6px 2px 16px}
+.hello .day{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.hello .hi{font-family:var(--fd);font-size:34px;font-weight:800;line-height:1.05;margin-top:4px}
+.rows{display:flex;flex-direction:column}
+.btn.sm{min-height:40px;padding:8px 13px;font-size:14px}
+.seg2.wide{display:grid;width:100%;margin:8px 0 12px}
+.fbtn.ghost{background:none;border-style:dashed}
+.tchips{display:flex;gap:8px;overflow-x:auto;margin:6px 0 6px;padding-bottom:4px;scrollbar-width:none}
+.tchips::-webkit-scrollbar{display:none}
+.tchips button{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:99px;padding:5px 14px 5px 6px;font-weight:600;font-size:15px;min-height:44px}
+
+/* ingresso: o canhoto guarda a nota */
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 76px;background:linear-gradient(160deg,#18392a,#10261a);border-radius:16px;
+  --cut:radial-gradient(circle 9px at calc(100% - 76px) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 76px) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--cut);mask:var(--cut)}
+.ticket .main{padding:14px 14px 12px}
+.ticket .stub{border-left:2px dashed rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px}
+.ticket .stub .n{font-family:var(--fd);font-size:44px;font-weight:800;color:var(--acc);line-height:.9}
+.ticket .stub .l{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.ticket .tk-comp{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ticket .tk-m{display:flex;align-items:center;gap:8px;margin-top:10px;background:none;border:0;padding:0;font-weight:700;font-size:16px;text-align:left}
+.ticket .tk-m b{font-family:var(--fd);font-size:24px;font-weight:800;margin:0 2px}
+.ticket .txt{margin-top:10px;font-size:16px;line-height:1.45}
+.ticket .meta{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
+.ticket .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* perfil e time */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.nums div{padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{font-family:var(--fd);font-size:28px;font-weight:800;line-height:1}
+.nums b.a{color:var(--acc)}
+.nums span{font-size:12px;color:var(--muted)}
+.tban .rec{display:flex;gap:12px;margin-top:10px;font-size:14px;color:#d8e7dc;flex-wrap:wrap}
+.tban .rec b{font-family:var(--fd);font-size:20px;color:#fff;font-weight:800}
+.tban .rec b.v{color:var(--win)} .tban .rec b.d{color:var(--loss)}
+.tact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tit .yrs{color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -328,10 +373,11 @@ button.hb{text-align:left;min-height:36px}
 </div>
 
 <nav class="tabs"><div class="in">
-  <button data-tab="jogos" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.2 3.6h-3.6L9 9.2z"/></svg>Jogos</button>
+  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-tab="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Explorar</button>
   <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg>Amigos</button>
   <button data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path d="M13 7h8M13 16h8"/></svg>Listas</button>
-  <button data-tab="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Diário</button>
+  <button data-tab="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7.5a1.5 1.5 0 0 0 0 3v6A1.5 1.5 0 0 0 5.5 18h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 1 0-3V7.5A1.5 1.5 0 0 0 18.5 6h-13A1.5 1.5 0 0 0 4 7.5z"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>Diário</button>
 </div></nav>
 
 <div class="scrim" id="scrim"></div>
@@ -396,7 +442,7 @@ const SAMPLE_LISTS = [
 const ONDE = {estadio:"Estádio", casa:"Em casa", bar:"No bar"};
 const TAGS = ["Virada","Golaço","Pênaltis","Clássico","Título","Chuva","Com a família","Primeira vez no estádio"];
 const POP = ["fla","pal","cor","sao","san","vas","flu","bot","gre","int","cam","cru","bah","for","cap","vit","rbb","cri","ava","cha","cfc","mir","nov","rem"];
-const SRCN = {en:"Wikipédia em inglês", pt:"Wikipédia em português", rs:"RSSSF", ds:"base de dados do Brasileirão"};
+const SRCN = {en:"Wikipédia em inglês", pt:"Wikipédia em português", rs:"RSSSF", ds:"base de dados do Brasileirão", es:"ESPN"};
 
 let TEAMS = {}, MATCHES = [], MI = new Map(), BYTEAM = new Map(), BYCS = new Map(), TAB = {}, CHAMP = new Map();
 
@@ -421,7 +467,7 @@ const M = id => MI.get(id);
 const MES = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
 const MESL = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const fdate = m => { if(!m.date) return `Temporada ${m.s}`; const y = m.date.slice(0,4), mo = MES[+m.date.slice(5,7)-1]; return m.approx ? `${mo} ${y}` : `${+m.date.slice(8,10)} ${mo} ${y}`; };
-const phaseOf = m => [m.f === "Pontos corridos" ? "" : m.f, m.d, m.iv].filter(Boolean).join(" · ");
+const phaseOf = m => [m.f === "Pontos corridos" ? (m.rd || "") : m.f, m.d, m.iv].filter(Boolean).join(" · ");
 const compOf = m => m.lbl || `${compName(m.c, m.s)} ${m.s}${phaseOf(m) ? " · " + phaseOf(m) : ""}`;
 const isMine = m => m.h === state.user.team || m.a === state.user.team;
 const plural = (n, a, b) => `${n.toLocaleString("pt-BR")} ${n === 1 ? a : b}`;
@@ -607,6 +653,8 @@ async function loadData(){
   });
   BYTEAM.forEach(L => L.sort((a, b) => b.k.localeCompare(a.k)));
   BYCS.forEach(L => L.sort((a, b) => a.k.localeCompare(b.k)));
+  /* temporadas com rodada só em parte dos jogos: tudo vira pontos corridos, agrupado por mês (a rodada fica guardada) */
+  BYCS.forEach(L => { if(L.some(m => m.f === "Pontos corridos")) L.forEach(m => { if(/ª rodada$/.test(m.f)){ m.rd = m.f; m.f = "Pontos corridos"; } }); });
   computeChamps();
 }
 function searchKey(m){
@@ -617,7 +665,7 @@ function searchKey(m){
 const nGames = t => (BYTEAM.get(t) || []).length;
 
 /* ---------- navegação ---------- */
-let tab = "jogos", stack = [], ys = [];
+let tab = "inicio", stack = [], ys = [];
 function go(t){ tab = t; stack = []; ys = []; render(); window.scrollTo(0, 0); }
 function push(v){ ys.push(window.scrollY); stack.push(v); render(); window.scrollTo(0, 0); }
 function back(){ stack.pop(); const y = ys.pop() || 0; render(); window.scrollTo(0, y); }
@@ -627,7 +675,7 @@ function render(){
   if(state.user) $("#greeting").textContent = `@${state.user.name} · ${TEAMS[state.user.team].n}`;
   const top = stack[stack.length - 1];
   if(top) ({jogo:viewJogo, lista:viewLista, time:viewTime, h2h:viewH2H, comp:viewComp, temp:viewTemp})[top.k](top.id, top);
-  else ({jogos:viewJogos, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
+  else ({inicio:viewInicio, explorar:viewExplorar, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
 }
 $$("nav.tabs button").forEach(b => b.onclick = () => { if(MATCHES.length) go(b.dataset.tab); });
 function bindCommon(root){
@@ -678,7 +726,7 @@ function renderOnb(edit){
     const name = $("#uname").value.trim().replace(/\s+/g, ".").toLowerCase() || "torcedor";
     if(!pickTeam){ toast("Escolha seu time"); return; }
     state.user = {name, team: pickTeam}; save();
-    $("#onb").classList.remove("show"); go(edit ? "diario" : "jogos");
+    $("#onb").classList.remove("show"); go(edit ? "diario" : "inicio");
   };
   $("#onb").classList.add("show"); $("#onb").scrollTo(0, 0);
 }
@@ -686,37 +734,41 @@ function renderOnb(edit){
 /* ---------- peças ---------- */
 function matchRow(m, i, ctx){
   const lg = state.logs[m.id], r = result(m);
-  const quando = m.date ? fdate(m) : "sem data exata";
-  const fase = m.f === "Pontos corridos" ? "" : phaseOf(m);
-  const where = ctx === "fase" ? [m.iv, quando] : ctx === "comp" ? [fase, quando] : [m.lbl ? "" : fase, fdate(m)];
+  const quando = m.date ? fdate(m) : "sem data";
+  const fase = phaseOf(m);
+  const where = ctx === "fase" ? [m.iv, quando] : ctx === "comp" ? [fase, quando] : [m.lbl ? "" : fase, quando];
   const tag = ctx ? "" : `${cdot(m.c)}${esc(m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}</span>`;
   const extra = [penTxt(m), m.aet && !m.pen ? "prorrogação" : ""].filter(Boolean).join(" · ");
-  return `<button class="card row" data-open="${m.id}">
+  return `<button class="row" data-open="${m.id}">
       ${i ? `<span class="num">${i}</span>` : ""}
       <div class="teams">
         <div class="line${r < 0 ? " lo" : ""}">${badge(m.h, "sm")}<span class="tn">${esc(TEAMS[m.h].n)}</span><span class="g">${m.gh}</span></div>
         <div class="line${r > 0 ? " lo" : ""}">${badge(m.a, "sm")}<span class="tn">${esc(TEAMS[m.a].n)}</span><span class="g">${m.ga}</span></div>
         <div class="when">${tag}<span>${esc(where.filter(Boolean).join(" · "))}</span>${extra ? `<b>${esc(extra)}</b>` : ""}</div>
       </div>
-      <span class="pill ${lg ? "done" : ""}">${lg ? "Nota " + lg.nota : "Dar nota"}</span>
+      ${lg ? `<span class="mynota" aria-label="Sua nota: ${lg.nota}">${lg.nota}</span>` : ""}
     </button>`;
 }
-function miniCard(m){
+function miniCard(m, soAno){
   const r = result(m);
   return `<button class="card mini" data-open="${m.id}">
-      <div class="yr">${cdot(m.c)}${esc(chip(m.c))}</span><span>${m.date ? m.date.slice(0, 4) : m.s}</span></div>
+      <div class="yr">${cdot(m.c)}${esc(chip(m.c))}</span><span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : fdate(m)}</span></div>
       <div class="ln${r < 0 ? " lo" : ""}">${badge(m.h, "xs")}<span>${esc(TEAMS[m.h].n)}</span><b>${m.gh}</b></div>
       <div class="ln${r > 0 ? " lo" : ""}">${badge(m.a, "xs")}<span>${esc(TEAMS[m.a].n)}</span><b>${m.ga}</b></div>
     </button>`;
 }
+/* registro no diário em forma de ingresso: o canhoto guarda a nota */
 function entryCard(l, withMatch){
   const m = l.m;
-  return `<div class="card entry">
-      ${withMatch ? `<button class="top" data-open="${m.id}" style="width:100%;background:none;border:0;padding:0;text-align:left">${badge(m.h, "sm")}<span style="font-weight:700">${esc(TEAMS[m.h].s)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].s)}</span>${badge(m.a, "sm")}<span class="nota">${l.nota}</span></button>`
-        : `<div class="top"><span style="font-weight:700">Sua nota</span><span class="nota">${l.nota}</span></div>`}
-      ${l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
-      <div class="meta"><span class="pill ${l.onde === "estadio" ? "done" : ""}">${l.onde === "estadio" ? "Eu estava lá" : ONDE[l.onde]}</span>${(l.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}${withMatch ? `<span>${esc(compOf(m))} · ${fdate(m)}</span>` : ""}</div>
-      <div class="actions"><button class="btn" data-edit="${m.id}">Editar</button><button class="btn primary" data-card="${m.id}">Gerar card</button></div>
+  return `<div class="ticket">
+      <div class="main">
+        ${withMatch ? `<div class="tk-comp">${cdot(m.c)}${esc(m.lbl ? m.lbl.split(" · ")[0] : `${chip(m.c)} ${m.s}`)}</span><span>${fdate(m)}</span></div>
+        <button class="tk-m" data-open="${m.id}">${badge(m.h, "sm")}<span>${esc(TEAMS[m.h].s)}</span><b>${m.gh} x ${m.ga}</b><span>${esc(TEAMS[m.a].s)}</span>${badge(m.a, "sm")}</button>` : ""}
+        ${l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
+        <div class="meta">${l.onde === "estadio" ? `<span class="pill done">Eu estava lá</span>` : `<span class="pill">${ONDE[l.onde]}</span>`}${(l.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}</div>
+        <div class="actions"><button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm primary" data-card="${m.id}">Gerar card</button></div>
+      </div>
+      <div class="stub"><span class="l">nota</span><span class="n">${l.nota}</span></div>
     </div>`;
 }
 function feedCard(f, i){
@@ -777,7 +829,7 @@ function byPhase(lista){
   const ph = phasesOf(lista), idx = new Map(ph.map((p, i) => [p, i]));
   return lista.slice().sort((a, b) => idx.get(phaseKey(a)) - idx.get(phaseKey(b)) || a.k.localeCompare(b.k) || TEAMS[a.h].n.localeCompare(TEAMS[b.h].n));
 }
-const phaseGroup = m => phaseKey(m) + (m.d && m.f !== "Fase de grupos" ? " · " + m.d : "");
+const phaseGroup = m => m.f === "Pontos corridos" ? monthGroup(m) : phaseKey(m) + (m.d && m.f !== "Fase de grupos" ? " · " + m.d : "");
 
 /* ---------- escolher time (filtro) ---------- */
 function openTeamPicker(title, cur, onPick, opts){
@@ -809,55 +861,65 @@ function openTeamPicker(title, cur, onPick, opts){
   $("#tpQ").oninput = draw; draw();
 }
 
-/* ---------- Jogos (início) ---------- */
-let busca = "", fc = "todos", fs = "todas", ff = "todas", ft = null, fo = null;
-function viewJogos(){
-  const my = state.user.team;
+/* ---------- Início ---------- */
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+function viewInicio(){
+  const my = state.user.team, T = TEAMS[my];
   const meus = (BYTEAM.get(my) || []).filter(m => m.date && m.date <= today);
   const mine = meus[0];
-  let html = `<input type="search" id="busca" class="search" placeholder="Buscar time, estádio, campeonato ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos">`;
-  html += `<div id="topo">`;
+  const hr = new Date().getHours();
+  const oi = hr >= 5 && hr < 12 ? "Bom dia" : hr >= 12 && hr < 18 ? "Boa tarde" : "Boa noite";
+  let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(state.user.name)}.</div></div>`;
   if(mine){
     const lg = state.logs[mine.id];
-    html += `<h2>Último jogo do ${esc(TEAMS[my].n)}</h2><div class="pitch mhero">
+    html += `<div class="pitch mhero">
       <div class="comp"><span>${esc(compOf(mine))}</span><span>${fdate(mine)}</span></div>
       <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div><div class="score">${mine.gh} x ${mine.ga}</div><div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
       <div class="rate-row" id="quick">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${lg && lg.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div>
-      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar." : "Toque na nota e pronto: o jogo vai para o seu diário."}</div>
+      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar." : `Último jogo do ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
     </div>`;
-    if(meus.length > 1) html += `<h2>Jogos recentes <button class="lnk" data-team="${my}">Ver página do time</button></h2><div class="list">` + meus.slice(1, 4).map(m => matchRow(m)).join("") + `</div>`;
+    const pend = meus.slice(1).filter(m => !state.logs[m.id]).slice(0, 10);
+    if(pend.length) html += `<h2>Para registrar <button class="lnk" data-team="${my}">Todos do ${esc(T.n)}</button></h2><div class="hs">${pend.map(m => miniCard(m)).join("")}</div>`;
   } else {
-    html += `<h2>Seu time</h2><div class="card empty">Ainda não temos jogos do ${esc(TEAMS[my].n)} na base.</div>`;
+    html += `<div class="card empty">Ainda não temos jogos do ${esc(T.n)} na base.</div>`;
   }
   /* neste dia, em anos anteriores */
   const md = today.slice(5);
   const w = c => { const i = CORDER.indexOf(c); return i < 0 ? 99 : i; };
-  const nd = MATCHES.filter(m => m.date && !m.approx && m.date.slice(5) === md && m.date < today)
-    .sort((a, b) => (isMine(b) - isMine(a)) || w(a.c) - w(b.c) || b.date.localeCompare(a.date)).slice(0, 14);
-  if(nd.length) html += `<h2>Neste dia <small>${+md.slice(3)} de ${MESL[+md.slice(0, 2) - 1]}, em outros anos</small></h2><div class="hs">${nd.map(miniCard).join("")}</div>`;
-  /* campeonatos */
-  html += `<h2>Campeonatos</h2><div class="hs">` + CORDER.map(c => {
-    const L = MATCHES.filter(m => m.c === c);
-    const last = [...CHAMP.values()].filter(x => x.c === c).sort((a, b) => b.s - a.s)[0];
-    return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}"><span class="dot"></span>
-      <div class="cn">${esc(c === "cl" ? "Finais históricas" : chip(c))}</div>
-      <div class="cm">${c === "cl" ? "antes de 2020" : "2020–2026"} · ${plural(L.length, "jogo", "jogos")}</div>
-      ${last ? `<div class="ch">${badge(last.ch, "xs")}<span><b>${esc(TEAMS[last.ch].n)}</b><br>campeão ${last.s}</span></div>` : `<div class="ch">${esc(CDESC[c])}</div>`}
-    </button>`;
-  }).join("") + `</div>`;
-  html += `</div>`;
-  html += `<h2 id="todosT">Explorar</h2>
-    <div class="chips" id="cComp">${COMPC.map(([k, t]) => `<button data-c="${k}" class="${fc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
-    <div class="chips" id="cSeas"></div>
-    <div class="filters" id="cMore"></div>
-    <div id="hBox"></div>
-    <div id="lista"></div>`;
-  html += `<p class="fine">Placares de 2020 a 2026 conferidos em mais de uma fonte (Wikipédia, RSSSF e imprensa). Escudos: Wikipédia / Wikimedia Commons.</p>`;
+  const nd = MATCHES.filter(m => m.date && m.date.slice(5) === md && m.date < today)
+    .sort((a, b) => (isMine(b) - isMine(a)) || w(a.c) - w(b.c) || b.date.localeCompare(a.date)).slice(0, 10);
+  if(nd.length) html += `<h2>Neste dia <small>em outros anos</small></h2><div class="hs">${nd.map(m => miniCard(m, true)).join("")}</div>`;
+  /* da galera */
+  const fd = FEED.map((f, i) => [f, i]).filter(([f]) => M(f.match)).sort((a, b) => b[0].d.localeCompare(a[0].d)).slice(0, 2);
+  if(fd.length) html += `<h2>Da galera <button class="lnk" id="toFeed">Ver tudo</button></h2><div class="list">${fd.map(([f, i]) => feedCard(f, i)).join("")}</div>`;
   $("#view").innerHTML = html;
-  bindCommon($("#topo"));
+  bindCommon();
+  const tf = $("#toFeed"); if(tf) tf.onclick = () => go("feed");
+  const qk = $("#quick");
+  if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(mine.id, +b.dataset.n));
+}
 
-  const drawFilters = () => {
+/* ---------- Explorar ---------- */
+let busca = "", fc = "todos", fs = "todas", ff = "todas", ft = null, fo = null, xs = "jogos";
+function viewExplorar(){
+  let html = `<input type="search" id="busca" class="search" placeholder="Buscar time, estádio, campeonato ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos e times">
+    <div class="seg2 wide" id="xSeg" role="tablist"><button data-x="jogos" class="${xs === "jogos" ? "on" : ""}" role="tab" aria-selected="${xs === "jogos"}">Jogos</button><button data-x="camps" class="${xs === "camps" ? "on" : ""}" role="tab" aria-selected="${xs === "camps"}">Campeonatos</button></div>
+    <div id="xBody"></div>`;
+  $("#view").innerHTML = html;
+  $$("#xSeg [data-x]").forEach(b => b.onclick = () => { xs = b.dataset.x; rerender(); });
+  $("#busca").oninput = e => { busca = e.target.value; if(xs !== "jogos" && busca.trim()){ xs = "jogos"; render(); const i = $("#busca"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } else if(xs === "jogos") drawList(); };
+  if(xs === "camps" && !busca.trim()){ drawCamps(); return; }
+  $("#xBody").innerHTML = `<div id="xTeams"></div>
+    <div id="xFil"><div class="chips" id="cComp">${COMPC.map(([k, t]) => `<button data-c="${k}" class="${fc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
+    <div class="chips" id="cSeas"></div>
+    <div class="filters" id="cMore"></div></div>
+    <div id="hBox"></div>
+    <div class="count" id="todosT" style="text-align:left;margin:6px 2px 0"></div>
+    <div id="lista"></div>
+    <p class="fine">Placares de 2020 a 2026 conferidos em mais de uma fonte (Wikipédia, RSSSF, ESPN e imprensa). Escudos: Wikipédia / Wikimedia Commons.</p>`;
+
+  function drawFilters(){
     const base = MATCHES.filter(m => m.c !== "cl" && (fc === "todos" || m.c === fc) && (!ft || m.h === ft || m.a === ft));
     const seasons = fc === "cl" ? [] : [...new Set(base.map(m => m.s))].sort((a, b) => b - a);
     if(fs !== "todas" && !seasons.includes(+fs)) fs = "todas";
@@ -868,9 +930,9 @@ function viewJogos(){
     if(fc !== "todos" && fc !== "cl" && fs !== "todas"){
       const ph = phasesOf(MATCHES.filter(m => m.c === fc && m.s === +fs));
       if(ph.length > 1) more += `<select id="fase" aria-label="Fase"><option value="todas">Todas as fases</option>${ph.map(p => `<option value="${esc(p)}" ${ff === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>`;
-      more += `<button class="fbtn" data-temp="${fc}|${fs}" data-mode="${hasTable(ck(fc, fs)) ? "tabela" : "jogos"}"><span>${hasTable(ck(fc, fs)) ? "Classificação e campeão" : "Resumo da temporada"}</span></button>`;
+      more += `<button class="fbtn" data-temp="${fc}|${fs}" data-mode="${hasTable(ck(fc, fs)) ? "tabela" : "jogos"}"><span>${hasTable(ck(fc, fs)) ? "Classificação" : "Temporada"}</span></button>`;
     }
-    if(ft || fc !== "todos" || fs !== "todas") more += `<button class="fbtn" id="fClr"><span class="lab">Limpar filtros</span></button>`;
+    if(ft || fc !== "todos" || fs !== "todas") more += `<button class="fbtn ghost" id="fClr"><span class="lab">Limpar</span></button>`;
     $("#cMore").innerHTML = more;
     bindCommon($("#cMore"));
     $$("#cSeas [data-s]").forEach(b => b.onclick = () => { fs = b.dataset.s; ff = "todas"; drawFilters(); drawList(); });
@@ -881,21 +943,23 @@ function viewJogos(){
     };
     const clr = $("#fClr"); if(clr) clr.onclick = () => { fc = "todos"; fs = "todas"; ff = "todas"; ft = null; fo = null; $$("#cComp [data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === "todos")); drawFilters(); drawList(); };
     const sel = $("#fase"); if(sel) sel.onchange = () => { ff = sel.value; drawList(); };
-  };
-  const drawList = () => {
+  }
+  function drawList(){
     const q = norm(busca.trim());
-    $("#topo").style.display = q ? "none" : "";
     let lista, group, ctx = false;
     const byTeam = L => L.filter(m => (!ft || m.h === ft || m.a === ft) && (!fo || m.h === fo || m.a === fo));
+    $("#xFil").style.display = q ? "none" : "";
     if(q){
       const toks = q.split(/\s+/);
+      const tm = Object.keys(TEAMS).filter(t => { const s = norm(TEAMS[t].n + " " + (TEAMS[t].f || "")); return toks.every(x => s.includes(x)); }).sort((a, b) => nGames(b) - nGames(a)).slice(0, 8);
+      $("#xTeams").innerHTML = tm.length ? `<div class="tchips">${tm.map(t => `<button data-team="${t}">${badge(t, "xs")}<span>${esc(TEAMS[t].n)}</span></button>`).join("")}</div>` : "";
+      bindCommon($("#xTeams"));
       lista = byTeam(MATCHES.filter(m => { const s = searchKey(m); return toks.every(t => s.includes(t)); }));
       lista.sort((a, b) => b.k.localeCompare(a.k));
-      $("#todosT").innerHTML = `${plural(lista.length, "resultado", "resultados")}`;
+      $("#todosT").textContent = plural(lista.length, "jogo encontrado", "jogos encontrados");
       group = monthGroup;
-      $("#cComp").style.display = "none"; $("#cSeas").style.display = "none";
     } else {
-      $("#cComp").style.display = "";
+      $("#xTeams").innerHTML = "";
       lista = byTeam(MATCHES.filter(m => (fc === "todos" ? m.c !== "cl" : m.c === fc) && (fc === "cl" || fs === "todas" || m.s === +fs)));
       if(fc !== "todos" && fc !== "cl" && fs !== "todas"){
         if(ff !== "todas") lista = lista.filter(m => phaseKey(m) === ff);
@@ -904,21 +968,29 @@ function viewJogos(){
         lista.sort((a, b) => b.k.localeCompare(a.k));
         group = monthGroup;
       }
-      $("#todosT").innerHTML = `Explorar <small>${plural(lista.length, "jogo", "jogos")}</small>`;
+      $("#todosT").textContent = plural(lista.length, "jogo", "jogos");
     }
-    /* confronto direto com os filtros atuais */
     if(ft && fo && lista.length){
       const r = record(lista, ft);
-      $("#hBox").innerHTML = `<div class="card" style="margin-bottom:12px">${recBar(r, ft, fo)}<button class="btn block" data-h2h="${ft},${fo}" style="margin-top:12px">Abrir o confronto completo</button></div>`;
+      $("#hBox").innerHTML = `<div class="card" style="margin:6px 0 4px">${recBar(r, ft, fo)}<button class="btn block" data-h2h="${ft},${fo}" style="margin-top:12px">Abrir o confronto</button></div>`;
       bindCommon($("#hBox"));
     } else $("#hBox").innerHTML = "";
     pagedList($("#lista"), lista, {group, ctx, empty: q ? "Nenhum jogo encontrado." : "Nenhum jogo com esses filtros."});
-  };
+  }
   drawFilters(); drawList();
-  $("#busca").oninput = e => { busca = e.target.value; drawList(); };
   $$("#cComp [data-c]").forEach(b => b.onclick = () => { fc = b.dataset.c; ff = "todas"; if(fc === "cl") fs = "todas"; $$("#cComp [data-c]").forEach(x => x.classList.toggle("on", x === b)); drawFilters(); drawList(); });
-  const qk = $("#quick");
-  if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(mine.id, +b.dataset.n));
+}
+function drawCamps(){
+  $("#xBody").innerHTML = `<div class="cgrid">` + CORDER.map(c => {
+    const L = MATCHES.filter(m => m.c === c);
+    const last = [...CHAMP.values()].filter(x => x.c === c).sort((a, b) => b.s - a.s)[0];
+    return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}"><span class="dot"></span>
+      <div class="cn">${esc(c === "cl" ? "Finais históricas" : chip(c))}</div>
+      <div class="cm">${c === "cl" ? "antes de 2020" : plural(L.length, "jogo", "jogos")}</div>
+      ${last ? `<div class="ch">${badge(last.ch, "xs")}<span><b>${esc(TEAMS[last.ch].n)}</b><br>campeão ${last.s}</span></div>` : ""}
+    </button>`;
+  }).join("") + `</div>`;
+  bindCommon($("#xBody"));
 }
 function quickRate(id, n){
   const prev = state.logs[id];
@@ -973,7 +1045,7 @@ function viewJogo(id){
   const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
   html += `<h2>O que os amigos disseram</h2>` + (fr.length ? `<div class="list">${fr.map(([f, i]) => feedCard(f, i)).join("")}</div>` : `<div class="card empty">Ninguém que você segue registrou este jogo ainda.</div>`);
   const h2h = (BYTEAM.get(m.h) || []).filter(x => x !== m && (x.h === m.a || x.a === m.a));
-  if(h2h.length) html += `<h2>Outros ${esc(H.n)} x ${esc(A.n)}${h2h.length > 5 ? ` <button class="lnk" data-h2h="${m.h},${m.a}">Ver todos</button>` : ""}</h2><div class="list">${h2h.slice(0, 5).map(x => matchRow(x)).join("")}</div>`;
+  if(h2h.length) html += `<h2>Outros ${esc(H.n)} x ${esc(A.n)}${h2h.length > 5 ? ` <button class="lnk" data-h2h="${m.h},${m.a}">Ver todos</button>` : ""}</h2><div class="rows">${h2h.slice(0, 5).map(x => matchRow(x)).join("")}</div>`;
   const inL = allLists().filter(l => l.items.includes(id));
   html += `<h2>Nas listas</h2>` + (inL.length ? `<div class="list">${inL.map(listCard).join("")}</div>` : "") + `<button class="btn block" id="addList" style="margin-top:10px">Adicionar a uma lista</button>`;
   if(m.src) html += `<p class="fine">Placar conferido em: ${esc(m.src.split(",").map(s => SRCN[s] || s).join(", "))}${m.fix ? ". Uma das fontes trazia este jogo errado; o placar foi confirmado na imprensa" : ""}.</p>`;
@@ -993,7 +1065,7 @@ function viewH2H(id){
   let html = `<button class="back" id="back">‹ Voltar</button>
     <div class="card">${recBar(r, a, b)}</div>`;
   const ba = big(a), bb = big(b);
-  if(ba || bb) html += `<h2>Maiores vitórias</h2><div class="list">${[ba, bb].filter(Boolean).map(m => matchRow(m)).join("")}</div>`;
+  if(ba || bb) html += `<h2>Maiores vitórias</h2><div class="rows">${[ba, bb].filter(Boolean).map(m => matchRow(m)).join("")}</div>`;
   html += `<h2>Todos os jogos <small>${plural(L.length, "jogo", "jogos")}</small></h2><div id="hLista"></div>`;
   $("#view").innerHTML = html;
   bindCommon();
@@ -1005,28 +1077,19 @@ function viewComp(c){
   if(!COMPN[c]){ back(); return; }
   const L = MATCHES.filter(m => m.c === c);
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="card"><div class="chead" style="--cc:${CCOL[c]}"><span class="cdot"></span><div><div class="cn">${esc(c === "cl" ? "Finais históricas" : COMPN[c])}</div><div class="tm">${esc(CDESC[c])}</div></div></div></div>`;
+    <div class="chead" style="--cc:${CCOL[c]};margin:2px 2px 6px"><span class="cdot"></span><div><div class="cn">${esc(c === "cl" ? "Finais históricas" : COMPN[c])}</div><div class="tm">${esc(CDESC[c])} · ${plural(L.length, "jogo", "jogos")}</div></div></div>`;
   if(c === "cl"){
-    html += `<h2>Jogos</h2><div id="cLista"></div>`;
+    html += `<div id="cLista" style="margin-top:10px"></div>`;
     $("#view").innerHTML = html; bindCommon();
     pagedList($("#cLista"), L.slice().sort((a, b) => b.k.localeCompare(a.k)), {});
     return;
   }
   const seasons = [...new Set(L.map(m => m.s))].sort((a, b) => b - a);
-  const goals = L.reduce((s, m) => s + m.gh + m.ga, 0);
-  html += `<div class="tiles" style="margin-top:10px"><div class="tile"><div class="n">${seasons.length}</div><div class="l">temporadas</div></div><div class="tile"><div class="n">${L.length.toLocaleString("pt-BR")}</div><div class="l">jogos</div></div><div class="tile a"><div class="n">${L.length ? fmt1(goals / L.length) : "–"}</div><div class="l">gols por jogo</div></div></div>`;
-  const champs = [...CHAMP.values()].filter(x => x.c === c);
-  const wins = new Map(); champs.forEach(x => wins.set(x.ch, (wins.get(x.ch) || 0) + 1));
-  const rank = [...wins.entries()].sort((a, b) => b[1] - a[1] || TEAMS[a[0]].n.localeCompare(TEAMS[b[0]].n));
-  if(rank.length){
-    const mx = rank[0][1];
-    html += `<h2>Quem mais ganhou <small>2020 a 2026</small></h2><div class="card">${rank.map(([t, n]) => `<button class="hb tbtn" data-team="${t}" style="width:100%;--cc:${CCOL[c]}"><span style="display:flex;align-items:center;gap:8px">${badge(t, "xs")}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(TEAMS[t].n)}</span></span><i style="width:${n / mx * 100}%"></i><span>${n}</span></button>`).join("")}</div>`;
-  }
-  html += `<h2>Temporadas</h2><div class="card" style="padding:4px 2px">` + seasons.map(s => {
+  html += `<h2>Temporadas</h2><div class="card" style="padding:2px 2px">` + seasons.map(s => {
     const x = CHAMP.get(ck(c, s));
     return `<button class="camp" data-temp="${c}|${s}" data-mode="jogos"><span class="y">${s}</span>
-      <span style="display:flex;align-items:center;gap:9px;min-width:0">${x ? badge(x.ch, "sm") : ""}<span style="min-width:0"><span style="display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x ? esc(TEAMS[x.ch].n) : "Sem campeão na base"}</span><span class="tm" style="display:block;font-size:13px;color:var(--muted)">${x ? "vice: " + esc(TEAMS[x.vi].n) : "temporada em andamento"}</span></span></span>
-      <span class="r" aria-hidden="true">›</span></button>`;
+      <span style="display:flex;align-items:center;gap:10px;min-width:0">${x ? badge(x.ch, "sm") : ""}<span style="min-width:0"><span style="display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x ? esc(TEAMS[x.ch].n) : "Em andamento"}</span><span style="display:block;font-size:13px;color:var(--muted)">${x ? "vice: " + esc(TEAMS[x.vi].n) : "ainda sem campeão"}</span></span></span>
+      <span class="r" aria-hidden="true" style="color:var(--dim)">›</span></button>`;
   }).join("") + `</div>`;
   $("#view").innerHTML = html;
   bindCommon();
@@ -1045,7 +1108,7 @@ function viewTemp(id, top){
     </div>
     <div class="chips" id="tsSeas" style="margin-top:12px">${seasons.map(x => `<button data-s="${x}" class="${x === s ? "on" : ""}">${x}</button>`).join("")}</div>`;
   const fin = L.filter(m => m.f === "Final");
-  if(fin.length) html += `<h2>${fin.length > 1 ? "As finais" : "A final"}</h2><div class="list">${fin.map(m => matchRow(m, 0, "comp")).join("")}</div>`;
+  if(fin.length) html += `<h2>${fin.length > 1 ? "As finais" : "A final"}</h2><div class="rows">${fin.map(m => matchRow(m, 0, "comp")).join("")}</div>`;
   if(tabOk) html += `<div class="seg2" style="margin-top:20px" role="tablist"><button data-md="jogos" class="${top.mode === "jogos" ? "on" : ""}" role="tab" aria-selected="${top.mode === "jogos"}">Jogos</button><button data-md="tabela" class="${top.mode === "tabela" ? "on" : ""}" role="tab" aria-selected="${top.mode === "tabela"}">Classificação</button></div>`;
   else html += `<h2>Jogos</h2>`;
   html += `<div id="tsBody"></div>`;
@@ -1081,25 +1144,18 @@ function viewTime(id){
   const r = record(main, id);
   const comps = COMPC.filter(([k]) => k === "todos" || all.some(m => m.c === k));
   const mine = state.user.team === id;
-  const yrs = main.map(m => m.s);
+  const vistos = all.filter(m => state.logs[m.id]).length;
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="tban" style="--t1:${teamTint(T)}">${badge(id, "xl")}<div><div class="nm">${esc(T.n)}</div>${T.f ? `<div class="fl">${esc(T.f)}</div>` : ""}<div class="fl">${plural(all.length, "jogo", "jogos")} na base${yrs.length ? ` · ${Math.min(...yrs) === Math.max(...yrs) ? yrs[0] : Math.min(...yrs) + "–" + Math.max(...yrs)}` : ""}</div></div></div>
-    ${mine ? "" : `<button class="btn block" id="setFav" style="margin-top:10px">Torcer para o ${esc(T.n)}</button>`}
-    <div class="tiles" style="margin-top:12px">
-      <div class="tile"><div class="n">${r.j}</div><div class="l">jogos</div></div>
-      <div class="tile v"><div class="n">${r.v}</div><div class="l">vitórias</div></div>
-      <div class="tile"><div class="n">${r.e}</div><div class="l">empates</div></div>
-      <div class="tile d"><div class="n">${r.d}</div><div class="l">derrotas</div></div>
-      <div class="tile"><div class="n">${r.gp}<span style="color:var(--muted);font-size:20px">:${r.gc}</span></div><div class="l">gols pró e contra</div></div>
-      <div class="tile a"><div class="n">${r.j ? Math.round((r.v * 3 + r.e) / (r.j * 3) * 100) : 0}%</div><div class="l">aproveitamento</div></div>
-    </div>`;
+    <div class="tban" style="--t1:${teamTint(T)}">${badge(id, "xl")}<div><div class="nm">${esc(T.n)}</div>${T.f ? `<div class="fl">${esc(T.f)}</div>` : ""}
+      <div class="rec"><span><b>${r.j}</b> jogos</span><span><b class="v">${r.v}</b> V</span><span><b>${r.e}</b> E</span><span><b class="d">${r.d}</b> D</span></div></div></div>
+    <div class="tact">${mine ? `<span class="pill done">Seu time</span>` : `<button class="btn sm" id="setFav">Torcer para o ${esc(T.n)}</button>`}${vistos ? `<span class="pill">Você registrou ${plural(vistos, "jogo", "jogos")}</span>` : ""}</div>`;
   /* títulos */
   const tits = new Map();
   CHAMP.forEach(x => { if(x.ch === id){ if(!tits.has(x.c)) tits.set(x.c, []); tits.get(x.c).push(x.s); } });
   if(tits.size){
     html += `<h2>Títulos <small>2020 a 2026</small></h2><div class="tits">` + CORDER.filter(c => tits.has(c)).map(c => {
       const ys = tits.get(c).sort((a, b) => a - b);
-      return `<button class="tit" data-temp="${c}|${ys[ys.length - 1]}" data-mode="jogos"><b>${ys.length}×</b><span>${esc(compName(c, ys[ys.length - 1]))}<br><span style="color:var(--muted);font-weight:500">${ys.join(", ")}</span></span></button>`;
+      return `<button class="tit" data-temp="${c}|${ys[ys.length - 1]}" data-mode="jogos"><b>${ys.length}×</b><span>${esc(compName(c, ys[ys.length - 1]))}<br><span class="yrs">${ys.join(", ")}</span></span></button>`;
     }).join("") + `</div>`;
   }
   /* campanhas */
@@ -1108,19 +1164,10 @@ function viewTime(id){
   const co = c => CORDER.indexOf(c);
   cs.sort((a, b) => b[1] - a[1] || co(a[0]) - co(b[0]));
   if(cs.length){
-    const shown = tAllCamp ? cs : cs.slice(0, 10);
-    html += `<h2>Campanhas</h2><div class="card" style="padding:4px 2px">` + shown.map(([c, s]) => {
+    const shown = tAllCamp ? cs : cs.slice(0, 6);
+    html += `<h2>Campanhas${cs.length > 6 && !tAllCamp ? ` <button class="lnk" id="moreCamp">Ver todas</button>` : ""}</h2><div class="card" style="padding:2px 2px">` + shown.map(([c, s]) => {
       const cp = campaign(id, c, s);
       return `<button class="camp" data-temp="${c}|${s}" data-mode="${hasTable(ck(c, s)) ? "tabela" : "jogos"}"><span class="y">${s}</span><span>${cdot(c)}${esc(chip(c))}</span></span><span class="r${cp.top ? " c" : ""}">${esc(cp.r)}</span></button>`;
-    }).join("") + `</div>` + (cs.length > 10 && !tAllCamp ? `<button class="btn block" id="moreCamp" style="margin-top:10px">Ver todas as ${cs.length} campanhas</button>` : "");
-  }
-  /* adversários mais frequentes */
-  const opp = new Map(); main.forEach(m => { const o = m.h === id ? m.a : m.h; if(!opp.has(o)) opp.set(o, []); opp.get(o).push(m); });
-  const topo = [...opp.entries()].sort((a, b) => b[1].length - a[1].length || TEAMS[a[0]].n.localeCompare(TEAMS[b[0]].n)).slice(0, 6);
-  if(topo.length > 1){
-    html += `<h2>Quem mais enfrentou</h2><div class="card" style="padding:4px 2px">` + topo.map(([o, L]) => {
-      const x = record(L, id);
-      return `<button class="camp" data-h2h="${id},${o}" style="grid-template-columns:auto minmax(0,1fr) auto">${badge(o, "sm")}<span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(TEAMS[o].n)}</span><span class="tm" style="color:var(--muted);font-size:14px;white-space:nowrap">${L.length}J · <span style="color:var(--win)">${x.v}V</span> ${x.e}E <span style="color:var(--loss)">${x.d}D</span></span></button>`;
     }).join("") + `</div>`;
   }
   html += `<h2>Jogos</h2><div class="chips" id="tComp">${comps.map(([k, t]) => `<button data-c="${k}" class="${tc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
@@ -1130,7 +1177,7 @@ function viewTime(id){
   if(!mine) $("#setFav").onclick = () => ask(`Trocar seu time do coração para o ${T.n}?`, "Trocar", () => { state.user.team = id; save(); render(); toast("Time do coração atualizado"); });
   const mc = $("#moreCamp"); if(mc) mc.onclick = () => { tAllCamp = true; rerender(); };
   $("#tOpp").onclick = () => {
-    const cnt = new Map(); opp.forEach((L, o) => cnt.set(o, L.length));
+    const cnt = new Map(); main.forEach(m => { const o = m.h === id ? m.a : m.h; cnt.set(o, (cnt.get(o) || 0) + 1); });
     openTeamPicker(`Jogos do ${T.n} contra…`, null, t => { if(t) push({k:"h2h", id:`${id},${t}`}); }, {counts:cnt});
   };
   const draw = () => {
@@ -1147,6 +1194,40 @@ function viewTime(id){
   draw();
 }
 
+/* ---------- Diário (perfil) ---------- */
+function viewDiario(){
+  const s = stats(), T = TEAMS[state.user.team];
+  let html = `<div class="prof">${badge(state.user.team, "lg")}<div><div class="who">@${esc(state.user.name)}</div><div class="tm">Torce para o ${esc(T.n)}</div></div><button class="btn sm" id="edProf">Editar</button></div>`;
+  html += `<div class="nums"><div><b>${s.n}</b><span>jogos</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
+  if(s.pe !== null) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias do ${esc(T.n)} nos jogos em que você estava no estádio.</p>`;
+  html += `<h2>Quatro favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
+    const m = id && M(id);
+    return m ? `<button class="fav" data-fav="${i}" aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa"><span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
+      : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
+  }).join("") + `</div>`;
+  if(s.n >= 3) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
+  if(s.n >= 5){
+    const byC = new Map(); s.logs.forEach(l => byC.set(l.m.c, (byC.get(l.m.c) || 0) + 1));
+    const cs = [...byC.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5), mc = cs[0][1];
+    html += `<h2>Mais vistos</h2><div class="card">${cs.map(([c, n]) => `<div class="hb" style="--cc:${CCOL[c]}"><span>${esc(c === "cl" ? "Clássicos" : chip(c))}</span><i style="width:${n / mc * 100}%"></i><span>${n}</span></div>`).join("")}</div>`;
+  }
+  html += `<h2>Seu diário</h2>`;
+  if(!s.n){ html += `<div class="card empty">Nenhum jogo ainda. Abra uma partida em Início ou Explorar e toque numa nota.</div>`; }
+  else {
+    let g = "";
+    html += s.logs.sort((a, b) => b.m.k.localeCompare(a.m.k) || b.ts - a.ts).map(l => {
+      const k = monthGroup(l.m); let h = "";
+      if(k !== g){ g = k; h = `<div class="group">${esc(k)}</div>`; }
+      return h + `<div style="margin-bottom:12px">${entryCard(l, true)}</div>`;
+    }).join("");
+  }
+  html += `<div style="margin-top:22px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
+  $("#view").innerHTML = html;
+  bindCommon();
+  $("#edProf").onclick = () => renderOnb(true);
+  $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
+  $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
+}
 
 /* ---------- Amigos ---------- */
 function viewFeed(){
@@ -1172,9 +1253,9 @@ function viewLista(id){
   let html = `<button class="back" id="back">‹ Voltar</button>
     <div class="card"><div class="stk" style="margin-bottom:12px">${crestStack(l.items)}</div><div class="lt" style="font-size:22px;line-height:1.15">${esc(l.name)}</div>
     <div class="lm" style="margin-top:6px">${l.mine ? "Sua lista" : "por @" + esc(l.who)} · ${plural(ms.length, "jogo", "jogos")} · você registrou ${vistos}</div>
-    ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}</div><div class="list" style="margin-top:12px">`;
+    ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}</div><div class="rows" style="margin-top:12px">`;
   html += ms.length ? ms.map((m, i) => l.mine
-      ? `<div style="display:flex;gap:8px;align-items:center">${matchRow(m, i + 1).replace('class="card row"', 'class="card row" style="flex:1"')}<button class="rm" data-rm="${m.id}" aria-label="Tirar da lista">✕</button></div>`
+      ? `<div style="display:flex;gap:8px;align-items:center">${matchRow(m, i + 1).replace('class="row"', 'class="row" style="flex:1"')}<button class="rm" data-rm="${m.id}" aria-label="Tirar da lista">✕</button></div>`
       : matchRow(m, i + 1)).join("")
     : `<div class="card empty">Lista vazia. Abra um jogo e toque em “Adicionar a uma lista”.</div>`;
   html += `</div>`;
@@ -1220,7 +1301,7 @@ function openAddToList(id){
   draw();
 }
 
-/* ---------- Diário (perfil) ---------- */
+/* ---------- Diário: números e favoritos ---------- */
 function stats(){
   const logs = Object.entries(state.logs).map(([id, l]) => Object.assign({m:M(id)}, l)).filter(l => l.m);
   const n = logs.length;
@@ -1233,46 +1314,6 @@ function stats(){
   const estadios = new Set(est.map(l => l.m.stadium).filter(Boolean)).size;
   const camps = new Set(logs.map(l => l.m.c)).size;
   return {logs, n, media, est:est.length, estadios, counts, camps, pe: meusNoEstadio.length ? Math.round(vitorias / meusNoEstadio.length * 100) : null};
-}
-function viewDiario(){
-  const s = stats(), T = TEAMS[state.user.team];
-  let html = `<div class="card prof">${badge(state.user.team, "lg")}<div><div class="who">@${esc(state.user.name)}</div><div class="tm">Torce para o ${esc(T.n)}</div></div><button class="btn" id="edProf">Editar</button></div>`;
-  html += `<h2>Quatro jogos favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
-    const m = id && M(id);
-    return m ? `<button class="fav" data-fav="${i}" aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}">${badge(m.h, "sm")}<span class="sc">${m.gh} x ${m.ga}</span>${badge(m.a, "sm")}<span class="yr">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
-      : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
-  }).join("") + `</div>`;
-  html += `<h2>Números</h2><div class="stats">
-    <div class="card stat"><div class="n">${s.n}</div><div class="l">jogos registrados${s.camps > 1 ? ` · ${s.camps} campeonatos` : ""}</div></div>
-    <div class="card stat"><div class="n">${s.n ? fmt1(s.media) : "–"}</div><div class="l">nota média</div></div>
-    <div class="card stat"><div class="n">${s.est}</div><div class="l">no estádio${s.estadios ? ` · ${plural(s.estadios, "estádio", "estádios")}` : ""}</div></div>
-    <div class="card stat accent"><div class="n">${s.pe === null ? "–" : s.pe + "%"}</div><div class="l">pé-quente: vitórias do ${esc(T.n)} com você no estádio</div></div>
-  </div>`;
-  if(s.n) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
-  if(s.n){
-    const byC = new Map(); s.logs.forEach(l => byC.set(l.m.c, (byC.get(l.m.c) || 0) + 1));
-    const cs = [...byC.entries()].sort((a, b) => b[1] - a[1]), mc = cs[0][1];
-    html += `<h2>Por campeonato</h2><div class="card">${cs.map(([c, n]) => `<div class="hb" style="--cc:${CCOL[c]}"><span>${esc(c === "cl" ? "Clássicos" : chip(c))}</span><i style="width:${n / mc * 100}%"></i><span>${n}</span></div>`).join("")}</div>`;
-    const byT = new Map(); s.logs.forEach(l => [l.m.h, l.m.a].forEach(t => byT.set(t, (byT.get(t) || 0) + 1)));
-    const tt = [...byT.entries()].sort((a, b) => b[1] - a[1] || TEAMS[a[0]].n.localeCompare(TEAMS[b[0]].n)).slice(0, 5), mt = tt[0][1];
-    html += `<h2>Times que você mais viu</h2><div class="card">${tt.map(([t, n]) => `<button class="hb tbtn" data-team="${t}" style="width:100%"><span style="display:flex;align-items:center;gap:8px">${badge(t, "xs")}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(TEAMS[t].n)}</span></span><i style="width:${n / mt * 100}%"></i><span>${n}</span></button>`).join("")}</div>`;
-  }
-  html += `<h2>Seu diário</h2>`;
-  if(!s.n){ html += `<div class="card empty">Nenhum jogo ainda. Vá em Jogos, abra uma partida e toque numa nota.</div>`; }
-  else {
-    let g = "";
-    html += s.logs.sort((a, b) => b.m.k.localeCompare(a.m.k) || b.ts - a.ts).map(l => {
-      const k = monthGroup(l.m); let h = "";
-      if(k !== g){ g = k; h = `<div class="group">${esc(k)}</div>`; }
-      return h + `<div style="margin-bottom:10px">${entryCard(l, true)}</div>`;
-    }).join("");
-  }
-  html += `<div style="margin-top:22px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
-  $("#view").innerHTML = html;
-  bindCommon();
-  $("#edProf").onclick = () => renderOnb(true);
-  $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
-  $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
 }
 function openFavPicker(slot){
   const cur = state.favs[slot];
@@ -1473,7 +1514,7 @@ async function openCard(id){
 /* ---------- início ---------- */
 loadData().then(() => {
   load();
-  if(!state.user) renderOnb(); else go("jogos");
+  if(!state.user) renderOnb(); else go("inicio");
 }).catch(() => {
   $("#view").innerHTML = `<div class="card empty">Não foi possível carregar os jogos. <button class="btn block" id="retry" style="margin-top:12px">Tentar de novo</button></div>`;
   $("#retry").onclick = () => location.reload();
