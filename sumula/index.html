@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08130d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, também de meio em meio ponto (7,5, 8,5, 9,5), escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -540,6 +540,18 @@ span.pc{padding-left:11px}
 .spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--acc);animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.switch .sw,.switch .sw::after{transition:none}}
+/* v7: meio ponto */
+small.meio{font-size:.56em;font-weight:inherit;letter-spacing:-.01em}
+.rate-big .meio-btn{margin-left:auto;align-self:center;flex:none;min-width:58px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid rgba(255,216,74,.55);background:transparent;color:var(--acc);font-family:var(--fd);font-size:20px;font-weight:800;line-height:1;transition:background .12s,color .12s}
+.rate-big .meio-btn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.rate-big .meio-btn:disabled{opacity:.3;border-color:var(--line2);color:var(--muted)}
+.meter button.half{background:linear-gradient(90deg,rgba(255,216,74,.42) 50%,rgba(8,19,13,.55) 50%);border-color:rgba(255,216,74,.5);color:var(--acc)}
+.rate-row button.on.meio{font-size:14px;letter-spacing:-.03em}
+.mynota.meio{width:auto;min-width:36px;padding:0 6px;font-size:17px;letter-spacing:-.02em}
+.bars{grid-template-columns:repeat(9,minmax(0,1fr) minmax(0,.55fr)) minmax(0,1fr);gap:3px}
+.bars .b.h i{background:#24432f}
+.bars .b.h i.me{background:var(--acc)}
+@media (prefers-reduced-motion:reduce){.rate-big .meio-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -697,6 +709,17 @@ const duo = m => `--ch:${teamTint(TEAMS[m.h])};--ca:${teamTint(TEAMS[m.a])}`;
 
 /* avaliação */
 const NOTAL = ["", "Pra esquecer", "Horrível", "Ruim", "Fraco", "Morno", "Ok", "Bom jogo", "Muito bom", "Jogaço", "Histórico"];
+/* meio ponto: 8,5 fica entre "Muito bom" e "Jogaço" */
+const NOTAH = {1.5:"Sofrível", 2.5:"Muito ruim", 3.5:"Fraquinho", 4.5:"Mais ou menos", 5.5:"Dá pro gasto", 6.5:"Bonzinho", 7.5:"Bem bom", 8.5:"Quase jogaço", 9.5:"Quase histórico"};
+const isHalf = n => !!n && n % 1 !== 0;
+const notaL = n => (isHalf(n) ? NOTAH[n] : NOTAL[n]) || "";
+/* 8,5 com vírgula; no HTML o ",5" vem menor, como em placa de preço */
+const notaT = n => isHalf(n) ? `${Math.floor(n)},5` : String(n);
+const notaH = n => isHalf(n) ? `${Math.floor(n)}<small class="meio">,5</small>` : String(n);
+/* posição da nota nas barras: 1, 1,5, 2 ... 10 viram 0 a 18 */
+const notaIx = n => Math.round((n - 1) * 2);
+/* fileira de 1 a 10: o número escolhido fica aceso e mostra o meio ponto */
+const quickRow = (lg, style) => `<div class="rate-row" id="quick"${style ? ` style="${style}"` : ""}>${Array.from({length:10}, (_, i) => { const on = !!lg && Math.floor(lg.nota) === i + 1; return `<button data-n="${i + 1}" class="${on ? "on" : ""}${on && isHalf(lg.nota) ? " meio" : ""}" aria-label="Nota ${i + 1}">${on ? notaT(lg.nota) : i + 1}</button>`; }).join("")}</div>`;
 const HUMOR = [["extase","Em êxtase","#ffd84a"],["feliz","Feliz","#62e08c"],["alivio","Aliviado","#7ec8ff"],["neutro","Indiferente","#9bb0a2"],["frustrado","Frustrado","#ff9f43"],["revolta","Revoltado","#ff6b6b"]];
 const HUM = Object.fromEntries(HUMOR.map(([k, n, c]) => [k, {n, c}]));
 const MOM_JOGO = ["Virada","Golaço","Gol no fim","Defesaça","Atuação de gala","Arbitragem polêmica","Expulsão","Jogo truncado"];
@@ -757,16 +780,19 @@ function crowd(m){
   const n = Math.round((decisive ? 900 : 60) + r() * (decisive ? 600 : 260));
   const w = Array.from({length:10}, (_, i) => Math.exp(-(((i + 1 - mu) ** 2) / (2 * 1.9 ** 2))) * (.8 + r() * .4));
   const sw = w.reduce((a, b) => a + b, 0);
-  const counts = w.map(x => Math.round(x / sw * n));
-  const mine = state.logs[m.id]; if(mine) counts[mine.nota - 1]++;
+  const ci = w.map(x => Math.round(x / sw * n));
+  /* meio ponto: menos gente usa, então cada meio tem uma fração dos vizinhos */
+  const counts = [];
+  ci.forEach((c, i) => { counts.push(c); if(i < 9) counts.push(Math.round(Math.sqrt(c * ci[i + 1]) * .35)); });
+  const mine = state.logs[m.id]; if(mine && counts[notaIx(mine.nota)] !== undefined) counts[notaIx(mine.nota)]++;
   const total = counts.reduce((a, b) => a + b, 0);
-  const avg = counts.reduce((s, c, i) => s + c * (i + 1), 0) / total;
+  const avg = counts.reduce((s, c, i) => s + c * (1 + i / 2), 0) / total;
   return {counts, total, avg};
 }
 const fmt1 = x => x.toFixed(1).replace(".", ",");
 function bars(counts, me){
   const mx = Math.max(...counts, 1);
-  return `<div class="bars" role="img" aria-label="Distribuição das notas de 1 a 10">${counts.map((v, i) => `<div class="b"><i class="${me === i + 1 ? "me" : ""}" style="height:${Math.max(3, v / mx * 100)}%"></i><span>${i + 1}</span></div>`).join("")}</div>`;
+  return `<div class="bars" role="img" aria-label="Distribuição das notas de 1 a 10, de meio em meio ponto">${counts.map((v, i) => { const n = 1 + i / 2, h = isHalf(n); return `<div class="b${h ? " h" : ""}"><i class="${me === n ? "me" : ""}" style="height:${Math.max(3, v / mx * 100)}%"></i><span>${h ? "&nbsp;" : n}</span></div>`; }).join("")}</div>`;
 }
 
 /* ---------- resultados, campeões e classificações ---------- */
@@ -1241,7 +1267,7 @@ function matchRow(m, i, ctx){
         <div class="line${r > 0 ? " lo" : ""}">${badge(m.a, "sm")}<span class="tn">${esc(TEAMS[m.a].n)}</span><span class="g">${fut ? "" : m.ga}</span></div>
         <div class="when">${tag}<span>${esc(where.filter(Boolean).join(" · "))}</span>${extra ? `<b${fut ? ' class="soon"' : ""}>${esc(extra)}</b>` : ""}</div>
       </div>
-      ${lg ? `<span class="mynota" aria-label="Sua nota: ${lg.nota}">${lg.nota}</span>` : ""}
+      ${lg ? `<span class="mynota${isHalf(lg.nota) ? " meio" : ""}" aria-label="Sua nota: ${notaT(lg.nota)}">${notaT(lg.nota)}</span>` : ""}
     </button>`;
 }
 function miniCard(m, soAno){
@@ -1263,7 +1289,7 @@ function entryCard(l, withMatch){
         <div class="meta">${l.onde === "estadio" ? `<span class="pill done">Eu estava lá</span>` : `<span class="pill">${ONDE[l.onde]}</span>`}${l.humor && HUM[l.humor] ? `<span class="hum" style="--hc:${HUM[l.humor].c}"><i></i>${HUM[l.humor].n}</span>` : ""}${(l.tags || []).map(t => `<span class="tag">${esc(TAGFIX[t] || t)}</span>`).join("")}${l.craque ? `<span>Craque: ${esc(l.craque)}</span>` : ""}</div>
         <div class="actions"><button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm primary" data-card="${m.id}">Gerar card</button></div>
       </div>
-      <div class="stub"><span class="l">nota</span><span class="n">${l.nota}</span><span class="nl">${NOTAL[l.nota] || ""}</span></div>
+      <div class="stub"><span class="l">nota</span><span class="n">${notaH(l.nota)}</span><span class="nl">${esc(notaL(l.nota))}</span></div>
     </div>`;
 }
 function feedCard(f, i){
@@ -1271,7 +1297,7 @@ function feedCard(f, i){
   if(!m) return "";
   return `<div class="card feed-item">
       <div class="top"><div class="avatar">${esc(f.who[0].toUpperCase())}</div><span class="who">@${esc(f.who)}</span><span class="when">${f.when}</span></div>
-      <button class="m" data-open="${m.id}">${badge(m.h, "xs")}${esc(TEAMS[m.h].s)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].s)}${badge(m.a, "xs")}<span class="n">${f.nota}</span></button>
+      <button class="m" data-open="${m.id}">${badge(m.h, "xs")}${esc(TEAMS[m.h].s)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].s)}${badge(m.a, "xs")}<span class="n">${notaH(f.nota)}</span></button>
       <div class="entry" style="padding:0"><div class="txt">${esc(f.txt)}</div>
       <div class="meta"><span class="pill ${f.onde === "estadio" ? "done" : ""}">${f.onde === "estadio" ? "Eu estava lá" : ONDE[f.onde]}</span>${(f.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
       <button class="like ${liked ? "on" : ""}" data-like="${i}" aria-pressed="${liked}">♥ ${f.likes + (liked ? 1 : 0)}</button></div></div>
@@ -1378,8 +1404,8 @@ function viewInicio(){
       <div class="comp"><span class="cl">${clogo(logoC(mine), "xs")}<span>${esc(compOf(mine))}</span></span><span>${fdate(mine)}</span></div>
       <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div>${placar(mine)}<div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
-      <div class="rate-row" id="quick">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${lg && lg.nota === i + 1 ? "on" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div>
-      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar." : `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
+      ${quickRow(lg)}
+      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar ou no mesmo número para meio ponto." : `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
     </div>`;
     const pend = meus.slice(1).filter(m => !state.logs[m.id]).slice(0, 10);
     if(pend.length) html += `<h2>Para registrar <button class="lnk" data-team="${my}">Todos ${doT(my)} ${esc(T.n)}</button></h2><div class="hs">${pend.map(m => miniCard(m)).join("")}</div>`;
@@ -1519,6 +1545,8 @@ function drawCamps(){
 function quickRate(id, n){
   if(isFut(M(id))){ toast("Esse jogo ainda não aconteceu"); return; }
   const prev = state.logs[id];
+  /* tocar de novo no mesmo número soma meio ponto; no toque seguinte, tira */
+  if(prev && Math.floor(prev.nota) === n && n < 10) n = isHalf(prev.nota) ? n : n + .5;
   state.logs[id] = Object.assign({onde: state.user.assiste || "casa", craque:"", txt:"", tags:[]}, prev || {}, {nota:n, ts: prev ? prev.ts : Date.now()});
   save(); toast(prev ? "Nota atualizada" : "Registrado no diário");
   rerender(); openLog(id);
@@ -1569,7 +1597,7 @@ function viewJogo(id){
     <h2>Seu registro</h2>`;
   if(fut) html += `<div class="card empty">Este jogo ainda não aconteceu. Depois do apito final, volte aqui para dar sua nota.</div>`;
   else if(lg) html += entryCard(Object.assign({m}, lg), false);
-  else html += `<div class="card"><div class="rate-row" id="quick" style="margin-top:0">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div><div class="hint">Toque numa nota para registrar este jogo.</div></div>`;
+  else html += `<div class="card">${quickRow(null, "margin-top:0")}<div class="hint">Toque numa nota para registrar este jogo. Depois dá para somar meio ponto.</div></div>`;
   if(!fut) html += `<h2>Nota da galera</h2><div class="card crowd"><div class="avg"><div class="n">${fmt1(cr.avg)}</div><div class="l">${cr.total.toLocaleString("pt-BR")} notas</div></div>${bars(cr.counts, lg ? lg.nota : 0)}</div><p class="fine">Notas da galera são números de exemplo do protótipo.${lg ? " A barra amarela é a sua." : ""}</p>`;
   const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
   if(!fut) html += `<h2>O que os amigos disseram</h2>` + (fr.length ? `<div class="list">${fr.map(([f, i]) => feedCard(f, i)).join("")}</div>` : `<div class="card empty">Ninguém que você segue registrou este jogo ainda.</div>`);
@@ -1884,7 +1912,7 @@ function stats(){
   const my = state.user.team;
   const meusNoEstadio = est.filter(l => l.m.h === my || l.m.a === my);
   const vitorias = meusNoEstadio.filter(l => (l.m.h === my && l.m.gh > l.m.ga) || (l.m.a === my && l.m.ga > l.m.gh)).length;
-  const counts = Array(10).fill(0); logs.forEach(l => counts[l.nota - 1]++);
+  const counts = Array(19).fill(0); logs.forEach(l => { const k = notaIx(l.nota); if(k >= 0 && k < 19) counts[k]++; });
   const estadios = new Set(est.map(l => l.m.stadium).filter(Boolean)).size;
   const camps = new Set(logs.map(l => l.m.c)).size;
   return {logs, n, media, est:est.length, estadios, counts, camps, pe: meusNoEstadio.length ? Math.round(vitorias / meusNoEstadio.length * 100) : null};
@@ -1947,8 +1975,9 @@ function openLog(id){
     <h3>${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}</h3>
     ${facts.length ? `<div class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
     <div class="field"><span class="lab">Sua nota</span>
-      <div class="rate-big"><b id="rN">${cur.nota || "–"}</b><span id="rL">${cur.nota ? NOTAL[cur.nota] : "Toque numa nota de 1 a 10"}</span></div>
-      <div class="rate-row meter" id="sNota" style="margin-top:10px">${Array.from({length:10}, (_, i) => `<button data-n="${i + 1}" class="${cur.nota === i + 1 ? "on" : cur.nota > i + 1 ? "fill" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+      <div class="rate-big"><b id="rN">${cur.nota ? notaH(cur.nota) : "–"}</b><span id="rL">${cur.nota ? esc(notaL(cur.nota)) : "Toque numa nota de 1 a 10"}</span><button class="meio-btn${isHalf(cur.nota) ? " on" : ""}" id="sMeio" aria-pressed="${isHalf(cur.nota)}" aria-label="Meio ponto" ${!cur.nota || cur.nota >= 10 ? "disabled" : ""}>+½</button></div>
+      <div class="rate-row meter" id="sNota" style="margin-top:10px">${Array.from({length:10}, (_, i) => { const f = Math.floor(cur.nota); return `<button data-n="${i + 1}" class="${f === i + 1 ? "on" : f > i + 1 ? "fill" : isHalf(cur.nota) && f + 1 === i + 1 ? "half" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`; }).join("")}</div>
+      <div class="fhelp">Quer meio ponto? Toque em +½ ou de novo no mesmo número.</div></div>
     <div class="field"><span class="lab">Como você saiu do jogo?</span><div class="humor" id="sHum">${HUMOR.map(([k, n, c]) => `<button data-h="${k}" style="--hc:${c}" class="${cur.humor === k ? "on" : ""}" aria-pressed="${cur.humor === k}"><i></i>${n}</button>`).join("")}</div></div>
     <div class="field"><span class="lab">Onde você assistiu</span><div class="seg" id="sOnde">${Object.keys(ONDE).map(k => `<button data-o="${k}" class="${cur.onde === k ? "on" : ""}">${ONDE[k]}</button>`).join("")}</div></div>
     <div class="field"><label for="sTxt">Sua resenha <span style="font-weight:500">(opcional)</span></label><textarea id="sTxt" maxlength="280" placeholder="Como foi? O que vai ficar na memória?">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
@@ -1962,11 +1991,19 @@ function openLog(id){
   `);
   let nota = cur.nota, onde = cur.onde, humor = cur.humor;
   const cnt = () => { const n = tags.length + ($("#sCraque").value.trim() ? 1 : 0); $("#mCnt").textContent = n ? `· ${n} ${n === 1 ? "item" : "itens"}` : ""; };
+  const paintNota = () => {
+    const f = Math.floor(nota), h = isHalf(nota), mb = $("#sMeio");
+    $$("#sNota button").forEach(x => { const v = +x.dataset.n; x.classList.toggle("on", v === f); x.classList.toggle("fill", v < f); x.classList.toggle("half", h && v === f + 1); });
+    $("#rN").innerHTML = nota ? notaH(nota) : "–"; $("#rL").textContent = nota ? notaL(nota) : "Toque numa nota de 1 a 10";
+    mb.disabled = !nota || nota >= 10; mb.classList.toggle("on", h); mb.setAttribute("aria-pressed", h);
+  };
   $$("#sNota button").forEach(b => b.onclick = () => {
-    nota = +b.dataset.n;
-    $$("#sNota button").forEach(x => { const v = +x.dataset.n; x.classList.toggle("on", v === nota); x.classList.toggle("fill", v < nota); });
-    $("#rN").textContent = nota; $("#rL").textContent = NOTAL[nota];
+    const v = +b.dataset.n;
+    /* o mesmo número de novo liga e desliga o meio ponto */
+    nota = Math.floor(nota) === v && v < 10 ? (isHalf(nota) ? v : v + .5) : v;
+    paintNota();
   });
+  $("#sMeio").onclick = () => { if(!nota || nota >= 10) return; nota = isHalf(nota) ? Math.floor(nota) : nota + .5; paintNota(); };
   $$("#sHum button").forEach(b => b.onclick = () => { humor = humor === b.dataset.h ? "" : b.dataset.h; $$("#sHum button").forEach(x => { x.classList.toggle("on", x.dataset.h === humor); x.setAttribute("aria-pressed", x.dataset.h === humor); }); });
   $$("#sOnde button").forEach(b => b.onclick = () => { onde = b.dataset.o; $$("#sOnde button").forEach(x => x.classList.toggle("on", x === b)); });
   $$("#sMJ button, #sMV button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); cnt(); });
@@ -2195,11 +2232,18 @@ async function renderCard(id, themeKey){
 
   /* canhoto: a nota */
   ctx.textAlign = "left"; ctx.fillStyle = sink; ctx.globalAlpha = .75; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MINHA NOTA", 150, YP + 76); sp("0px"); ctx.globalAlpha = 1;
-  ctx.font = FD(800, 250); ctx.fillText(String(l.nota), 138, YP + 298);
-  const nw = ctx.measureText(String(l.nota)).width;
+  const nInt = String(Math.floor(l.nota)), nHalf = isHalf(l.nota);
+  ctx.font = FD(800, 250); ctx.fillText(nInt, 138, YP + 298);
+  let nw = ctx.measureText(nInt).width;
+  if(nHalf){ ctx.font = FD(800, 140); ctx.fillText(",5", 138 + nw, YP + 298); nw += ctx.measureText(",5").width; }
   ctx.globalAlpha = .55; ctx.font = FD(800, 90); ctx.fillText("/10", 150 + nw, YP + 298); ctx.globalAlpha = 1;
-  ctx.textAlign = "right"; fit(NOTAL[l.nota], 380, 70, 40, 800, FD); ctx.fillText(NOTAL[l.nota].toUpperCase(), 930, YP + 162);
-  for(let i = 0; i < 10; i++){ ctx.globalAlpha = i < l.nota ? 1 : .22; ctx.fillStyle = sink; ctx.beginPath(); ctx.roundRect(566 + i * 37, YP + 192, 31, 20, 10); ctx.fill(); }
+  ctx.textAlign = "right"; fit(notaL(l.nota), 380, 70, 40, 800, FD); ctx.fillText(notaL(l.nota).toUpperCase(), 930, YP + 162);
+  for(let i = 0; i < 10; i++){
+    const x = 566 + i * 37, full = i < Math.floor(l.nota);
+    ctx.globalAlpha = full ? 1 : .22; ctx.fillStyle = sink; ctx.beginPath(); ctx.roundRect(x, YP + 192, 31, 20, 10); ctx.fill();
+    /* meio ponto: a pílula seguinte vem pintada pela metade */
+    if(nHalf && i === Math.floor(l.nota)){ ctx.save(); ctx.beginPath(); ctx.rect(x, YP + 192, 15.5, 20); ctx.clip(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.roundRect(x, YP + 192, 31, 20, 10); ctx.fill(); ctx.restore(); }
+  }
   ctx.globalAlpha = .5; const rnd = seeded(id + "|" + u.name); let bx = 640;
   while(bx < 930){ const w = 2 + Math.floor(rnd() * 3) * 2; ctx.fillRect(bx, YP + 248, w, 58); bx += w + 3 + Math.floor(rnd() * 3) * 2; }
   ctx.globalAlpha = 1;
