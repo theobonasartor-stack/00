@@ -764,6 +764,57 @@ span.pc{padding-left:11px}
 .md.ok b{opacity:1}
 .md.ok p{color:var(--muted)}
 .md.ok em{color:var(--tc)}
+
+/* ============ v13 ============ */
+/* posição nas listas (top 5 e lista completa) */
+.jrow .rk{flex:none;width:1.7em;text-align:center;font-family:var(--fd);font-weight:800;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
+div.jrow{cursor:default}
+.vmais{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-weight:700;font-size:14px;padding:10px 0 2px}
+.vmais span{font-size:12px;font-weight:800;color:var(--muted);background:var(--s2);border-radius:99px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.vmais::after{content:"›";font-size:20px;line-height:1;color:var(--muted)}
+.jbusca{display:block;width:100%;text-align:left;min-height:46px;border:0;border-radius:var(--rc);padding:12px 14px 12px 44px;margin:12px 0 4px;color:var(--dim);font-size:15px;background:var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239aa8a0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") no-repeat 14px 50%}
+.tsub{margin:2px 0 12px;color:var(--muted);font-size:14px}
+.toplist{margin-top:6px}
+.toplist .jrow:first-child{border-top:0}
+/* mais vistos: abas Times · Campeonatos · Estádios */
+.seg2.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg2.n3 button{padding:8px 4px}
+.card.mv{padding-top:10px}
+.card.mv .seg2{margin:0 0 4px}
+.card.mv #mvL .jrow:first-child{border-top:0}
+.card.mv .clogo.xs,.toplist .clogo.xs{flex:none}
+
+/* fotos na ficha */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--s2)}
+.ft img{display:block;width:100%;height:100%;object-fit:cover}
+.ft .rm{position:absolute;top:6px;right:6px;width:30px;height:30px;font-size:13px;background:rgba(10,16,13,.78);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ft.add{border:1.5px dashed var(--line2);background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-weight:700;font-size:13px}
+.ft.add b{font-size:28px;line-height:1;font-weight:500;color:var(--ink)}
+.ft.wait{display:flex;align-items:center;justify-content:center}
+.fadd{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line2);background:none;min-height:56px}
+.fadd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+img.fload{background:linear-gradient(100deg,var(--s2) 30%,var(--s3) 50%,var(--s2) 70%);background-size:300% 100%;animation:fload 1.2s linear infinite}
+@keyframes fload{to{background-position:-150% 0}}
+img.fmiss{background:var(--s2)}
+@media (prefers-reduced-motion:reduce){img.fload{animation:none}}
+/* miniaturas no ingresso do diário */
+.fstrip{display:flex;gap:6px;margin-top:12px}
+.fth{position:relative;flex:none;width:56px;height:56px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--s2);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.fth img{display:block;width:100%;height:100%;object-fit:cover}
+.fth b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,16,13,.62);font-family:var(--fd);font-weight:800;font-size:18px;color:#fff}
+/* ver as fotos */
+.fview{margin-top:14px;border-radius:14px;overflow:hidden;background:#050806;display:flex;align-items:center;justify-content:center;min-height:240px;max-height:62vh;touch-action:pan-y}
+.fview img{display:block;max-width:100%;max-height:62vh;object-fit:contain}
+.fview img.fload,.fview img.fmiss{width:100%;height:280px}
+.fvnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.fvnav .btn{width:48px;font-size:22px;line-height:1;padding:0}
+.fvth{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.fvth::-webkit-scrollbar{display:none}
+.fvth button{flex:none;width:52px;height:52px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--s2);opacity:.55}
+.fvth button.on{opacity:1;box-shadow:0 0 0 2px var(--sel)}
+.fvth img{display:block;width:100%;height:100%;object-fit:cover}
+.toplist{min-height:52vh}
 </style>
 </head>
 <body>
@@ -959,7 +1010,9 @@ const notaIx = n => Math.round((n - 1) * 2);
 const quickRow = (lg, style) => `<div class="rate-row" id="quick"${style ? ` style="${style}"` : ""}>${Array.from({length:10}, (_, i) => { const on = !!lg && Math.floor(lg.nota) === i + 1; return `<button data-n="${i + 1}" class="${on ? "on" : ""}${on && isHalf(lg.nota) ? " meio" : ""}" aria-label="Nota ${i + 1}">${on ? notaT(lg.nota) : i + 1}</button>`; }).join("")}</div>`;
 const HUMOR = [["extase","Em êxtase","#ffd84a"],["feliz","Feliz","#62e08c"],["alivio","Aliviado","#7ec8ff"],["neutro","Indiferente","#9bb0a2"],["frustrado","Frustrado","#ff9f43"],["revolta","Revoltado","#ff6b6b"]];
 const HUM = Object.fromEntries(HUMOR.map(([k, n, c]) => [k, {n, c}]));
-const MOM_JOGO = ["Virada","Golaço","Gol no fim","Defesaça","Atuação de gala","Arbitragem polêmica","Expulsão","Jogo truncado"];
+/* o que marcou o jogo: o que o placar não conta (goleada, pênaltis, final e clássico já aparecem sozinhos) */
+const MOM_JOGO = ["Virada","Golaço","Gol no fim","Defesaça","Pênalti perdido","Expulsão","Arbitragem polêmica","Zebra","Lei do ex","Confusão","Festa da torcida","Debaixo de chuva","Título","Acesso","Rebaixamento"];
+/* saiu da ficha; quem já tinha marcado continua com a etiqueta no registro */
 const MOM_VOCE = ["Primeira vez no estádio","Com a família","Com os amigos","Debaixo de chuva","Viajei pro jogo","Assisti sozinho"];
 const TAGFIX = {"Chuva":"Debaixo de chuva"};
 /* clássicos reconhecidos automaticamente */
@@ -1293,6 +1346,8 @@ function bindCommon(root){
   R.querySelectorAll("[data-temp]").forEach(b => b.onclick = () => push({k:"temp", id:b.dataset.temp, mode:b.dataset.mode || "jogos"}));
   R.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openLog(b.dataset.edit, b.dataset.vi !== undefined ? +b.dataset.vi : undefined));
   R.querySelectorAll("[data-card]").forEach(b => b.onclick = () => openCard(b.dataset.card));
+  R.querySelectorAll("[data-fv]").forEach(b => b.onclick = e => { e.stopPropagation(); openFotos(b.dataset.fv, +b.dataset.fi || 0); });
+  fillFotos(R);
   R.querySelectorAll("[data-like]").forEach(b => b.onclick = () => { const i = b.dataset.like; state.liked[i] = !state.liked[i]; save(); rerender(); });
   const bk = $("#back"); if(bk) bk.onclick = back;
 }
@@ -1329,6 +1384,98 @@ const lugarDe = u => {
 /* foto da capa: só aceita a imagem que o próprio app gerou (data:image/...;base64) */
 const okImg = x => typeof x === "string" && x.length < 600000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x);
 const saveOk = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } };
+/* ---------- fotos dos jogos ----------
+   Ficam só neste aparelho, no IndexedDB (cabe muito mais que o localStorage).
+   No registro do jogo vai só a lista de códigos (l.fotos); cada foto tem a versão grande e a miniatura (código + "t").
+   Se o IndexedDB não abrir, a foto vai menor, dentro do próprio registro (data:image/jpeg). */
+const FOTO_MAX = 6;
+const FOTO = {db: null, cache: new Map()};
+FOTO.open = () => FOTO.db || (FOTO.db = new Promise((res, rej) => {
+  const t = setTimeout(() => rej(new Error("demorou")), 4000);
+  try{
+    const r = indexedDB.open("golbook-fotos", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("f");
+    r.onsuccess = () => { clearTimeout(t); res(r.result); };
+    r.onerror = () => { clearTimeout(t); rej(r.error); };
+    r.onblocked = () => { clearTimeout(t); rej(new Error("bloqueado")); };
+  }catch(e){ clearTimeout(t); rej(e); }
+}));
+FOTO.ok = () => FOTO.open().then(() => true, () => false);
+const idbReq = (mode, fn) => FOTO.open().then(db => new Promise((res, rej) => {
+  const tx = db.transaction("f", mode), r = fn(tx.objectStore("f"));
+  tx.oncomplete = () => res(r ? r.result : undefined); tx.onerror = tx.onabort = () => rej(tx.error);
+}));
+const fotoPut = (k, v) => idbReq("readwrite", st => st.put(v, k));
+const fotoDel = k => { FOTO.cache.delete(k); FOTO.cache.delete(k + "t"); return idbReq("readwrite", st => { st.delete(k); st.delete(k + "t"); }).catch(() => {}); };
+const fotoGet = k => FOTO.cache.has(k) ? Promise.resolve(FOTO.cache.get(k))
+  : idbReq("readonly", st => st.get(k)).then(v => { if(okImg(v)){ FOTO.cache.set(k, v); return v; } return null; }, () => null);
+const isFotoId = x => typeof x === "string" && /^f[a-z0-9]{6,24}$/.test(x);
+const fotosDe = l => l && Array.isArray(l.fotos) ? l.fotos.filter(x => isFotoId(x) || okImg(x)).slice(0, FOTO_MAX) : [];
+const fotoId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+/* miniatura (th) ou foto grande; o que ainda não está na memória carrega depois (fillFotos) */
+function fotoImg(f, th, alt){
+  if(!isFotoId(f)) return `<img src="${f}" alt="${esc(alt || "")}">`;
+  const k = f + (th ? "t" : ""), c = FOTO.cache.get(k);
+  return c ? `<img src="${c}" alt="${esc(alt || "")}">` : `<img data-fk="${k}" class="fload" alt="${esc(alt || "")}">`;
+}
+function fillFotos(root){
+  (root || document).querySelectorAll("img[data-fk]").forEach(im => {
+    const k = im.dataset.fk; im.removeAttribute("data-fk");
+    fotoGet(k).then(v => { if(v){ im.src = v; im.classList.remove("fload"); } else { im.classList.remove("fload"); im.classList.add("fmiss"); } });
+  });
+}
+/* abre a imagem escolhida na galeria */
+const abreImg = f => new Promise((res, rej) => {
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { URL.revokeObjectURL(url); res(img); };
+  img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("imagem")); };
+  img.src = url;
+});
+/* reduz para o lado maior caber em max e o arquivo ficar abaixo de lim */
+function reduzImg(img, max, lim, q){
+  let k = Math.min(1, max / Math.max(img.width, img.height)), out = "";
+  for(let i = 0; i < 4; i++){
+    const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+    const g = c.getContext("2d"); g.fillStyle = "#0a100d"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    let qq = q; out = c.toDataURL("image/jpeg", qq);
+    while(out.length > lim && qq > .5){ qq -= .08; out = c.toDataURL("image/jpeg", qq); }
+    if(out.length <= lim) break;
+    k *= .75;
+  }
+  return out;
+}
+function miniImg(img, S){
+  const c = document.createElement("canvas"); c.width = c.height = S;
+  const k = Math.max(S / img.width, S / img.height), w = img.width * k, h = img.height * k;
+  c.getContext("2d").drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+  return c.toDataURL("image/jpeg", .8);
+}
+/* ver as fotos de um jogo, grandes; desliza ou usa as setas */
+function openFotos(id, i){
+  const m = M(id), F = fotosDe(state.logs[id]); if(!m || !F.length) return;
+  let k = Math.max(0, Math.min(+i || 0, F.length - 1));
+  openSheet(`<div class="comp"><span class="cl">${clogo(m.c, "xs")}${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
+    <h3>${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}</h3>
+    <div class="fview" id="fvB"><img id="fvI" class="fload" alt=""></div>
+    ${F.length > 1 ? `<div class="fvnav"><button class="btn sm" id="fvP" aria-label="Foto anterior">‹</button><span id="fvC"></span><button class="btn sm" id="fvN" aria-label="Próxima foto">›</button></div>` : ""}
+    <div class="fvth">${F.map((f, j) => `<button type="button" data-fj="${j}" aria-label="Foto ${j + 1}">${fotoImg(f, true)}</button>`).join("")}</div>`);
+  fillFotos($("#sheet"));
+  const show = () => {
+    const f = F[k], im = $("#fvI"); if(!im) return;
+    im.removeAttribute("src"); im.className = "fload"; im.alt = `Foto ${k + 1} de ${F.length}`;
+    (isFotoId(f) ? fotoGet(f) : Promise.resolve(f)).then(v => { const x = $("#fvI"); if(!x || F[k] !== f) return; x.className = v ? "" : "fmiss"; if(v) x.src = v; });
+    const c = $("#fvC"); if(c) c.textContent = `${k + 1} de ${F.length}`;
+    $$("#sheet [data-fj]").forEach(b => b.classList.toggle("on", +b.dataset.fj === k));
+  };
+  const mv = d => { k = (k + d + F.length) % F.length; show(); };
+  const p = $("#fvP"), n = $("#fvN"); if(p) p.onclick = () => mv(-1); if(n) n.onclick = () => mv(1);
+  $$("#sheet [data-fj]").forEach(b => b.onclick = () => { k = +b.dataset.fj; show(); });
+  let x0 = null; const B = $("#fvB");
+  B.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+  B.addEventListener("touchend", e => { if(x0 === null || F.length < 2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) mv(dx < 0 ? 1 : -1); });
+  show();
+}
+
 /* cores da capa do perfil */
 function capaCores(u){
   const T = TEAMS[u.team] || {c1:"#2d5641", c2:"#163023"}, S = TEAMS[u.sel] || T;
@@ -1569,6 +1716,7 @@ function entryCard(l, withMatch, v){
         ${withMatch ? `<div class="tk-comp">${ctag(logoC(m), cyear(m))}<span>${v.t === "reprise" ? `Revisto em ${mesAno(v.d)} · reprise` : fdate(m)}</span></div>
         <button class="tk-m" data-open="${m.id}">${badge(m.h, "sm")}<span>${esc(TEAMS[m.h].s)}</span><b>${m.gh} x ${m.ga}</b><span>${esc(TEAMS[m.a].s)}</span>${badge(m.a, "sm")}</button>` : ""}
         ${full && l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
+        ${full && fotosDe(l).length ? `<div class="fstrip">${fotosDe(l).slice(0, 4).map((f, i, a) => `<button type="button" class="fth" data-fv="${m.id}" data-fi="${i}" aria-label="Ver foto ${i + 1}">${fotoImg(f, true)}${i === 3 && fotosDe(l).length > 4 ? `<b>+${fotosDe(l).length - 3}</b>` : ""}</button>`).join("")}</div>` : ""}
         ${full ? `<div class="meta">${pl}${nv ? `<span class="pill">${nv}ª vez</span>` : ""}${l.humor && HUM[l.humor] ? `<span class="hum" style="--hc:${HUM[l.humor].c}"><i></i>${HUM[l.humor].n}</span>` : ""}${(l.tags || []).map(t => `<span class="tag">${esc(TAGFIX[t] || t)}</span>`).join("")}${l.craque ? `<span class="cqtag">★ Craque: ${esc(l.craque)}</span>` : ""}${l.pn && Object.keys(l.pn).length ? `<span>${Object.keys(l.pn).length} ${Object.keys(l.pn).length === 1 ? "jogador" : "jogadores"} com nota</span>` : ""}</div>` : `<div class="meta">${pl}<span class="pill">${nv}ª vez</span>${v.t === "vivo" && v.d ? "" : `<span>${esc(fdia(v.d))}</span>`}</div>`}
         <div class="actions">${full ? `<button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm primary" data-card="${m.id}">Gerar card</button>` : `<button class="btn sm" data-edit="${m.id}" data-vi="${v.i}">Editar</button>`}</div>
       </div>
@@ -1688,7 +1836,7 @@ function viewInicio(){
       <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div>${placar(mine)}<div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
       ${quickRow(lg)}
-      <div class="hint">${lg ? "Está no seu diário. Toque em outra nota para mudar ou no mesmo número para meio ponto." : `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
+      <div class="hint">${lg ? "Está no seu diário. Toque numa nota para mudar e completar o registro." : `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
     </div>`;
     const pend = meus.slice(1).filter(m => !state.logs[m.id]).slice(0, 10);
     if(pend.length) html += `<h2>Para registrar <button class="lnk" data-team="${my}">Todos ${doT(my)} ${esc(T.n)}</button></h2><div class="hs">${pend.map(m => miniCard(m)).join("")}</div>`;
@@ -1862,8 +2010,9 @@ function quickRate(id, n){
   if(prev && Math.floor(prev.nota) === n && n < 10) n = isHalf(prev.nota) ? n : n + .5;
   state.logs[id] = prev ? Object.assign({}, prev, {nota:n}) : newLog(m, n);
   save(); rerender();
-  /* registra e pronto: o formulário só abre se a pessoa pedir */
-  toast(prev ? "Nota atualizada" : "Registrado", {label:"Adicionar detalhes", fn: () => openLog(id)});
+  /* a nota já está no diário; a ficha abre na hora para completar (etiquetas, fotos, resenha) */
+  openLog(id);
+  toast(prev ? "Nota atualizada" : "Registrado no diário");
 }
 /* barra de retrospecto: vitórias de um, empates, vitórias do outro */
 function recBar(r, a, b){
@@ -2256,16 +2405,23 @@ async function buildJIX(){
 /* clubes do jogador nos jogos que você viu, do mais recente para o mais antigo */
 const clubsOf = e => [...e.tm.entries()].filter(([t]) => TEAMS[t]).sort((a, b) => b[1].last.localeCompare(a[1].last) || b[1].n - a[1].n).map(([t]) => t);
 const avgOf = a => a.reduce((s, x) => s + x, 0) / a.length;
-function jrow(e, val){
+function jrow(e, val, i){
   const cs = clubsOf(e);
-  return `<button class="jrow" data-jog="${esc(e.k)}">${cs.length ? badge(cs[0], "xs") : ""}<span class="jn"><b>${esc(e.n)}</b><small>${esc(cs.map(t => TEAMS[t].n).join(" · "))}</small></span><span class="jv">${val}</span></button>`;
+  return `<button class="jrow" data-jog="${esc(e.k)}">${i !== undefined ? `<span class="rk">${i + 1}</span>` : ""}${cs.length ? badge(cs[0], "xs") : ""}<span class="jn"><b>${esc(e.n)}</b><small>${esc(cs.map(t => TEAMS[t].n).join(" · "))}</small></span><span class="jv">${val}</span></button>`;
 }
 function jogHTML(J){
   const all = [...J.P.values()];
   if(!all.length) return `<div class="empty">Os jogos do seu diário ainda não têm escalação.</div>`;
   const vistos = all.filter(e => e.jogos.length), nNotas = all.reduce((s, e) => s + e.notas.length, 0), nCq = all.reduce((s, e) => s + e.cq, 0), gols = vistos.reduce((s, e) => s + e.gols, 0);
   let h = `<div class="nums jnums"><div><b>${vistos.length.toLocaleString("pt-BR")}</b><span>jogadores que você viu</span></div><div><b>${nNotas}</b><span>notas dadas</span></div><div><b class="a">${nCq}</b><span>craques escolhidos</span></div><div><b>${gols}</b><span>gols que você viu</span></div></div>`;
-  const sec = (title, list, val, vazio) => `<p class="jh">${title}</p>` + (list.length ? list.slice(0, 5).map(e => jrow(e, val(e))).join("") : `<p class="jempty">${vazio}</p>`);
+  /* top 5 de cada lista; a lista inteira abre numa ficha com busca */
+  JOGL = {};
+  let nk = 0;
+  const sec = (title, list, val, vazio) => {
+    const key = "j" + nk++; JOGL[key] = {title, list, val};
+    return `<p class="jh">${title}</p>` + (list.length ? list.slice(0, 5).map((e, i) => jrow(e, val(e), i)).join("") + vMais(list.length, `data-jall="${key}"`) : `<p class="jempty">${vazio}</p>`);
+  };
+  if(vistos.length > 5) h += `<button type="button" class="jbusca" data-jall="j0" data-foco="1">Buscar jogador que você viu</button>`;
   h += sec("Quem você mais viu jogar", vistos.slice().sort((a, b) => b.jogos.length - a.jogos.length || b.gols - a.gols), e => `${e.jogos.length}<small> ${e.jogos.length === 1 ? "jogo" : "jogos"}</small>`, "");
   h += sec("Mais vezes seu craque do jogo", all.filter(e => e.cq).sort((a, b) => b.cq - a.cq || b.notas.length - a.notas.length), e => `${e.cq}<small>×</small>`, "Ainda nenhum. Na página de um jogo, toque no jogador e marque como craque.");
   const rated = all.filter(e => e.notas.length), min = rated.some(e => e.notas.length >= 2) ? 2 : 1;
@@ -2274,7 +2430,14 @@ function jogHTML(J){
   if(J.comEsc < J.logs) h += `<p class="fine">Contam só os jogos com escalação (${J.comEsc} de ${J.logs} do seu diário).</p>`;
   return h;
 }
-function bindJog(root){ root.querySelectorAll("[data-jog]").forEach(b => b.onclick = () => push({k:"jog", id:b.dataset.jog})); }
+function bindJog(root){
+  root.querySelectorAll("[data-jog]").forEach(b => b.onclick = () => push({k:"jog", id:b.dataset.jog}));
+  root.querySelectorAll("[data-jall]").forEach(b => b.onclick = () => {
+    const L = JOGL[b.dataset.jall]; if(!L) return;
+    const n = L.list.length;
+    openTop({title: L.title, sub: `${n.toLocaleString("pt-BR")} ${n === 1 ? "jogador" : "jogadores"}`, ph: "Buscar jogador pelo nome", list: L.list, row: (e, i) => jrow(e, L.val(e), i), name: e => e.n, focus: !!b.dataset.foco});
+  });
+}
 function fillJogadores(){
   const box = $("#jogS"); if(!box) return;
   const n = RN;
@@ -2364,7 +2527,7 @@ function viewJogo(id){
     html += entryCard(Object.assign({m}, lg), false);
     html += `<div class="card vzbox">${VZ.length > 1 ? `<p class="lbl">Você assistiu ${VZ.length} vezes</p><ol class="vzs">${VZ.map(v => `<li>${esc(vzCurto(v))}</li>`).join("")}</ol>` : ""}<button class="btn block" id="deNovo">Assisti de novo</button><div class="hint">Mais uma vez no seu diário, como reprise de hoje. A nota continua a mesma.</div></div>`;
   }
-  else html += `<div class="card">${quickRow(null, "margin-top:0")}<div class="hint">Toque numa nota para registrar este jogo. Depois dá para somar meio ponto.</div></div>`;
+  else html += `<div class="card">${quickRow(null, "margin-top:0")}<div class="hint">Toque numa nota: o jogo vai para o diário e abre a ficha para você completar.</div></div>`;
   if(!fut && escFile(m)) html += `<section id="escS"><h2>Escalações</h2><div id="esc" class="card esc"><div class="selwait"><span class="spin" aria-hidden="true"></span>Carregando escalações…</div></div></section>`;
   if(!fut) html += `<h2>Nota da galera</h2><div class="card crowd"><div class="avg"><div class="n">${fmt1(cr.avg)}</div><div class="l">${cr.total.toLocaleString("pt-BR")} notas</div></div>${bars(cr.counts, lg ? lg.nota : 0)}</div><p class="fine">Notas da galera são números de exemplo do protótipo.${lg ? " A barra amarela é a sua." : ""}</p>`;
   const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
@@ -2536,6 +2699,71 @@ function viewTime(id){
 }
 
 /* ---------- Diário (perfil) ---------- */
+/* ---------- top 5 e lista completa ---------- */
+let mvTab = "times", JOGL = {};
+/* lista completa numa ficha: busca pelo nome e mostra a posição de cada um */
+function openTop(o){
+  const N = o.list.map((e, i) => [e, i, nrm(o.name(e))]);
+  openSheet(`<h3>${o.title}</h3>${o.sub ? `<p class="tsub">${esc(o.sub)}</p>` : ""}
+    <input type="search" id="tq" class="search" placeholder="${esc(o.ph)}" autocomplete="off" aria-label="${esc(o.ph)}">
+    <div id="tl" class="toplist"></div>`);
+  let lim = 60;
+  const draw = () => {
+    const raw = $("#tq").value.trim(), ws = nrm(raw).split(" ").filter(Boolean);
+    const R = ws.length ? N.filter(x => ws.every(w => x[2].includes(w))) : N, box = $("#tl");
+    box.innerHTML = (R.length ? R.slice(0, lim).map(([e, i]) => o.row(e, i)).join("") : `<p class="jempty">Nada com “${esc(raw)}” na sua lista.</p>`)
+      + (R.length > lim ? `<button class="btn block" id="tMais" style="margin-top:12px">Mostrar mais ${Math.min(100, R.length - lim)}</button>` : "");
+    box.querySelectorAll("[data-jog]").forEach(b => b.onclick = () => { closeSheet(); push({k:"jog", id:b.dataset.jog}); });
+    box.querySelectorAll("[data-team]").forEach(b => b.onclick = () => { closeSheet(); push({k:"time", id:b.dataset.team}); });
+    box.querySelectorAll("[data-comp]").forEach(b => b.onclick = () => { closeSheet(); push({k:"comp", id:b.dataset.comp}); });
+    const mb = $("#tMais"); if(mb) mb.onclick = () => { lim += 100; draw(); };
+  };
+  $("#tq").oninput = () => { lim = 60; draw(); };
+  draw();
+  if(o.focus) setTimeout(() => { const q = $("#tq"); if(q) q.focus(); }, 300);
+}
+const vUn = (n, u1, u2) => `${n.toLocaleString("pt-BR")}<small> ${n === 1 ? u1 : u2}</small>`;
+const vMais = (n, attr) => n > 5 ? `<button type="button" class="vmais" ${attr}>Ver lista completa<span>${n.toLocaleString("pt-BR")}</span></button>` : "";
+/* times, campeonatos e estádios do seu diário */
+function mvData(s){
+  const T = new Map(), C = new Map(), E = new Map();
+  s.logs.forEach(l => {
+    const m = l.m;
+    [[m.h, m.gh, m.ga], [m.a, m.ga, m.gh]].forEach(([t, a, b]) => {
+      if(!TEAMS[t]) return;
+      const x = T.get(t) || {k: t, n: 0, v: 0, e: 0, d: 0, s: 0};
+      x.n++; x.s += l.nota; if(a > b) x.v++; else if(a < b) x.d++; else x.e++;
+      T.set(t, x);
+    });
+    const y = C.get(m.c) || {k: m.c, n: 0, s: 0, a: new Set()}; y.n++; y.s += l.nota; if(+m.s) y.a.add(+m.s); C.set(m.c, y);
+    vzList(l, m).forEach(v => {
+      if(v.t !== "vivo" || v.o !== "estadio" || !m.stadium) return;
+      const z = E.get(m.stadium) || {k: m.stadium, n: 0, d: ""}, d = v.d || m.date || "";
+      z.n++; if(d > z.d) z.d = d; E.set(m.stadium, z);
+    });
+  });
+  return {
+    times: [...T.values()].sort((a, b) => b.n - a.n || b.v - a.v || TEAMS[a.k].n.localeCompare(TEAMS[b.k].n, "pt")),
+    camps: [...C.values()].sort((a, b) => b.n - a.n || b.s / b.n - a.s / a.n),
+    est: [...E.values()].sort((a, b) => b.n - a.n || b.d.localeCompare(a.d))
+  };
+}
+const cNome = c => c === "cl" ? "Finais históricas" : chip(c);
+const MVT = {
+  times: {n: "Times", t: "Times que você mais viu jogar", ph: "Buscar time ou seleção", name: x => TEAMS[x.k].n,
+    row: (x, i) => `<button class="jrow" data-team="${x.k}"><span class="rk">${i + 1}</span>${badge(x.k, "xs")}<span class="jn"><b>${esc(TEAMS[x.k].n)}</b><small>${x.v}V · ${x.e}E · ${x.d}D · sua média ${fmt1(x.s / x.n)}</small></span><span class="jv">${vUn(x.n, "jogo", "jogos")}</span></button>`},
+  camps: {n: "Campeonatos", t: "Campeonatos que você mais viu", ph: "Buscar campeonato", name: x => `${cNome(x.k)} ${COMPN[x.k] || ""}`,
+    row: (x, i) => `<button class="jrow" data-comp="${x.k}"><span class="rk">${i + 1}</span>${clogo(x.k, "xs")}<span class="jn"><b>${esc(cNome(x.k))}</b><small>${x.a.size ? esc(anos([...x.a])) + " · " : ""}sua média ${fmt1(x.s / x.n)}</small></span><span class="jv">${vUn(x.n, "jogo", "jogos")}</span></button>`},
+  est: {n: "Estádios", t: "Estádios onde você esteve", ph: "Buscar estádio", name: x => x.k,
+    row: (x, i) => `<div class="jrow"><span class="rk">${i + 1}</span><span class="jn"><b>${esc(x.k)}</b><small>${x.d ? `Última vez: ${esc(fdia(x.d))}` : "Ao vivo, no estádio"}</small></span><span class="jv">${vUn(x.n, "vez", "vezes")}</span></div>`}
+};
+function drawMV(D){
+  const box = $("#mvL"); if(!box) return;
+  const c = MVT[mvTab], L = D[mvTab];
+  box.innerHTML = (L.length ? L.slice(0, 5).map(c.row).join("") : `<p class="jempty">${mvTab === "est" ? "Nenhum jogo no estádio ainda. Na ficha do jogo, marque Ao vivo e Estádio." : "Nada por aqui ainda."}</p>`) + vMais(L.length, `id="mvAll"`);
+  bindCommon(box);
+  const a = $("#mvAll"); if(a) a.onclick = () => openTop({title: c.t, sub: `${L.length.toLocaleString("pt-BR")} no total`, ph: c.ph, list: L, row: c.row, name: c.name});
+}
 function viewDiario(){
   if(!SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const s = stats(), T = TEAMS[state.user.team];
@@ -2562,11 +2790,9 @@ function viewDiario(){
       : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
   }).join("") + `</div>`;
   if(s.n >= 3) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
-  if(s.n >= 5){
-    const byC = new Map(); s.logs.forEach(l => byC.set(l.m.c, (byC.get(l.m.c) || 0) + 1));
-    const cs = [...byC.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5), mc = cs[0][1];
-    html += `<h2>Mais vistos</h2><div class="card">${cs.map(([c, n]) => `<div class="hb" style="--cc:${CCOL[c]}"><span>${esc(c === "cl" ? "Clássicos" : chip(c))}</span><i style="width:${n / mc * 100}%"></i><span>${n}</span></div>`).join("")}</div>`;
-  }
+  /* times, campeonatos e estádios que você mais viu: top 5 e a lista completa */
+  const MVD = s.n ? mvData(s) : null;
+  if(MVD) html += `<h2>Mais vistos</h2><div class="card mv"><div class="seg2 wide n3" id="mvT">${Object.entries(MVT).map(([k, c]) => `<button type="button" data-mv="${k}" class="${k === mvTab ? "on" : ""}" aria-pressed="${k === mvTab}">${c.n}</button>`).join("")}</div><div id="mvL"></div></div>`;
   if(s.n && s.logs.some(l => escFile(l.m))) html += `<h2>Seus jogadores</h2><div id="jogS" class="card jog"><div class="selwait"><span class="spin" aria-hidden="true"></span>Juntando as escalações dos seus jogos…</div></div>`;
   html += `<h2>Seu diário</h2>`;
   if(!s.n){ html += `<div class="card empty">Nenhum jogo ainda. Abra uma partida em Início ou Explorar e toque numa nota.</div>`; }
@@ -2584,10 +2810,14 @@ function viewDiario(){
   $("#view").innerHTML = html;
   bindCommon();
   $("#edProf").onclick = () => renderOnb(true);
+  if(MVD){
+    drawMV(MVD);
+    $$("#mvT button").forEach(b => b.onclick = () => { mvTab = b.dataset.mv; $$("#mvT button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); drawMV(MVD); });
+  }
   fillJogadores();
   const cp = $("#completa"); if(cp) cp.onclick = () => renderOnb(true, faltaPerfil(state.user)[0] === "seleção" ? "sel" : null);
   $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
-  $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
+  $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { idbReq("readwrite", st => st.clear()).catch(() => {}); FOTO.cache.clear(); state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
 }
 
 /* ---------- Amigos ---------- */
@@ -2823,7 +3053,7 @@ function openFavPicker(slot){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html){ $("#sheet").innerHTML = `<div class="grab"></div><button class="x" id="xBtn" aria-label="Fechar">✕</button>` + html; $("#xBtn").onclick = closeSheet; $("#scrim").classList.add("show"); document.body.classList.add("sheet-on"); $("#sheet").scrollTop = 0; requestAnimationFrame(() => $("#sheet").classList.add("show")); }
+function openSheet(html){ $("#sheet").innerHTML = `<div class="grab"></div><button class="x" id="xBtn" aria-label="Fechar">✕</button>` + html; $("#xBtn").onclick = closeSheet; $("#scrim").classList.add("show"); document.body.classList.add("sheet-on"); $("#sheet").scrollTop = 0; requestAnimationFrame(() => { if($("#scrim").classList.contains("show")) $("#sheet").classList.add("show"); }); }
 function closeSheet(){ $("#sheet").classList.remove("show"); $("#scrim").classList.remove("show"); document.body.classList.remove("sheet-on"); }
 $("#scrim").onclick = closeSheet;
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
@@ -2837,11 +3067,14 @@ function openLog(id, vi){
   const prev = state.logs[id];
   const cur = Object.assign({nota:0, onde: state.user.assiste || "casa", humor:"", craque:"", txt:"", tags:[]}, prev || {});
   const fixT = t => TAGFIX[t] || t;
-  let tags = cur.tags.map(fixT);
-  const extra = tags.filter(t => !MOM_JOGO.includes(t) && !MOM_VOCE.includes(t));   /* etiquetas antigas continuam guardadas */
-  tags = tags.filter(t => !extra.includes(t));
+  /* etiquetas que saíram da lista continuam guardadas e aparecem marcadas no fim: só some se a pessoa tirar */
+  let tags = [...new Set((Array.isArray(cur.tags) ? cur.tags : []).map(fixT))];
+  const tagList = MOM_JOGO.concat(tags.filter(t => !MOM_JOGO.includes(t)));
   const facts = factsOf(m);
-  const tagBtns = L => L.map(t => `<button data-t="${esc(t)}" class="${tags.includes(t) ? "on" : ""}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join("");
+  const tagBtns = L => L.map(t => `<button type="button" data-t="${esc(t)}" class="${tags.includes(t) ? "on" : ""}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join("");
+  const fotos0 = fotosDe(prev);
+  let fotos = fotos0.slice(), busy = false;
+  const novas = new Map();   /* fotos escolhidas agora: só vão para o aparelho quando a pessoa salva */
   openSheet(`
     <div class="comp"><span class="cl">${clogo(m.c, "xs")}${esc(compOf(m))}</span><span>${fdate(m)}</span></div>
     <h3>${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}</h3>
@@ -2851,13 +3084,10 @@ function openLog(id, vi){
       <div class="rate-row meter" id="sNota" style="margin-top:10px">${Array.from({length:10}, (_, i) => { const f = Math.floor(cur.nota); return `<button data-n="${i + 1}" class="${f === i + 1 ? "on" : f > i + 1 ? "fill" : isHalf(cur.nota) && f + 1 === i + 1 ? "half" : ""}" aria-label="Nota ${i + 1}">${i + 1}</button>`; }).join("")}</div>
       <div class="fhelp">Quer meio ponto? Toque em +½ ou de novo no mesmo número.</div></div>
     <div class="field"><span class="lab">Como você saiu do jogo?</span><div class="humor" id="sHum">${HUMOR.map(([k, n, c]) => `<button data-h="${k}" style="--hc:${c}" class="${cur.humor === k ? "on" : ""}" aria-pressed="${cur.humor === k}"><i></i>${n}</button>`).join("")}</div></div>
+    <div class="field"><span class="lab">O que marcou o jogo</span><div class="tagset" id="sMJ">${tagBtns(tagList)}</div>${escFile(m) ? `<div class="fhelp">Craque do jogo e nota de cada jogador: toque neles na escalação, na página do jogo.</div>` : ""}</div>
+    <div class="field"><span class="lab">Fotos</span><div id="sFotos"></div><input type="file" id="sFotoF" accept="image/*" multiple hidden></div>
     <div class="field"><span class="lab">Quando e como você assistiu</span><div id="sVz"></div></div>
     <div class="field"><label for="sTxt">Sua resenha <span style="font-weight:500">(opcional)</span></label><textarea id="sTxt" maxlength="280" placeholder="Como foi? O que vai ficar na memória?">${esc(cur.txt)}</textarea><div class="count"><span id="cnt">${cur.txt.length}</span>/280</div></div>
-    <details class="more" id="sMore" ${tags.length || cur.craque ? "open" : ""}><summary>Mais detalhes <span id="mCnt" class="cnt"></span></summary>
-      <div class="field"><span class="lab">O que marcou o jogo</span><div class="tagset" id="sMJ">${tagBtns(MOM_JOGO)}</div></div>
-      <div class="field"><span class="lab">E pra você</span><div class="tagset" id="sMV">${tagBtns(MOM_VOCE)}</div></div>
-      <div class="field"><label for="sCraque">Craque do jogo</label><input type="text" id="sCraque" maxlength="60" value="${esc(cur.craque)}" placeholder="Nome do jogador">${escFile(m) ? `<div class="fhelp">Dica: na página do jogo, toque no jogador no campinho para escolher o craque e dar nota a cada um.</div>` : ""}</div>
-    </details>
     <div class="actions"><button class="btn" id="sSave">Salvar</button><button class="btn primary" id="sCard">Salvar e gerar card</button></div>
     ${prev ? `<button class="btn ghost block" id="sDel" style="margin-top:10px;color:var(--danger)">Apagar registro</button>` : ""}
   `);
@@ -2884,7 +3114,37 @@ function openLog(id, vi){
     $$("#sOnde button").forEach(b => b.onclick = () => { v.o = b.dataset.o; $$("#sOnde button").forEach(x => x.classList.toggle("on", x === b)); });
   };
   drawVz();
-  const cnt = () => { const n = tags.length + ($("#sCraque").value.trim() ? 1 : 0); $("#mCnt").textContent = n ? `· ${n} ${n === 1 ? "item" : "itens"}` : ""; };
+  /* fotos: miniaturas com ✕, e o quadrado de adicionar até chegar em 6 */
+  const drawF = () => {
+    const box = $("#sFotos"); if(!box) return;
+    const add = fotos.length < FOTO_MAX;
+    box.innerHTML = (fotos.length || busy
+      ? `<div class="fgrid">${fotos.map((f, i) => `<div class="ft">${fotoImg(f, true, `Foto ${i + 1}`)}<button type="button" class="rm" data-fr="${i}" aria-label="Tirar a foto ${i + 1}">✕</button></div>`).join("")}${busy ? `<div class="ft wait"><span class="spin" aria-hidden="true"></span></div>` : add ? `<button type="button" class="ft add" id="sFotoA" aria-label="Adicionar foto"><b>+</b><span>Foto</span></button>` : ""}</div>`
+      : `<button type="button" class="btn block fadd" id="sFotoA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Adicionar fotos do jogo</button>`)
+      + `<div class="fhelp">${busy ? "Preparando as fotos…" : `${fotos.length ? `${fotos.length} de ${FOTO_MAX}. ` : `Até ${FOTO_MAX} fotos, da galeria ou da câmera. `}Elas ficam guardadas só neste aparelho.`}</div>`;
+    fillFotos(box);
+    $$("#sFotos [data-fr]").forEach(b => b.onclick = () => { fotos.splice(+b.dataset.fr, 1); drawF(); });
+    const a = $("#sFotoA"); if(a) a.onclick = () => $("#sFotoF").click();
+  };
+  drawF();
+  $("#sFotoF").onchange = async e => {
+    const all = [...e.target.files]; e.target.value = "";
+    const fs = all.slice(0, Math.max(0, FOTO_MAX - fotos.length));
+    if(!fs.length){ if(all.length) toast(`No máximo ${FOTO_MAX} fotos por jogo`); return; }
+    busy = true; drawF();
+    const idb = await FOTO.ok();
+    let falhou = 0;
+    for(const f of fs){
+      try{
+        const img = await abreImg(f);
+        if(idb){ const k = fotoId(), full = reduzImg(img, 1600, 520000, .82), th = miniImg(img, 240); FOTO.cache.set(k, full); FOTO.cache.set(k + "t", th); novas.set(k, {full, th}); fotos.push(k); }
+        else fotos.push(reduzImg(img, 900, 130000, .72));
+      }catch(err){ falhou++; }
+    }
+    busy = false; drawF();
+    if(falhou) toast(falhou === 1 ? "Não deu para abrir uma das imagens" : `Não deu para abrir ${falhou} imagens`);
+    else if(all.length > fs.length) toast(`No máximo ${FOTO_MAX} fotos por jogo`);
+  };
   const paintNota = () => {
     const f = Math.floor(nota), h = isHalf(nota), mb = $("#sMeio");
     $$("#sNota button").forEach(x => { const v = +x.dataset.n; x.classList.toggle("on", v === f); x.classList.toggle("fill", v < f); x.classList.toggle("half", h && v === f + 1); });
@@ -2899,24 +3159,45 @@ function openLog(id, vi){
   });
   $("#sMeio").onclick = () => { if(!nota || nota >= 10) return; nota = isHalf(nota) ? Math.floor(nota) : nota + .5; paintNota(); };
   $$("#sHum button").forEach(b => b.onclick = () => { humor = humor === b.dataset.h ? "" : b.dataset.h; $$("#sHum button").forEach(x => { x.classList.toggle("on", x.dataset.h === humor); x.setAttribute("aria-pressed", x.dataset.h === humor); }); });
-  $$("#sMJ button, #sMV button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); cnt(); });
-  $("#sCraque").oninput = cnt; cnt();
+  $$("#sMJ button").forEach(b => b.onclick = () => { const t = b.dataset.t; tags = tags.includes(t) ? tags.filter(x => x !== t) : tags.concat(t); b.classList.toggle("on", tags.includes(t)); b.setAttribute("aria-pressed", tags.includes(t)); });
   $("#sTxt").oninput = e => $("#cnt").textContent = e.target.value.length;
   const refresh = () => rerender();
   const commit = () => {
+    if(busy){ toast("Espere as fotos ficarem prontas"); return false; }
     if(!nota){ toast("Escolha uma nota de 1 a 10"); $("#sNota").scrollIntoView({block:"center", behavior:"smooth"}); return false; }
     const p = state.logs[id];
-    const cqTxt = $("#sCraque").value.trim();
-    const nl = Object.assign({}, p || {}, {nota, humor, tags: extra.concat(tags), craque: cqTxt, txt: $("#sTxt").value.trim(), ts: p ? p.ts : Date.now()});
+    /* o craque e as notas dos jogadores vêm da escalação: ficam como estavam */
+    const nl = Object.assign({craque:""}, p || {}, {nota, humor, tags: tagList.filter(t => tags.includes(t)), txt: $("#sTxt").value.trim(), ts: p ? p.ts : Date.now()});
     setVz(nl, m, vz.length ? vz : [vzNova(m)]);
-    if(nl.cq && cqTxt !== ((p && p.craque) || "")) delete nl.cq;   /* trocou o nome à mão */
+    if(fotos.length) nl.fotos = fotos.slice(); else delete nl.fotos;
     state.logs[id] = nl;
-    save(); return true;
+    if(!saveOk() && fotos.some(f => !isFotoId(f) && !fotos0.includes(f))){
+      /* fotos guardadas dentro do registro e sem espaço: volta as de antes e salva o resto */
+      nl.fotos = fotos0.slice(); if(!nl.fotos.length) delete nl.fotos;
+      save(); toast("Faltou espaço neste aparelho para as fotos novas");
+    }
+    const ficou = fotosDe(nl);
+    /* fotos novas vão para o aparelho agora; se não der, saem do registro */
+    novas.forEach((v, k) => {
+      if(!ficou.includes(k)) return;
+      Promise.all([fotoPut(k, v.full), fotoPut(k + "t", v.th)]).catch(() => {
+        const l = state.logs[id]; if(!l || !Array.isArray(l.fotos)) return;
+        l.fotos = l.fotos.filter(x => x !== k); if(!l.fotos.length) delete l.fotos;
+        FOTO.cache.delete(k); FOTO.cache.delete(k + "t");
+        save(); toast("Não deu para guardar uma das fotos neste aparelho"); rerender();
+      });
+    });
+    /* as que a pessoa tirou saem do aparelho */
+    fotos0.filter(k => isFotoId(k) && !ficou.includes(k)).forEach(fotoDel);
+    return true;
   };
   $("#sSave").onclick = () => { if(commit()){ closeSheet(); toast("Salvo no diário"); refresh(); } };
   $("#sCard").onclick = () => { if(commit()){ refresh(); openCard(id); } };
-  if(prev) $("#sDel").onclick = () => ask("Apagar este jogo do seu diário?", "Apagar", () => {
-    delete state.logs[id]; state.favs = state.favs.map(f => f === id ? null : f); save(); toast("Registro apagado"); refresh();
+  if(prev) $("#sDel").onclick = () => ask(fotos0.length ? "Apagar este jogo do seu diário? As fotos dele também saem." : "Apagar este jogo do seu diário?", "Apagar", () => {
+    const l = state.logs[id];
+    delete state.logs[id]; state.favs = state.favs.map(f => f === id ? null : f); save();
+    fotosDe(l).filter(isFotoId).forEach(fotoDel);
+    toast("Registro apagado"); refresh();
   });
 }
 
