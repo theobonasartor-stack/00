@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a100d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2020 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Perfil com capa em foto, 30 conquistas e o Sócio Golbook, com a sala de troféus do seu clube e da sua seleção e uma galeria de momentos.">
+<meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2010 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Perfil com capa em foto, 30 conquistas e o Sócio Golbook, com a sala de troféus do seu clube e da sua seleção e uma galeria de momentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -957,6 +957,14 @@ svg.taca{display:block;overflow:visible}
 .nopick.on i{border-color:var(--sel);background:var(--sel)}
 .nopick.on i::after{content:"";width:9px;height:5px;border:2.4px solid var(--sel-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .nopick+.teams-grid{margin-top:12px}
+/* v16: logo do campeonato nos Quatro favoritos */
+.fav .fa{gap:7px;padding:9px 4px 4px}
+.fav .flg{flex:none;height:24px;min-width:24px;max-width:calc(100% - 8px);padding:3px;border-radius:6px;background:var(--plate);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.fav .flg img{height:18px;width:auto;max-width:52px;object-fit:contain;display:block}
+.fav .flg.wide{height:24px;padding:0;background:none;box-shadow:none;border-radius:3px}
+.fav .flg.wide img{height:14px;max-width:100%;border-radius:3px}
+.fav .flg.txt{height:20px;line-height:14px;margin:2px 0;min-width:0;padding:3px 6px;background:rgba(255,255,255,.1);box-shadow:none;font-family:var(--fd);font-weight:800;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--zc,var(--acc));display:block;text-overflow:ellipsis;white-space:nowrap}
+.fav .cr .crest{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -965,7 +973,7 @@ svg.taca{display:block;overflow:visible}
     <div class="brand"><div class="logo">G<b>O</b>LBOOK</div><button class="hme" id="hdrMe" type="button" aria-label="Abrir seu diário" hidden></button></div>
     <div class="sr" id="greeting">O diário do torcedor</div>
   </header>
-  <main id="view"><div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando jogos de 2020 a 2026…</p></div></main>
+  <main id="view"><div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando jogos de 2010 a 2026…</p></div></main>
 </div>
 
 <nav class="tabs"><div class="in">
@@ -992,7 +1000,7 @@ svg.taca{display:block;overflow:visible}
 <script>
 {
 /* ---------- dados fixos ---------- */
-/* Os jogos (2020–2026), os times e as classificações ficam em dados/partidas.json e dados/times.json. Escudos em escudos/ (Wikipédia / Wikimedia). */
+/* Os jogos (2020–2026), os times e as classificações ficam em dados/partidas.json e dados/times.json; os de 2010 a 2019 em dados/partidas-2010.json e dados/selecoes-2010.json. Escudos em escudos/ (Wikipédia / Wikimedia). */
 const NATC = ["wc","wcq","ca","euro","eurq","unl","can","canq","asi","asiq","ouro","cnl","arab","ofc","fin"];
 const COMPN = {wc:"Copa do Mundo", wcq:"Eliminatórias da Copa", ca:"Copa América", euro:"Eurocopa", eurq:"Eliminatórias da Euro", unl:"Liga das Nações da UEFA", can:"Copa Africana de Nações", canq:"Eliminatórias da Copa Africana", asi:"Copa da Ásia", asiq:"Eliminatórias da Copa da Ásia", ouro:"Copa Ouro", cnl:"Liga das Nações da Concacaf", arab:"Copa Árabe", ofc:"Copa das Nações da Oceania", fin:"Finalíssima", bra1:"Brasileirão Série A", bra2:"Brasileirão Série B", cdb:"Copa do Brasil", lib:"Libertadores", sul:"Copa Sul-Americana", cwc:"Mundial de Clubes", itc:"Copa Intercontinental", rec:"Recopa Sul-Americana", sup:"Supercopa do Brasil", pau:"Paulistão", car:"Carioca", cat:"Campeonato Catarinense", cl:"Clássicos"};
 const COMPC = [["todos","Todos"],["bra1","Série A"],["bra2","Série B"],["cdb","Copa do Brasil"],["lib","Libertadores"],["sul","Sul-Americana"],["cwc","Mundial"],["itc","Intercontinental"],["rec","Recopa"],["sup","Supercopa"],["pau","Paulistão"],["car","Carioca"],["cat","Catarinense"],["cl","Clássicos"],["wc","Copa do Mundo"],["wcq","Eliminatórias"],["ca","Copa América"],["euro","Eurocopa"],["eurq","Elim. Euro"],["unl","Liga das Nações"],["can","Copa Africana"],["canq","Elim. Africana"],["asi","Copa da Ásia"],["asiq","Elim. Ásia"],["ouro","Copa Ouro"],["cnl","Liga Concacaf"],["arab","Copa Árabe"],["ofc","Copa da Oceania"],["fin","Finalíssima"]];
@@ -1118,6 +1126,8 @@ function clogo(c, size){
   if(NOLOGO[c]) return `<span class="${cls} none txt" style="--cc:${CCOL[c]}" aria-hidden="true"><b>${NOLOGO[c]}</b></span>`;
   return `<span class="${cls}"><img src="ligas/${LOGO[c] || c}.png" alt="" loading="lazy"></span>`;
 }
+/* logo do campeonato no ingresso dos favoritos; sem arquivo de logo, o nome curto em versalete */
+const favLogo = m => { const c = logoC(m); return c === "cl" || c === "cat" || NOLOGO[c] ? `<span class="flg txt">${esc(c === "cat" ? "Catarinense" : chip(c))}</span>` : `<span class="flg${WIDE[c] ? " wide" : ""}"><img src="ligas/${LOGO[c] || c}.png" alt="" loading="lazy"></span>`; };
 /* placar no estilo das placas de estádio */
 const placar = m => isFut(m) ? `<div class="placar fut" aria-label="Ainda não aconteceu"><span>${m.hora || "–"}</span></div>` : `<div class="placar" aria-label="${m.gh} a ${m.ga}"><span>${m.gh}</span><i>x</i><span>${m.ga}</span></div>`;
 /* fundo de cada jogo: o desenho do campeonato (base escura, uma cor de destaque e um padrão discreto) */
@@ -1188,7 +1198,7 @@ function factsOf(m){
 
 function badge(t, size){
   const T = TEAMS[t] || {n:t, s:"?", c1:"#2a2f38", c2:"#f3f4f6"}, cls = "crest" + (size ? " " + size : "");
-  if(T.e && !badge.miss[t] && (!T.k || flagURL(T.e))) return T.k ? `<span class="${cls} flag"><img src="${flagURL(T.e)}" alt="" loading="lazy" data-crest="${t}"></span>` : `<span class="${cls}"><img src="escudos/${T.e}" alt="" loading="lazy" data-crest="${t}"></span>`;
+  if(T.e && !badge.miss[t] && (!T.k || flagURL(T.e))) return T.k ? `<span class="${cls} flag"><img src="${flagURL(T.e)}" alt="" loading="lazy" data-crest="${t}"></span>` : `<span class="${cls}"><img src="${crestURL(T.e)}" alt="" loading="lazy" data-crest="${t}"></span>`;
   const ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
   return `<span class="${cls} mono" style="background:${T.c1};color:${ink};border-color:${ink}" aria-hidden="true">${esc(T.s)}</span>`;
 }
@@ -1263,8 +1273,9 @@ function winnerOf(fin){
   const L = fin.slice().sort((a, b) => a.k.localeCompare(b.k)), last = L[L.length - 1], A = last.h, B = last.a;
   let ga = 0, gb = 0;
   for(const m of L){
-    if(m.h === A && m.a === B){ ga += m.gh; gb += m.ga; }
-    else if(m.h === B && m.a === A){ ga += m.ga; gb += m.gh; }
+    const [x, y] = m.og || [m.gh, m.ga];
+    if(m.h === A && m.a === B){ ga += x; gb += y; }
+    else if(m.h === B && m.a === A){ ga += y; gb += x; }
     else return null;
   }
   if(ga !== gb) return ga > gb ? [A, B] : [B, A];
@@ -1284,6 +1295,7 @@ function phaseRank(key){
 function leagueDone(key){
   const t = TAB[key], L = BYCS.get(key) || [];
   if(!t) return false;
+  if(CHX[key]) return true;
   const n = t.o.length;
   return L.filter(isLeague).length >= n * (n - 1);
 }
@@ -1303,9 +1315,12 @@ function computeChamps(){
     else { const fin = L.filter(m => m.f === "Final"); r = winnerOf(fin) || byCampaign(key, fin); }
     if(r) CHAMP.set(key, {ch:r[0], vi:r[1], c, s:L[0].s});
   });
+  Object.entries(CHX).forEach(([key, [ch, vi]]) => { const L = BYCS.get(key); if(L && L.length) CHAMP.set(key, {ch, vi: vi || null, c:L[0].c, s:L[0].s}); });
 }
+/* campeões que não saem da final (vêm de partidas-2010.json) */
+const CHX = {};
 /* fases paralelas ao título (só existem no Catarinense) */
-const SIDEPH = /^(Taça ACESC|Quadrangular do rebaixamento|Playoff do rebaixamento)/;
+const SIDEPH = /^(Taça ACESC|Quadrangular do rebaixamento|Hexagonal do rebaixamento|Playoff do rebaixamento)/;
 /* posição na primeira fase, quando há tabela oficial com a fase marcada */
 function firstPos(key, t){
   const tb = TAB[key];
@@ -1352,7 +1367,8 @@ function standings(key, grp){
   L.forEach(m => {
     if(isFut(m)) return;
     if(ph ? m.f !== ph : grp ? !(isNat(m.c) ? phaseGroup(m) === grp : (m.f === "Fase de grupos" && m.d === grp)) : !isLeague(m)) return;
-    [[m.h, m.gh, m.ga], [m.a, m.ga, m.gh]].forEach(([t, gf, gc]) => {
+    const [x, y] = m.og || [m.gh, m.ga];
+    [[m.h, x, y], [m.a, y, x]].forEach(([t, gf, gc]) => {
       if(ph && grp && !tb.o.includes(t)) return;
       const r = row(t); r.j++; r.gp += gf; r.gc += gc;
       if(gf > gc){ r.v++; r.p += 3; } else if(gf === gc){ r.e++; r.p++; } else r.d++;
@@ -1401,12 +1417,14 @@ async function getJSON(path, onProgress){
 /* bandeiras: um arquivo por seleção (bandeiras/<código>.webp), carregado sob demanda como os escudos.
    No Golbook publicado cada arquivo fica guardado à parte; FLAGF diz onde está cada um. */
 const FLAGF = {"afg":"bcc7d6f5c97bbfd7cb803e28368f8c00","aia":"7a8d29719b4f76ffb58b10c75a0acbe2","alb":"00fb37f031e96bd2c302db8eab22e0ec","alg":"d7dae4883138d0dc2c6d0d6315f602db","and":"40b54c2b2c9b61ab028a359956801404","ang":"4135fe7527805228c4bdbd4ac53f1939","arg":"eaab3fc69b63af6032ab9708bf157adc","arm":"a7afd8d3203e83ad017d5450589129fc","aru":"94cff1c897254e1131dbfa479909d094","asa":"7d8e6dbbe5845e57831d07a04721e3b2","atg":"f91317bc07189fb72d89a746792fd7fb","aus":"be03717d75f760a875550c98c373355e","aut":"2b68e6ec2fc725349b6e626a9239c617","aze":"13f2e9a449689c33580399eab5880e59","bah":"4be71a3269d1872e32fcd56e721a5d7e","ban":"3e3b7ba851abdaac6a9e56596c475ef2","bdi":"1f72544d782a1632c03bd539d5c49b78","bel":"630e10d9d724e4ac572db4bedb33dc53","ben":"53be5cdad7c28e4ecc8c3963cb0f78a3","ber":"12313b23db897d52130219e44d75c970","bfa":"99a67de47f5b7097ac05b0c66dfb5dca","bhr":"4a4651bedd455370080a9455ea17e080","bhu":"b8d5d7deaf7f1cd56d06b7e6a3f0cd58","bih":"ea0b317dcbad91a19b5e8e845fc0efaf","blr":"416b8479a84f014cf5a28b045db23c6b","blz":"9186d2db8e1563461501e1aa27ece244","boe":"fb34239fdb7783309ffe882d55bf1bf3","bol":"3427138421dae916e00c24e29fdcd726","bot":"e1781272f4af583712e8329491c27d3b","bra":"6155b6440ea809b273efa1c22b506ec1","brb":"ad55b492aef9a1361833a44f483c0a65","bru":"caeb62540800f4981de37f9a4b60fc98","bul":"aa73b0a6fa89d5b7c7dab9bb7eec277d","cam":"82ce189f317a9aba815079f934476fc3","can":"884d62d8e4030c75d61188606da0b691","cay":"3cef5873081ae4433de25cfac7cb35c3","cgo":"158b3d0f5449532ac7ac687d16743f0e","cha":"4f0e6925aa28e9a270b24352664e0ae1","chi":"581354251c4c1d089f531015504b6a0e","chn":"5b5a26985da8b81af544cc6ae7567b12","civ":"51b99f8802c31d2cbc6cbfb8ad09eb32","cmr":"40b16ec2be045f8918d1368e0bfc4aae","cod":"0cb6de7c7bc9140c701070d7ca8b78b3","cok":"151804564c236cbc2cda41900ab9e471","col":"9a0dd99f30823685e6e15f33e06a364a","com":"f5ca791c893c9fd5b14c49e0f4a7a41b","cpv":"0898ea03f8886bff323e27e05b81db9a","crc":"5215515506bc2ae1529633a570849cac","cro":"fc270659a2ff9107cba28c2e482765d2","cta":"c3bdffffe00269164df856d45ba443a1","cub":"710721aaabadfaf04d5203bc2b92561f","cuw":"78441b440c8268888003e2f5efd44133","cyp":"4fd710e9c8270940969902519eb5857b","cze":"323e4a6979cd492013abfe4889ea10d8","den":"a97469f7ed3167a4881ad1581ce20a79","dji":"bced334370018ce50679770d502d9008","dma":"5b391af96b104331d0e3cf454ecb7761","dom":"544f3508928d1b1db9c4f8385e87ce2e","ecu":"112f46ff9154e115a8239f48f33e310a","egy":"fc0eceb77b6a289365a4b5f3680bade2","eng":"72426c5eff01952d4e2d1a6bafaa4963","eqg":"100f2d4d63176ee19e95b32e70f69ce3","eri":"bdc53027833eb59d2e3fd7fd290ff3ab","esp":"6c0ee9a3071577dc665650f201916d93","est":"9a1f5f65009721a8346409f55c8726cb","eth":"5fb0d7fe35f64ba8dbf0b6718c17e49c","fij":"c3824abf66183460a10e85f4192ab6b2","fin":"e81644b7ad295f4d40c1af175f149d86","fra":"b462ed357c747210cf18115e47e59500","fro":"f73026def7b68a5b564ed0ba2825547f","gab":"03a40513df06eedc76eb2a48e0ba2343","gam":"acbe5b672eececdb4dcf033787194b60","geo":"dd52a8faadd18362e63d22e87a300fd9","ger":"c34a3f4ddef36a03d4dd7fe916e4ae0d","gha":"39f8aef7b21324b3142c22974e7c8c29","gib":"d1468fdcd5b86fcf5db4463bac8f92b1","gnb":"731316ca92ba1af91d4cfc57f79e3f2c","gre":"8baf29284aa571fac7f0b95551c57e1b","grn":"d7ba9687b71182a6404e898ae7d9d9a2","gua":"43b19b7a1f6e815fbc6e14db44b76ffe","guf":"5c5535aa7648b56883d71ac36a82f0fe","gui":"ac45be32e9f3499bc211a3bb17befaa6","gum":"fd87f1020b2e44b1bc197e033b1306db","guy":"b485d4111a0cd5490cfd949bdf1facab","hai":"f6760d9a360077e4e06a952bcb43704c","hkg":"60afdafa85db54a57c5a848951e0f020","hon":"8e77d746e0356ebbdf8440a8e8770dc2","hun":"95697d243ea4947e4248709532413034","idn":"3b822a8571dc66c6a2c09b028318096e","ind":"f756ef40abffb756e48fc1d118dbe35d","irl":"b12c3dfde697e245f0044f71a55597e1","irn":"6d3e94209c48bc4196491c7dcc600807","irq":"200a91e535bccb59208a57b1a32522ae","isl":"a6e89398ad5e2173baa0bd487c646d91","isr":"9b4830220d1fc2e9592dc5056b5ce3f1","ita":"d4e9ff015084ad611beab5ac01574351","jam":"42f0023163421fb4fb31355ae8736855","jor":"6da5a5543a5ae3b0de96294ba9b49880","jpn":"0c66421ce72e4cea16a1fa6eac8d2cef","kaz":"58348478d4850c7f4f89072cf399d6b8","ken":"80111b675400e6417d742009a43e3d64","kgz":"eb584863412632d09111d14634e7c36e","kor":"63d4ab561114b2a3eb97be6b283148b7","kos":"538852c1febb08aef58fb80bc58c19fa","ksa":"1a6d2ad05cb82864abae2f1e87d75bf0","kuw":"446577a29c41f70bdd9537bb86e25791","lao":"f002578fc85ec92e730ae51441ad9fe4","lbn":"4439896b4c2c7f221ab0131cc657b506","lbr":"fbfa17a98817a9d03a648f02506742fe","lby":"d9ccb9b11dd9ba305c535cb315e5ec07","lca":"7c87fdcb80df37f76eafef92fa521774","les":"2882c28069e9a88badc89f7550d7d0d5","lie":"b5ab5cf766eaca1f03b81a7591140b7e","ltu":"6957c165cf4c05b78b8252583a2e4087","lux":"fe827df8d122eae24e11363a3892af3c","lva":"8bbe53c2dcb0d9d48c82f756eee0c52d","mac":"68419ff35b971d11531218e8ba2944a3","mad":"df055af3d19441c9c226da1249703ff9","maf":"9878ab10d264926a53247fa4fc0b78bd","mar":"6fb5350ca1c15e6bb6aa349468572e86","mas":"95446f79671b26a740acc25b2427431f","mda":"96e6059f0b8ae850c8ac7dcc1c917f0f","mdv":"c4c39879b624612f45627062e7f40680","mex":"1c2bd40b96acdcd26ee478dc46f41f80","mkd":"9a31f35aff5d113670570d3f21095e6d","mli":"06f508f7822e887ca77107ac90d75336","mlt":"40db4e8214368fc38c38df3846359ba7","mne":"ee0f4c4f3955c60823c721dd3c325f73","mng":"160b73e2ecb0ae189b87faafa240756d","moz":"d903381161c55e26103ad26a2b0be189","mri":"adbaa1098f36dc4386a20df97cc8e534","msr":"5e7a34374eae8b8f9da5bdfb83036fb8","mtn":"6ba0bf79372bab382f6c027916e5132f","mtq":"c2aff1087b7bd06456a665f271fbcea1","mwi":"1f974a4691de2dcf5cb64e927536f537","mya":"c094a6bb3a54b1f218f0911ab98c9233","nam":"60777427f2e92f960dd57a0bb7a219d8","nca":"a7263d8bea0e4c2cf76ae2b2d1a5e775","ncl":"98425bc60a0a6e0aff03286dba27a46c","ned":"0028f9a15dfbea3f0b4c0b53d9dc2efb","nep":"e190faaeadf3292a1b840a7fca659f2e","nga":"33af227d73d71d49817d4e40ea81baf7","nig":"265fa3a97aa056c7f3896a2e1a0d3709","nir":"d1849aa5f12fb84f297dd37b10e67b9d","nor":"ed4a029713f153a39ff027d6a6fb553c","nzl":"139cdaf16112bbdf4432093afe5e4ea9","oma":"9b02ad3636b21abb0647471647d2557b","pak":"42d1d81b5e05716e9a208f40a7949279","pan":"7b9a31f1fd15a82982deb37b2a022789","par":"3a4c12c3e2e4db2ec3c773e7d01aa3e6","per":"f96a183692dcc0430c0afe6c83e52ec7","phi":"75ff7fede6de87232ad6da99a15ca5d2","ple":"0bbee77778327c7f15d1c542049b2236","png":"0e63c708b020206df5cdc2aeb3cb4b29","pol":"81aec322127ee73e40258e6fdfb3cf38","por":"9f2148fea8b99412c7b69b213b78239b","prk":"2d0613baa5d8bc6addbcee0baad2f205","pur":"e4097ae4369bd5140386f02c74b575c1","qat":"ff81ff9a27e60b4ac0ddd45adbf388e8","rou":"6dc88c8f527e78bc31b9308d8ff1171e","rsa":"ddca33e90c0dee3c9a5bf3e242ec80f8","rus":"03f542539b9b99ad18881dc833f0ceff","rwa":"29fef9ae0c9c414177211707bf0237c9","sam":"cd23c366ff278188d9059163749d1d22","sco":"a0632e9d5308a8e7a63a3002066aecfd","sdn":"6afdb1be67522b5b8e3f8cfd09f2540c","sen":"0e7298a3e05049de9ab2b97cfdcb6b9f","sey":"190126d045af5e376d906aeb8fdb4cf2","sgp":"5a079b98ba8d1aa1d4b3f260f7dc4cfa","skn":"dcc951bc44688b0df936a5c535aa11c0","sle":"f14e464d22afc86551fc05d5d377ac1f","slv":"beaded8e16afe114d7adc79d10b1321b","smr":"7d096e5157d34ea220d9d969214c35dd","sol":"3fc70ea64aa471f279a3521afdf2cf52","som":"fbffb95bedf0e55c356e4ee4cd26e9f0","srb":"233d7a6702223d9472fbc5df69c25b77","sri":"1de510e2adcc68ca2407f16b3a0f05cf","ssd":"b55bf04b417b80e9159bf724617a278a","stp":"dc263d61c88ba80e6f7537bd13a5aebd","sui":"0fa67cfaa30b9286fa65f5f5958b1bd4","sur":"fde35f951c069d6d87dcf142f9ff5b31","svk":"a4ce5f0120136df3bbedac718694e34d","svn":"f809b3a08a61075375dcc06fa86f8fab","swe":"67ecd390f59cad04e024ff5a7361286a","swz":"adf35620e13b9197c729c7cbe2ae8251","sxm":"ec1b440e9e17b1c1064129598b851a59","syr":"52aa0c4f922481936e618504c4d131b8","tah":"34e13ee7d5c558824d705a5d6dda11e9","tan":"5a53844527ec67434f3a409968adb72f","tca":"c0409f6fb04074a484f757d4107d99e0","tga":"71c31b54503e55b7f8f4f49f79566b7d","tha":"5a6dcaa0785c7bdb2c4c9d6a4dd56425","tjk":"11227ad4361381b3af6a3e230e63ed4e","tkm":"1d518a436dc7c32af1d7449a04edfbf3","tls":"6aea8414dbda29e9c89515575d72a670","tog":"3596b5b79859ff0bdc89e7c42421dfbd","tpe":"276d73c401522c03ac74f0f0d647ec92","tri":"8ef5176beb240b0094739232fe496be6","tun":"dd8818713da41a40054ad31606fb9833","tur":"5d7de254fb7d0b2a7c3f9de52d2bc3da","uae":"37404f27cf2b60efe4d4341bc47a1a45","uga":"0ef71ce0aad46c666025a6ffe765a0a9","ukr":"072252487b0e6bad1eece82b64775775","uru":"44b85c62569d48a13359c0d1070253dc","usa":"4355402b622f341f65015da9998dfead","uzb":"adad005816b6005dd152492d67062ab1","van":"0d0d1733c35cbfb55dd8709afbd956f9","ven":"7c160a959b7477423a9c06fa7494c05e","vgb":"cc14d22f44d580ba6da1713479dece45","vie":"dda24d513c7eb96ba0225a567d3f7f71","vin":"3e4b9c4ab198030ad7907fc6e621c0cd","vir":"6d4eea19a1a04a025d02e5846895de30","wal":"a0877fdf71b910cc99925628e7a28dfe","yem":"d8508208054a2f7301b92e68a7d1d912","zam":"fdade51954f421e609f016da73a3bb60","zim":"a35a3944157214fab92826b097744632"};
+const CRESTF = {"aimore.webp":"9f22a4a164c8a315836021d249403228","america-mex.webp":"9e0703440273edaa3405182beb824bed","atlas.webp":"05aeacbd248b162ccec66a893be3c8b4","atletico-huila.webp":"114bbd0fb32ddb79eff648fa90cdc6fe","atletico-itapemirim.webp":"c5ed8ae4e5728037ae675b0e56553a61","atletico-venezuela.webp":"d2297a3d71d8555100391e3ce005a753","audax-sp.webp":"7126738281b0d275d999fed80e43fbd4","avenida.webp":"e651fad5de2ca9db0b82a08a0c209277","barcelona-esp.webp":"a1415cc357f7bf0ea0b82e21b440cecc","bonsucesso.webp":"d5c0c31bae0ec4f0c71cda4ec8957853","campos.webp":"e924b41f9742812a4cc6fcb253ecef14","cerro.webp":"b7318504bc883f24c863b702a6fe7ae0","chiapas.webp":"01630163836e8bb43a5566a241a8abba","cobreloa.webp":"73977d77106cef7b49be435a8e2c9673","comercial-ms.webp":"2aecce6e69d4676751063fa9596f5173","comerciantes-unidos.webp":"e6a520078e9644925b15e88265f300a0","corumbaense.webp":"3e4db8ff92bc425e9534da39afb48918","deportes-temuco.webp":"78f0888a8e62a4e09e0cafd42767fe17","deportivo-anzoategui.webp":"2b2efc861214bcd14549badef56cecaf","deportivo-capiata.webp":"d2bd45f3d71bfccb56b5e47ed89250ad","deportivo-municipal.webp":"238a9f98e8043cb83dca0b6a638f8c9a","deportivo-petare.webp":"f3457fb099ee8630d7c5c277caed3c66","deportivo-quito.webp":"821a0539cfebf66f8afc05ad2b2dc50c","deportivo-santani.webp":"3e691c85d2a16382a8faf975aa2add66","dom-bosco.webp":"3f2716191bd74181cb1d8f7c10cc1c5e","el-tanque-sisley.webp":"f5d52f07367a568c317ae91ae714985f","envigado.webp":"b14cb116da98e612eb853ace5a5da4d3","es-setif.webp":"8d363bc6e47e5980192bfa5a24010b82","estudiantes-de-caracas.webp":"eadcf8b4500184305868c58535d1ed4f","floresta-ce.webp":"7cd715dfd259829c3a0e34ec7e547d49","fluminense-de-feira.webp":"77bea5794e584b9e51ff89419d37b392","fuerza-amarilla.webp":"d68c6a84075f6e815af8bdea1fc9b0c3","general-diaz.webp":"08ca8922d8c5fd70d8aeec3d68f31ad5","goytacaz.webp":"c9e509e35dc6d03f94d52d425634c688","guadalajara.webp":"188f3dc76e297dd4760f0129fc4dec5f","guangzhou.webp":"6b4752c8713aaaf099de1e03513359b9","gurupi.webp":"a3c50d10bdd019b38baceb3a3148dced","independiente-fbc.webp":"fe2141d30132f0d82dd945375935e6ba","interporto.webp":"20c6ace94ca4a9f7d9a4e41dc3fab90b","jaguares-de-cordoba.webp":"5c3a7abaa776b278de25284bf58d6cb6","juan-aurich.webp":"b6e05d5402b30078dbcac74f5a35e884","kashima-antlers.webp":"b06212f5b4a8de4eec5f56395f719174","leon-de-huanuco.webp":"9cb9a2bfa0ab7dd80410da44eb9c3bd1","linense.webp":"be8fff502592020d17ba9ac85255e74f","liverpool-eng.webp":"60970c4f3e19a8a1dfea3075ab1e04b8","moghreb-tetouan.webp":"8889b7379cc8b53c9f2c2a315b68cff0","mogi-mirim.webp":"fd9fe6ccde54ae36804ae594fdd3835a","morelia.webp":"a8a2aa9dd57b32b5b4ea3ea1013ebf1b","novoperario.webp":"a082f058da4cb3c845f364d1d3d9c4d0","patriotas.webp":"e4f1257e02a847e99473ed273e69cb07","petrolero.webp":"30765d1e48eb46d885566ed6ea5ba28b","puebla.webp":"f993cc0e0b882420d2067cfc18b9cd12","pumas.webp":"ede6ce5ae9b229d2482297016a5adf7e","rampla-juniors.webp":"20d61c753924444fdc82335b89450069","real-potosi.webp":"50db23485423a442c7e0ca476e88b2c8","red-bull-brasil.webp":"17b69bbe32fe8be914ba52706abcafc3","rondoniense.webp":"634a5d44dadfc1af9684ee6fb0c97e43","san-luis-mex.webp":"a682e6f6f90b7463be97259cb086da65","san-martin-per.webp":"a2958fbf04c91163c6ab7ef4a046af8d","sanfrecce-hiroshima.webp":"214504e628ab7f803b07b3052032ae75","santiago-wanderers.webp":"4d881ef3bf70fa610b63aee90fda5f33","santos-laguna.webp":"406e9d36c432fd01774c1397f08239ea","sete-de-dourados.webp":"8a167547e0787c9a9f76dc3899374469","sinop.webp":"53f4a7cdd86317c6ccfa37a5814f3d01","sport-boys-warnes.webp":"fdcdd1e7d8cc01eb6c1d9ab2b3dd220a","sport-rosario.webp":"9a10426e7f4558f6958c89f54abe07ab","team-wellington.webp":"790ebfb728f5ddc31a61a337b49f8a43","tecos.webp":"a8620ed49676372a9de57b897ad19eaa","tigres-do-brasil.webp":"b91e27158bc65fee3c2dad1ba367ab8f","tijuana.webp":"ca44af10b3ca76a386c149b5ed4c3077","trujillanos.webp":"dbd8eeee3bbc553d61b5f4d2907ae168","tupi.webp":"77fca998b9da3ff9efc24ea8c46e0d4d","union-comercio.webp":"479fa3ab8fbf7f949b73c2718e0323ea","union-san-felipe.webp":"b0939f369ce950489bef53872ceeb803","universidad-de-concepcion.webp":"a024e4641305c28b4c63d0693d743760","universitario-de-sucre.webp":"2ddcfd192ed3458c4c2c31392bb36910","veranopolis.webp":"d695507141f97533426d009024ce837f","western-sydney.webp":"3e892e1448da1d7e0c951bd6ae88579d","yaracuyanos.webp":"d32d2db6a0571e283da6da074bd7e306","zulia.webp":"8c6015fdafd62d86e4699b9543a3097e"};
+const crestURL = e => CRESTF[e] ? "/_blob/" + CRESTF[e] : "escudos/" + e;
 const flagURL = e => { const c = String(e || "").replace(/\.\w+$/, ""); return FLAGF[c] ? "/_blob/" + FLAGF[c] : null; };
 /* linhas compactas do JSON viram objetos de jogo */
 const IVN = [null, "Ida", "Volta"];
 const rowsOf = (D, notas) => D.m.map(r => {
   const [id, c, s, date, h, a, gh, ga, fi, d, iv, stadium, pen, fl, src, hora] = r;
-  return {id, c, s, date: date || null, h, a, gh, ga, f: D.fases[fi], d, iv: IVN[iv], stadium, pen, aet: !!(fl & 1), approx: !!(fl & 2), fix: !!(fl & 4), prov: !!(fl & 8), src, hora: hora || "", note: NOTES[id] || notas[id] || ""};
+  return {id, c, s, date: date || null, h, a, gh, ga, f: D.fases[fi], d, iv: IVN[iv], stadium, pen, aet: !!(fl & 1), approx: !!(fl & 2), fix: !!(fl & 4), prov: !!(fl & 8), src, hora: hora || "", note: NOTES[id] || notas[id] || "", og: (D.of || {})[id] || null};
 });
 /* põe jogos nos índices (por id, por time, por campeonato) e recalcula campeões */
 function ingest(list){
@@ -1424,19 +1442,21 @@ function ingest(list){
 }
 /* abertura: só clubes (times.json e partidas.json) */
 async function loadData(){
-  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos de 2020 a 2026…</p></div>`;
-  const prog = x => { const p = $("#lprog"); if(p) p.style.width = Math.round(x * 100) + "%"; };
-  const [T, P] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", prog)]);
-  TEAMS = T; TAB = P.tab || {};
-  ingest(rowsOf(P, P.notas || P.notes || {}).concat(CLASSICS));
+  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos de 2010 a 2026…</p></div>`;
+  const got = [0, 0], W = [0.4, 0.6];
+  const prog = () => { const p = $("#lprog"); if(p) p.style.width = Math.round((got[0] * W[0] + got[1] * W[1]) * 100) + "%"; };
+  const [T, P, Q] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", x => { got[0] = x; prog(); }), getJSON("dados/partidas-2010.json", x => { got[1] = x; prog(); })]);
+  TEAMS = Object.assign({}, Q.t || {}, T); TAB = Object.assign({}, Q.tab || {}, P.tab || {});
+  Object.assign(CHX, Q.champ || {});
+  ingest(rowsOf(Q, Q.notas || {}).concat(rowsOf(P, P.notas || P.notes || {}), CLASSICS));
 }
 /* seleções e bandeiras: em segundo plano, uma vez só (sempre a mesma promise) */
 let SEL_READY = false, SEL_FAIL = false, SEL_P = null;
 function ensureSel(){
   if(SEL_P) return SEL_P;
-  SEL_P = getJSON("dados/selecoes.json").then(S => {
-    Object.assign(TEAMS, S.t);
-    ingest(rowsOf(S, S.notas || {}));
+  SEL_P = Promise.all([getJSON("dados/selecoes.json"), getJSON("dados/selecoes-2010.json")]).then(([S, S0]) => {
+    Object.assign(TEAMS, S0.t || {}, S.t);
+    ingest(rowsOf(S0, S0.notas || {}).concat(rowsOf(S, S.notas || {})));
     SEL_READY = true;
     if(state.user && state.user.sel && !TEAMS[state.user.sel]){ delete state.user.sel; save(); }
     greet();
@@ -2064,7 +2084,7 @@ function viewExplorar(){
   if(xsc === "selecoes" && !SEL_READY && !SEL_FAIL){ waitSel($("#xBody")); return; }
   if(xs === "camps" && !busca.trim()){ drawCamps(); return; }
   $("#xBody").innerHTML = `<div id="xTeams"></div>
-    <div id="xFil"><div class="chips" id="cComp">${COMPC.filter(([k]) => k === "todos" || inScope(k)).map(([k, t]) => `<button data-c="${k}" class="${fc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
+    <div id="xFil"><div class="chips" id="cComp">${COMPC.filter(([k]) => k === "todos" || (k !== "cl" && inScope(k))).map(([k, t]) => `<button data-c="${k}" class="${fc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
     <div class="chips" id="cSeas"></div>
     <div class="filters" id="cMore"></div></div>
     <div id="hBox"></div>
@@ -2075,7 +2095,7 @@ function viewExplorar(){
   {
     const P = MATCHES.filter(m => m.c !== "cl" && played(m) && m.src), um = P.filter(m => !m.src.includes(",")).length;
     const pct = P.length ? Math.floor((P.length - um) / P.length * 100) : 0;
-    $("#fontes").textContent = `Placares de 2020 a 2026: ${pct}% conferidos em duas ou mais fontes (Wikipédia, ESPN, RSSSF, base de dados do Brasileirão, súmulas da Federação Catarinense e base de resultados internacionais). ${um ? `${um.toLocaleString("pt-BR")} ${um === 1 ? "jogo tem" : "jogos têm"} uma fonte só, indicada na página do jogo. ` : ""}Escudos e bandeiras: Wikipédia / Wikimedia Commons.`;
+    $("#fontes").textContent = `Placares de 2010 a 2026: ${pct}% conferidos em duas ou mais fontes (Wikipédia, ESPN, RSSSF, base de dados do Brasileirão, súmulas da Federação Catarinense e base de resultados internacionais). ${um ? `${um.toLocaleString("pt-BR")} ${um === 1 ? "jogo tem" : "jogos têm"} uma fonte só, indicada na página do jogo. ` : ""}Escudos e bandeiras: Wikipédia / Wikimedia Commons.`;
   }
 
   function drawFilters(){
@@ -2147,7 +2167,7 @@ function viewExplorar(){
   $$("#cComp [data-c]").forEach(b => b.onclick = () => { fc = b.dataset.c; ff = "todas"; if(fc === "cl") fs = "todas"; $$("#cComp [data-c]").forEach(x => x.classList.toggle("on", x === b)); drawFilters(); drawList(); });
 }
 function drawCamps(){
-  $("#xBody").innerHTML = `<div class="cgrid">` + CORDER.filter(inScope).map(c => {
+  $("#xBody").innerHTML = `<div class="cgrid">` + CORDER.filter(c => c !== "cl" && inScope(c)).map(c => {
     const L = MATCHES.filter(m => m.c === c);
     const last = [...CHAMP.values()].filter(x => x.c === c).sort((a, b) => b.s - a.s)[0];
     return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}">${clogo(c)}
@@ -2207,15 +2227,16 @@ function otherLeg(m){
   if(!m.iv) return null;
   return (BYTEAM.get(m.h) || []).find(x => x !== m && x.c === m.c && x.s === m.s && x.f === m.f && x.d === m.d && x.iv && x.h === m.a && x.a === m.h) || null;
 }
-const ESCF = {"canq|2021":"africa-2021-27","can|2021":"africa-2021-27","canq|2023":"africa-2021-27","can|2023":"africa-2021-27","canq|2025":"africa-2021-27","can|2025":"africa-2021-27","canq|2027":"africa-2021-27","ca|2021":"america-2021-24","ca|2024":"america-2021-24","asiq|2023":"asia-2023-27","asi|2023":"asia-2023-27","asiq|2027":"asia-2023-27","bra1|2020":"bra1-2020-21","bra1|2021":"bra1-2020-21","bra1|2022":"bra1-2022-23","bra1|2023":"bra1-2022-23","bra1|2024":"bra1-2024-25","bra1|2025":"bra1-2024-25","bra1|2026":"bra1-2026","bra2|2020":"bra2-2020-21","bra2|2021":"bra2-2020-21","bra2|2022":"bra2-2022-23","bra2|2023":"bra2-2022-23","bra2|2024":"bra2-2024-25","bra2|2025":"bra2-2024-25","bra2|2026":"bra2-2026","car|2020":"car-2020-26","car|2021":"car-2020-26","car|2022":"car-2020-26","car|2023":"car-2020-26","car|2024":"car-2020-26","car|2025":"car-2020-26","car|2026":"car-2020-26","cat|2020":"cat-2020-26","cat|2021":"cat-2020-26","cat|2022":"cat-2020-26","cat|2023":"cat-2020-26","cat|2024":"cat-2020-26","cat|2025":"cat-2020-26","cat|2026":"cat-2020-26","cdb|2020":"cdb-2020-24","cdb|2021":"cdb-2020-24","cdb|2022":"cdb-2020-24","cdb|2023":"cdb-2020-24","cdb|2024":"cdb-2020-24","cdb|2025":"cdb-2025-26","cdb|2026":"cdb-2025-26","cnl|2019":"concacaf-2019-26","ouro|2021":"concacaf-2019-26","cnl|2022":"concacaf-2019-26","ouro|2023":"concacaf-2019-26","cnl|2023":"concacaf-2019-26","cnl|2024":"concacaf-2019-26","ouro|2025":"concacaf-2019-26","cnl|2026":"concacaf-2019-26","sup|2020":"copas-2020-26","rec|2020":"copas-2020-26","rec|2021":"copas-2020-26","sup|2021":"copas-2020-26","sup|2022":"copas-2020-26","rec|2022":"copas-2020-26","fin|2022":"copas-2020-26","sup|2023":"copas-2020-26","rec|2023":"copas-2020-26","sup|2024":"copas-2020-26","rec|2024":"copas-2020-26","sup|2025":"copas-2020-26","rec|2025":"copas-2020-26","sup|2026":"copas-2020-26","rec|2026":"copas-2020-26","euro|2020":"euro-2020-24","euro|2024":"euro-2020-24","eurq|2020":"eurq-2020-24","eurq|2024":"eurq-2020-24","lib|2020":"lib-2020-23","lib|2021":"lib-2020-23","lib|2022":"lib-2020-23","lib|2023":"lib-2020-23","lib|2024":"lib-2024-26","lib|2025":"lib-2024-26","lib|2026":"lib-2024-26","cwc|2020":"mundial-2020-26","cwc|2021":"mundial-2020-26","cwc|2022":"mundial-2020-26","cwc|2023":"mundial-2020-26","itc|2024":"mundial-2020-26","cwc|2025":"mundial-2020-26","itc|2025":"mundial-2020-26","itc|2026":"mundial-2020-26","pau|2020":"pau-2020-26","pau|2021":"pau-2020-26","pau|2022":"pau-2020-26","pau|2023":"pau-2020-26","pau|2024":"pau-2020-26","pau|2025":"pau-2020-26","pau|2026":"pau-2020-26","arab|2021":"selx-2021-25","arab|2025":"selx-2021-25","sul|2020":"sul-2020-23","sul|2021":"sul-2020-23","sul|2022":"sul-2020-23","sul|2023":"sul-2020-23","sul|2024":"sul-2024-26","sul|2025":"sul-2024-26","sul|2026":"sul-2024-26","unl|2020":"unl-2020-24","unl|2022":"unl-2020-24","unl|2024":"unl-2020-24","unl|2026":"unl-2026","wc|2022":"wc-2022-26","wc|2026":"wc-2022-26","wcq|2022":"wcq-2022","wcq|2026":"wcq-2026"};
+const ESCF = {"canq|2021":"africa-2021-27","can|2021":"africa-2021-27","canq|2023":"africa-2021-27","can|2023":"africa-2021-27","canq|2025":"africa-2021-27","can|2025":"africa-2021-27","canq|2027":"africa-2021-27","can|2010":"africa-2010-19","can|2012":"africa-2010-19","can|2013":"africa-2010-19","can|2015":"africa-2010-19","can|2017":"africa-2010-19","canq|2019":"africa-2010-19","can|2019":"africa-2010-19","ca|2021":"america-2021-24","ca|2024":"america-2021-24","ca|2011":"america-2011-19","ca|2015":"america-2011-19","ca|2016":"america-2011-19","ca|2019":"america-2011-19","asiq|2023":"asia-2023-27","asi|2023":"asia-2023-27","asiq|2027":"asia-2023-27","asiq|2011":"asia-2011-19","asi|2011":"asia-2011-19","asiq|2015":"asia-2011-19","asi|2015":"asia-2011-19","asi|2019":"asia-2011-19","bra1|2020":"bra1-2020-21","bra1|2021":"bra1-2020-21","bra1|2022":"bra1-2022-23","bra1|2023":"bra1-2022-23","bra1|2024":"bra1-2024-25","bra1|2025":"bra1-2024-25","bra1|2026":"bra1-2026","bra1|2010":"bra1-2010-11","bra1|2011":"bra1-2010-11","bra1|2012":"bra1-2012-13","bra1|2013":"bra1-2012-13","bra1|2014":"bra1-2014-15","bra1|2015":"bra1-2014-15","bra1|2016":"bra1-2016-17","bra1|2017":"bra1-2016-17","bra1|2018":"bra1-2018-19","bra1|2019":"bra1-2018-19","bra2|2020":"bra2-2020-21","bra2|2021":"bra2-2020-21","bra2|2022":"bra2-2022-23","bra2|2023":"bra2-2022-23","bra2|2024":"bra2-2024-25","bra2|2025":"bra2-2024-25","bra2|2026":"bra2-2026","bra2|2013":"bra2-2013-15","bra2|2014":"bra2-2013-15","bra2|2015":"bra2-2013-15","bra2|2016":"bra2-2016-17","bra2|2017":"bra2-2016-17","bra2|2018":"bra2-2018-19","bra2|2019":"bra2-2018-19","car|2020":"car-2020-26","car|2021":"car-2020-26","car|2022":"car-2020-26","car|2023":"car-2020-26","car|2024":"car-2020-26","car|2025":"car-2020-26","car|2026":"car-2020-26","car|2010":"car-2010-19","car|2011":"car-2010-19","car|2012":"car-2010-19","car|2013":"car-2010-19","car|2014":"car-2010-19","car|2015":"car-2010-19","car|2016":"car-2010-19","car|2017":"car-2010-19","car|2018":"car-2010-19","car|2019":"car-2010-19","cat|2020":"cat-2020-26","cat|2021":"cat-2020-26","cat|2022":"cat-2020-26","cat|2023":"cat-2020-26","cat|2024":"cat-2020-26","cat|2025":"cat-2020-26","cat|2026":"cat-2020-26","cat|2014":"cat-2014-19","cat|2015":"cat-2014-19","cat|2016":"cat-2014-19","cat|2017":"cat-2014-19","cat|2018":"cat-2014-19","cat|2019":"cat-2014-19","cdb|2020":"cdb-2020-24","cdb|2021":"cdb-2020-24","cdb|2022":"cdb-2020-24","cdb|2023":"cdb-2020-24","cdb|2024":"cdb-2020-24","cdb|2025":"cdb-2025-26","cdb|2026":"cdb-2025-26","cdb|2013":"cdb-2013-19","cdb|2014":"cdb-2013-19","cdb|2015":"cdb-2013-19","cdb|2016":"cdb-2013-19","cdb|2017":"cdb-2013-19","cdb|2018":"cdb-2013-19","cdb|2019":"cdb-2013-19","cnl|2019":"concacaf-2019-26","ouro|2021":"concacaf-2019-26","cnl|2022":"concacaf-2019-26","ouro|2023":"concacaf-2019-26","cnl|2023":"concacaf-2019-26","cnl|2024":"concacaf-2019-26","ouro|2025":"concacaf-2019-26","cnl|2026":"concacaf-2019-26","ouro|2011":"concacaf-2011-19","ouro|2013":"concacaf-2011-19","ouro|2015":"concacaf-2011-19","ouro|2017":"concacaf-2011-19","ouro|2019":"concacaf-2011-19","sup|2020":"copas-2020-26","rec|2020":"copas-2020-26","rec|2021":"copas-2020-26","sup|2021":"copas-2020-26","sup|2022":"copas-2020-26","rec|2022":"copas-2020-26","fin|2022":"copas-2020-26","sup|2023":"copas-2020-26","rec|2023":"copas-2020-26","sup|2024":"copas-2020-26","rec|2024":"copas-2020-26","sup|2025":"copas-2020-26","rec|2025":"copas-2020-26","sup|2026":"copas-2020-26","rec|2026":"copas-2020-26","rec|2015":"copas-2015-19","rec|2016":"copas-2015-19","rec|2017":"copas-2015-19","rec|2018":"copas-2015-19","rec|2019":"copas-2015-19","euro|2020":"euro-2020-24","euro|2024":"euro-2020-24","euro|2012":"euro-2012-16","euro|2016":"euro-2012-16","eurq|2020":"eurq-2020-24","eurq|2024":"eurq-2020-24","eurq|2012":"eurq-2012-16","eurq|2016":"eurq-2012-16","lib|2020":"lib-2020-23","lib|2021":"lib-2020-23","lib|2022":"lib-2020-23","lib|2023":"lib-2020-23","lib|2024":"lib-2024-26","lib|2025":"lib-2024-26","lib|2026":"lib-2024-26","lib|2010":"lib-2010-14","lib|2011":"lib-2010-14","lib|2012":"lib-2010-14","lib|2013":"lib-2010-14","lib|2014":"lib-2010-14","lib|2015":"lib-2015-19","lib|2016":"lib-2015-19","lib|2017":"lib-2015-19","lib|2018":"lib-2015-19","lib|2019":"lib-2015-19","cwc|2020":"mundial-2020-26","cwc|2021":"mundial-2020-26","cwc|2022":"mundial-2020-26","cwc|2023":"mundial-2020-26","itc|2024":"mundial-2020-26","cwc|2025":"mundial-2020-26","itc|2025":"mundial-2020-26","itc|2026":"mundial-2020-26","cwc|2010":"mundial-2010-19","cwc|2011":"mundial-2010-19","cwc|2012":"mundial-2010-19","cwc|2013":"mundial-2010-19","cwc|2014":"mundial-2010-19","cwc|2015":"mundial-2010-19","cwc|2016":"mundial-2010-19","cwc|2017":"mundial-2010-19","cwc|2018":"mundial-2010-19","cwc|2019":"mundial-2010-19","pau|2020":"pau-2020-26","pau|2021":"pau-2020-26","pau|2022":"pau-2020-26","pau|2023":"pau-2020-26","pau|2024":"pau-2020-26","pau|2025":"pau-2020-26","pau|2026":"pau-2020-26","pau|2010":"pau-2010-14","pau|2011":"pau-2010-14","pau|2012":"pau-2010-14","pau|2013":"pau-2010-14","pau|2014":"pau-2010-14","pau|2015":"pau-2015-19","pau|2016":"pau-2015-19","pau|2017":"pau-2015-19","pau|2018":"pau-2015-19","pau|2019":"pau-2015-19","arab|2021":"selx-2021-25","arab|2025":"selx-2021-25","ofc|2012":"selx-2012-16","ofc|2016":"selx-2012-16","sul|2020":"sul-2020-23","sul|2021":"sul-2020-23","sul|2022":"sul-2020-23","sul|2023":"sul-2020-23","sul|2024":"sul-2024-26","sul|2025":"sul-2024-26","sul|2026":"sul-2024-26","sul|2010":"sul-2010-17","sul|2011":"sul-2010-17","sul|2012":"sul-2010-17","sul|2013":"sul-2010-17","sul|2014":"sul-2010-17","sul|2015":"sul-2010-17","sul|2016":"sul-2010-17","sul|2017":"sul-2010-17","sul|2018":"sul-2018-19","sul|2019":"sul-2018-19","unl|2020":"unl-2020-24","unl|2022":"unl-2020-24","unl|2024":"unl-2020-24","unl|2026":"unl-2026","unl|2018":"unl-2018","wc|2022":"wc-2022-26","wc|2026":"wc-2022-26","wc|2010":"wc-2010-18","wc|2014":"wc-2010-18","wc|2018":"wc-2010-18","wcq|2022":"wcq-2022","wcq|2026":"wcq-2026","wcq|2014":"wcq-2014","wcq|2018":"wcq-2018"};
 /* ---------- escalações (campinho) ---------- */
 /* ESCF: "campeonato|temporada" -> arquivo em dados/escalacoes/. Cada arquivo traz, por jogador, o nome (n), o código fixo (c)
    e os outros jeitos que as fontes escrevem o nome (o), além das camisas (k) e dos jogos (m). */
 const ESCC = new Map();
+const ESCB = {"africa-2010-19":"c7a02bed986783217ca350dfd01fe0ff","america-2011-19":"52df7aa177a38d77526a06668a887b09","asia-2011-19":"2e49889d942da4e5f52dd6e9c19fee21","bra1-2010-11":"5bb4c323d68fa93c03821bbb39f451c1","bra1-2012-13":"adaafa1291a90a97135897a0811e1d51","bra1-2014-15":"51272655ed8dae098ee84991f0ff7ab4","bra1-2016-17":"021df3e3671c493f7978a302acb1b1ff","bra1-2018-19":"7024ccb8254443776d9ed99f8e24d2bd","bra2-2013-15":"3d109316243af0baef90af419f3f962b","bra2-2016-17":"dcd12c17df74f3b3f8698bc251414f6f","bra2-2018-19":"0aa222e5a9083c9a39445aadca63de2f","car-2010-19":"ea564ecdb7d347aefd0029edf43cc323","cat-2014-19":"706007c155be60ba03d6792d3588413e","cdb-2013-19":"938b89bd60e4b00ea09a102f97c47a9c","concacaf-2011-19":"3441f935019008f2f3676e97dbd4bf09","copas-2015-19":"260241ac8f9d6b9b69cdbfb93f3e4a09","euro-2012-16":"0f7a6a5eab446f3bfb6d98d73f4e1a9d","eurq-2012-16":"078e9fe29715c3064cebba17e4ed0398","lib-2010-14":"b017a7f29af05b175a45f24fcb3a8899","lib-2015-19":"236f60b41176bc8126c1aaf47bc06e52","mundial-2010-19":"43fce5e1c6ea24d8a2310c0cb2881651","pau-2010-14":"26a3b371fda47300156f80e9a35b395a","pau-2015-19":"cf0b4f2d0c82894a2073781545645b51","selx-2012-16":"eab7e4c01ff9e65e9aa6887153871340","sul-2010-17":"35faec0110a3e8343c09fe11eb957ecb","sul-2018-19":"8438b5a4229e7323f98b9fd5eca84bb8","unl-2018":"3fe61e9c1810bc3cfbac000afd2fb11b","wc-2010-18":"138b0b3b4954e08a7f33e8a3bd9c05af","wcq-2014":"f54cf279f17c64c286de2cc4499d5018","wcq-2018":"1d453c559a2636c755a320c5b5f1a92e"};
 function escFile(m){ return ESCF[`${m.c}|${m.s}`] || null; }
 function loadEsc(m){
   const f = escFile(m); if(!f) return Promise.resolve(null);
-  if(!ESCC.has(f)) ESCC.set(f, getJSON(`dados/escalacoes/${f}.json`).catch(e => { ESCC.delete(f); throw e; }));
+  if(!ESCC.has(f)) ESCC.set(f, getJSON(ESCB[f] ? "/_blob/" + ESCB[f] : `dados/escalacoes/${f}.json`).catch(e => { ESCC.delete(f); throw e; }));
   return ESCC.get(f);
 }
 /* nome curto debaixo da camisa: o nome inteiro se couber, senão o sobrenome */
@@ -2651,7 +2672,7 @@ function viewJogador(k0){
     let h = `<div class="card jhead">${top ? badge(top, "lg") : ""}<div><div class="jt">${esc(nome)}</div>${top ? `<button class="tlink" data-team="${top}">${esc(TEAMS[top].n)}</button>` : ""}</div></div>`;
     if(clubes.length) h += `<h2>Clubes por onde passou</h2><div class="card pclubs">${clubes.map(prow).join("")}</div>`;
     if(sels.length) h += `<h2>Seleção</h2><div class="card pclubs">${sels.map(prow).join("")}</div>`;
-    if(info) h += `<p class="fine">Clubes e temporadas em que ele aparece nas escalações da base do Golbook (de 2020 a 2026).</p>`;
+    if(info) h += `<p class="fine">Clubes e temporadas em que ele aparece nas escalações da base do Golbook (de 2010 a 2026).</p>`;
     if(!e){ box.innerHTML = h + `<div class="card empty" style="margin-top:14px">Este jogador não aparece nos jogos do seu diário.</div>`; bindCommon(box); return; }
     const md = e.notas.length ? avgOf(e.notas) : 0;
     h += `<div class="nums"><div><b>${e.jogos.length}</b><span>${e.jogos.length === 1 ? "jogo que você viu" : "jogos que você viu"}</span></div><div><b>${e.gols}</b><span>${e.gols === 1 ? "gol" : "gols"}</span></div><div><b class="a">${e.cq}</b><span>vezes seu craque</span></div><div><b${md ? ` style="color:${notaCor(md)}"` : ""}>${md ? fmt1(md) : "–"}</b><span>sua média</span></div></div>`;
@@ -2766,7 +2787,7 @@ function viewComp(c){
     const x = CHAMP.get(ck(c, s));
     const n = (BYCS.get(ck(c, s)) || []).length, done = !(BYCS.get(ck(c, s)) || []).some(isFut) && s < 2026;
     return `<button class="camp" data-temp="${c}|${s}" data-mode="jogos"><span class="y">${sLbl(c, s)}</span>
-      <span style="display:flex;align-items:center;gap:10px;min-width:0">${x ? badge(x.ch, "sm") : ""}<span style="min-width:0"><span style="display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x ? esc(TEAMS[x.ch].n) : wcq ? plural(n, "jogo", "jogos") : "Em andamento"}</span><span style="display:block;font-size:13px;color:var(--muted)">${x ? "vice: " + esc(TEAMS[x.vi].n) : wcq ? (done ? "classificação encerrada" : "em andamento") : "ainda sem campeão"}</span></span></span>
+      <span style="display:flex;align-items:center;gap:10px;min-width:0">${x ? badge(x.ch, "sm") : ""}<span style="min-width:0"><span style="display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x ? esc(TEAMS[x.ch].n) : wcq ? plural(n, "jogo", "jogos") : "Em andamento"}</span><span style="display:block;font-size:13px;color:var(--muted)">${x ? (x.vi ? "vice: " + esc(TEAMS[x.vi].n) : "venceu os dois turnos") : wcq ? (done ? "classificação encerrada" : "em andamento") : "ainda sem campeão"}</span></span></span>
       <span class="r" aria-hidden="true" style="color:var(--dim)">›</span></button>`;
   }).join("") + `</div>`;
   $("#view").innerHTML = html;
@@ -2783,7 +2804,7 @@ function viewTemp(id, top){
   const my = state.user.team;
   let html = `<button class="back" id="back">‹ Voltar</button>
     <div class="card"><button class="chead tbtn" data-comp="${c}" style="--cc:${CCOL[c]};text-align:left">${clogo(c)}<div><div class="cn">${esc(compName(c, s))} ${sLbl(c, s)}</div><div class="tm">${plural(L.length, "jogo", "jogos")} na base</div></div></button>
-    ${ch ? `<div class="champ">${badge(ch.ch, "lg")}<div><div class="k">${Cap(campe(ch.ch))}</div><button class="nm tbtn" data-team="${ch.ch}">${esc(TEAMS[ch.ch].n)}</button><div class="vi">Vice: <button class="tlink" data-team="${ch.vi}">${esc(TEAMS[ch.vi].n)}</button></div></div></div>` : ""}
+    ${ch ? `<div class="champ">${badge(ch.ch, "lg")}<div><div class="k">${Cap(campe(ch.ch))}</div><button class="nm tbtn" data-team="${ch.ch}">${esc(TEAMS[ch.ch].n)}</button>${ch.vi ? `<div class="vi">Vice: <button class="tlink" data-team="${ch.vi}">${esc(TEAMS[ch.vi].n)}</button></div>` : `<div class="vi">Venceu os dois turnos, sem final</div>`}</div></div>` : ""}
     </div>
     <div class="chips" id="tsSeas" style="margin-top:12px">${seasons.map(x => `<button data-s="${x}" class="${x === s ? "on" : ""}">${sLbl(c, x)}</button>`).join("")}</div>`;
   const fin = L.filter(m => m.f === "Final");
@@ -2833,7 +2854,7 @@ function viewTime(id){
   const tits = new Map();
   CHAMP.forEach(x => { if(x.ch === id){ if(!tits.has(x.c)) tits.set(x.c, []); tits.get(x.c).push(x.s); } });
   if(tits.size){
-    html += `<h2>Títulos <small>2020 a 2026</small></h2><div class="tits">` + CORDER.filter(c => tits.has(c)).map(c => {
+    html += `<h2>Títulos <small>2010 a 2026</small></h2><div class="tits">` + CORDER.filter(c => tits.has(c)).map(c => {
       const ys = tits.get(c).sort((a, b) => a - b);
       return `<button class="tit" data-temp="${c}|${ys[ys.length - 1]}" data-mode="jogos"><b>${ys.length}×</b><span>${esc(compName(c, ys[ys.length - 1]))}<br><span class="yrs">${ys.map(y => sLbl(c, y)).join(", ")}</span></span></button>`;
     }).join("") + `</div>`;
@@ -2966,7 +2987,7 @@ function viewDiario(){
   }).join("");
   html += `<h2>Quatro favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
     const m = id && M(id);
-    return m ? `<button class="fav" data-fav="${i}" ${zAttr(m)} aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa"><span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
+    return m ? `<button class="fav" data-fav="${i}" ${zAttr(m)} aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa">${favLogo(m)}<span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
       : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
   }).join("") + `</div>`;
   if(s.n >= 3) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
@@ -3395,7 +3416,7 @@ function crestImg(t){
   const T = TEAMS[t];
   if(!T.e || badge.miss[t]) return Promise.resolve(null);
   if(T.k) return flagURL(T.e) ? loadImg("t:" + t, flagURL(T.e)) : Promise.resolve(null);
-  return loadImg("t:" + t, "escudos/" + T.e);
+  return loadImg("t:" + t, crestURL(T.e));
 }
 const logoImg = c => !c || c === "cl" || c === "cat" || NOLOGO[c] ? Promise.resolve(null) : loadImg("c:" + c, `ligas/${LOGO[c] || c}.png`);
 function wrap(ctx, text, maxW){
@@ -3834,7 +3855,7 @@ function tacasDe(id, desde){
 }
 const somaT = L => L.reduce((n, x) => n + x[1].length, 0);
 const tTile = (id, c, ys) => `<button type="button" class="tt" data-tt="${id}" data-tc="${c}">${tacaSVG(c)}<b>${esc(TACAC[TACAI.get(c)][1])}</b><span>${ys.length === 1 ? ys[0] : plural(ys.length, "título", "títulos")}</span></button>`;
-const TFONTE = `Títulos oficiais, segundo a Wikipédia e a RSSSF; os de 2020 a 2026 foram conferidos com os jogos do Golbook. Os desenhos são inspirados nas taças reais.`;
+const TFONTE = `Títulos oficiais, segundo a Wikipédia e a RSSSF; os de 2010 a 2026 foram conferidos com os jogos do Golbook. Os desenhos são inspirados nas taças reais.`;
 
 /* bloco do perfil: chamada para quem não é sócio, ou a sala de troféus e os momentos */
 function camHTML(){
