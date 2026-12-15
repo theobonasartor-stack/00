@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08130d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão e Carioca, com escudos de 436 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro pede nome, usuário, e-mail opcional, nascimento, estado e cidade, time do coração, desde quando torce, se é sócio-torcedor, seleção, ídolo, onde costuma ver os jogos e estádio do coração. O perfil tem foto, bio, capa com as cores do time, da seleção ou outra, e conquistas como Arquibancada, Pé-quente, Dia de final e Copa do Mundo.">
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -520,6 +520,26 @@ span.pc{padding-left:11px}
 .medal span{font-size:11px;color:var(--muted);line-height:1.25}
 .medal.ok{opacity:1;border-color:rgba(255,216,74,.35);background:radial-gradient(90px 60px at 50% 0,rgba(255,216,74,.14),transparent 80%),var(--panel)}
 .medal.ok i{filter:none;border:2px solid var(--acc);background:rgba(255,216,74,.12);color:var(--acc)}
+/* v6: cadastro curto, privacidade e seleções sob demanda */
+.selask,.complete{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px}
+.selask>div,.complete>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.selask b,.complete b{font-size:15px}
+.selask span,.complete span span{font-size:13px;color:var(--muted);line-height:1.35}
+.complete{width:100%;text-align:left;color:inherit;font:inherit;border-style:dashed}
+.complete i{font-style:normal;font-size:22px;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:12px;margin-top:14px;min-height:44px;cursor:pointer;font-size:15px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sw{flex:none;width:46px;height:28px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);position:relative;transition:background .15s}
+.switch .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.switch input:checked+.sw{background:var(--acc);border-color:var(--acc)}
+.switch input:checked+.sw::after{transform:translateX(18px);background:var(--acc-ink)}
+.switch input:focus-visible+.sw{outline:2px solid var(--acc);outline-offset:2px}
+.minor{padding:8px 0 24px}
+.minor p{font-size:16px;line-height:1.5;color:var(--ink);margin:10px 0 22px}
+.selwait{display:flex;align-items:center;justify-content:center;gap:10px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--acc);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.switch .sw,.switch .sw::after{transition:none}}
 </style>
 </head>
 <body>
@@ -557,11 +577,11 @@ span.pc{padding-left:11px}
 /* ---------- dados fixos ---------- */
 /* Os jogos (2020–2026), os times e as classificações ficam em dados/partidas.json e dados/times.json. Escudos em escudos/ (Wikipédia / Wikimedia). */
 const NATC = ["wc","wcq","ca","euro","eurq","unl","can","canq","asi","asiq","ouro","cnl","arab","ofc","fin"];
-const COMPN = {wc:"Copa do Mundo", wcq:"Eliminatórias da Copa", ca:"Copa América", euro:"Eurocopa", eurq:"Eliminatórias da Euro", unl:"Liga das Nações da UEFA", can:"Copa Africana de Nações", canq:"Eliminatórias da Copa Africana", asi:"Copa da Ásia", asiq:"Eliminatórias da Copa da Ásia", ouro:"Copa Ouro", cnl:"Liga das Nações da Concacaf", arab:"Copa Árabe", ofc:"Copa das Nações da Oceania", fin:"Finalíssima", bra1:"Brasileirão Série A", bra2:"Brasileirão Série B", cdb:"Copa do Brasil", lib:"Libertadores", sul:"Copa Sul-Americana", cwc:"Mundial de Clubes", itc:"Copa Intercontinental", rec:"Recopa Sul-Americana", sup:"Supercopa do Brasil", pau:"Paulistão", car:"Carioca", cl:"Clássicos"};
-const COMPC = [["todos","Todos"],["bra1","Série A"],["bra2","Série B"],["cdb","Copa do Brasil"],["lib","Libertadores"],["sul","Sul-Americana"],["cwc","Mundial"],["itc","Intercontinental"],["rec","Recopa"],["sup","Supercopa"],["pau","Paulistão"],["car","Carioca"],["cl","Clássicos"],["wc","Copa do Mundo"],["wcq","Eliminatórias"],["ca","Copa América"],["euro","Eurocopa"],["eurq","Elim. Euro"],["unl","Liga das Nações"],["can","Copa Africana"],["canq","Elim. Africana"],["asi","Copa da Ásia"],["asiq","Elim. Ásia"],["ouro","Copa Ouro"],["cnl","Liga Concacaf"],["arab","Copa Árabe"],["ofc","Copa da Oceania"],["fin","Finalíssima"]];
-const CCOL = {bra1:"#3ccf6e", bra2:"#5aa9ff", cdb:"#ff9f43", lib:"#e8c25a", sul:"#4dd4e6", cwc:"#b294ff", itc:"#d98cff", rec:"#ff7eb6", sup:"#ff6b6b", pau:"#f2f2f2", car:"#7ee0b5", cl:"#c9b88a", wc:"#f5c542", wcq:"#c9a646", ca:"#5aa9ff", euro:"#6f8cff", eurq:"#8aa0ff", unl:"#9db4ff", can:"#3ccf6e", canq:"#6fd896", asi:"#ff7a7a", asiq:"#ff9c9c", ouro:"#f2c14e", cnl:"#e3a3ff", arab:"#7ee0d0", ofc:"#4dd4e6", fin:"#ffd84a"};
-const CDESC = {bra1:"Pontos corridos, 20 clubes", bra2:"Pontos corridos, 20 clubes", cdb:"Mata-mata nacional", lib:"A maior da América do Sul", sul:"O segundo torneio da Conmebol", cwc:"Torneio da Fifa entre campeões", itc:"Fifa, desde 2024", rec:"Campeão da Libertadores x da Sul-Americana", sup:"Campeão brasileiro x da Copa do Brasil", pau:"Estadual de São Paulo", car:"Estadual do Rio", cl:"Finais históricas antes de 2020", wc:"Fifa, a cada quatro anos", wcq:"Todos os continentes", ca:"Seleções da Conmebol", euro:"Seleções da Europa", eurq:"Classificação para a Euro", unl:"Liga entre seleções da UEFA", can:"Seleções da África", canq:"Classificação para a Copa Africana", asi:"Seleções da Ásia", asiq:"Classificação para a Copa da Ásia", ouro:"Seleções da Concacaf", cnl:"Liga entre seleções da Concacaf", arab:"Fifa, seleções árabes", ofc:"Seleções da Oceania", fin:"Campeão da Copa América x da Euro"};
-const CORDER = ["bra1","lib","cdb","sul","bra2","cwc","itc","rec","sup","pau","car","cl","wc","wcq","ca","euro","eurq","unl","can","canq","asi","asiq","ouro","cnl","arab","ofc","fin"];
+const COMPN = {wc:"Copa do Mundo", wcq:"Eliminatórias da Copa", ca:"Copa América", euro:"Eurocopa", eurq:"Eliminatórias da Euro", unl:"Liga das Nações da UEFA", can:"Copa Africana de Nações", canq:"Eliminatórias da Copa Africana", asi:"Copa da Ásia", asiq:"Eliminatórias da Copa da Ásia", ouro:"Copa Ouro", cnl:"Liga das Nações da Concacaf", arab:"Copa Árabe", ofc:"Copa das Nações da Oceania", fin:"Finalíssima", bra1:"Brasileirão Série A", bra2:"Brasileirão Série B", cdb:"Copa do Brasil", lib:"Libertadores", sul:"Copa Sul-Americana", cwc:"Mundial de Clubes", itc:"Copa Intercontinental", rec:"Recopa Sul-Americana", sup:"Supercopa do Brasil", pau:"Paulistão", car:"Carioca", cat:"Campeonato Catarinense", cl:"Clássicos"};
+const COMPC = [["todos","Todos"],["bra1","Série A"],["bra2","Série B"],["cdb","Copa do Brasil"],["lib","Libertadores"],["sul","Sul-Americana"],["cwc","Mundial"],["itc","Intercontinental"],["rec","Recopa"],["sup","Supercopa"],["pau","Paulistão"],["car","Carioca"],["cat","Catarinense"],["cl","Clássicos"],["wc","Copa do Mundo"],["wcq","Eliminatórias"],["ca","Copa América"],["euro","Eurocopa"],["eurq","Elim. Euro"],["unl","Liga das Nações"],["can","Copa Africana"],["canq","Elim. Africana"],["asi","Copa da Ásia"],["asiq","Elim. Ásia"],["ouro","Copa Ouro"],["cnl","Liga Concacaf"],["arab","Copa Árabe"],["ofc","Copa da Oceania"],["fin","Finalíssima"]];
+const CCOL = {bra1:"#3ccf6e", bra2:"#5aa9ff", cdb:"#ff9f43", lib:"#e8c25a", sul:"#4dd4e6", cwc:"#b294ff", itc:"#d98cff", rec:"#ff7eb6", sup:"#ff6b6b", pau:"#f2f2f2", car:"#7ee0b5", cat:"#a3d977", cl:"#c9b88a", wc:"#f5c542", wcq:"#c9a646", ca:"#5aa9ff", euro:"#6f8cff", eurq:"#8aa0ff", unl:"#9db4ff", can:"#3ccf6e", canq:"#6fd896", asi:"#ff7a7a", asiq:"#ff9c9c", ouro:"#f2c14e", cnl:"#e3a3ff", arab:"#7ee0d0", ofc:"#4dd4e6", fin:"#ffd84a"};
+const CDESC = {bra1:"Pontos corridos, 20 clubes", bra2:"Pontos corridos, 20 clubes", cdb:"Mata-mata nacional", lib:"A maior da América do Sul", sul:"O segundo torneio da Conmebol", cwc:"Torneio da Fifa entre campeões", itc:"Fifa, desde 2024", rec:"Campeão da Libertadores x da Sul-Americana", sup:"Campeão brasileiro x da Copa do Brasil", pau:"Estadual de São Paulo", car:"Estadual do Rio", cat:"Estadual de Santa Catarina", cl:"Finais históricas antes de 2020", wc:"Fifa, a cada quatro anos", wcq:"Todos os continentes", ca:"Seleções da Conmebol", euro:"Seleções da Europa", eurq:"Classificação para a Euro", unl:"Liga entre seleções da UEFA", can:"Seleções da África", canq:"Classificação para a Copa Africana", asi:"Seleções da Ásia", asiq:"Classificação para a Copa da Ásia", ouro:"Seleções da Concacaf", cnl:"Liga entre seleções da Concacaf", arab:"Fifa, seleções árabes", ofc:"Seleções da Oceania", fin:"Campeão da Copa América x da Euro"};
+const CORDER = ["bra1","lib","cdb","sul","bra2","cwc","itc","rec","sup","pau","car","cat","cl","wc","wcq","ca","euro","eurq","unl","can","canq","asi","asiq","ouro","cnl","arab","ofc","fin"];
 const isNat = c => NATC.includes(c);
 /* as eliminatórias usam o logo do torneio principal */
 const LOGO = {wcq:"wc", eurq:"euro", canq:"can", asiq:"asi"};
@@ -605,7 +625,7 @@ const SAMPLE_LISTS = [
 const ONDE = {estadio:"Estádio", casa:"Em casa", bar:"No bar"};
 const TAGS = ["Virada","Golaço","Pênaltis","Clássico","Título","Chuva","Com a família","Primeira vez no estádio"];
 const POP = ["fla","pal","cor","sao","san","vas","flu","bot","gre","int","cam","cru","bah","for","cap","vit","rbb","cri","ava","cha","cfc","mir","nov","rem"];
-const SRCN = {en:"Wikipédia em inglês", pt:"Wikipédia em português", rs:"RSSSF", ds:"base de dados do Brasileirão", es:"ESPN", mj:"base de resultados internacionais (martj42)"};
+const SRCN = {en:"Wikipédia em inglês", pt:"Wikipédia em português", rs:"RSSSF", ds:"base de dados do Brasileirão", es:"ESPN", fcf:"súmulas da Federação Catarinense", mj:"base de resultados internacionais (martj42)"};
 
 let TEAMS = {}, MATCHES = [], MI = new Map(), BYTEAM = new Map(), BYCS = new Map(), TAB = {}, CHAMP = new Map();
 
@@ -615,7 +635,7 @@ let state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}
 function load(){
   try{ const s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){}
   if(state.user && !TEAMS[state.user.team]) state.user = null;
-  if(state.user && state.user.sel && !TEAMS[state.user.sel]) delete state.user.sel;
+  if(state.user && "email" in state.user){ delete state.user.email; save(); }
   if(!Array.isArray(state.lists)) state.lists = [];
   if(!Array.isArray(state.favs) || state.favs.length !== 4) state.favs = [null,null,null,null];
   if(!state.logs || typeof state.logs !== "object") state.logs = {};
@@ -666,7 +686,7 @@ const logoC = m => m.c !== "cl" ? m.c : /^Libertadores/.test(m.lbl || "") ? "lib
 const ctag = (c, txt) => `<span class="ct">${clogo(c, "xs")}<span>${esc(WIDE[c] ? txt.replace(chip(c), "").trim() : txt)}</span></span>`;
 function clogo(c, size){
   const cls = "clogo" + (size ? " " + size : "") + (WIDE[c] ? " wide" : "");
-  if(!c || c === "cl") return `<span class="${cls} none" style="--cc:${CCOL.cl}" aria-hidden="true"><i></i></span>`;
+  if(!c || c === "cl" || c === "cat") return `<span class="${cls} none" style="--cc:${CCOL[c] || CCOL.cl}" aria-hidden="true"><i></i></span>`;
   if(NOLOGO[c]) return `<span class="${cls} none txt" style="--cc:${CCOL[c]}" aria-hidden="true"><b>${NOLOGO[c]}</b></span>`;
   return `<span class="${cls}"><img src="ligas/${LOGO[c] || c}.png" alt="" loading="lazy"></span>`;
 }
@@ -798,14 +818,31 @@ function leagueDone(key){
   const n = t.o.length;
   return L.filter(isLeague).length >= n * (n - 1);
 }
+/* final empatada no agregado, sem pênaltis, em que o regulamento dá o título à melhor campanha da primeira fase */
+function byCampaign(key, fin){
+  const t = TAB[key];
+  if(!t || t.fin !== "campanha" || fin.length !== 2 || fin.some(isFut)) return null;
+  const A = fin[0].h, B = fin[0].a, ia = t.o.indexOf(A), ib = t.o.indexOf(B);
+  if(ia < 0 || ib < 0) return null;
+  return ia < ib ? [A, B] : [B, A];
+}
 function computeChamps(){
   BYCS.forEach((L, key) => {
     const c = L[0].c; if(c === "cl") return;
     let r = null;
     if(c === "bra1" || c === "bra2"){ if(leagueDone(key)) r = TAB[key].o.slice(0, 2); }
-    else r = winnerOf(L.filter(m => m.f === "Final"));
+    else { const fin = L.filter(m => m.f === "Final"); r = winnerOf(fin) || byCampaign(key, fin); }
     if(r) CHAMP.set(key, {ch:r[0], vi:r[1], c, s:L[0].s});
   });
+}
+/* fases paralelas ao título (só existem no Catarinense) */
+const SIDEPH = /^(Taça ACESC|Quadrangular do rebaixamento|Playoff do rebaixamento)/;
+/* posição na primeira fase, quando há tabela oficial com a fase marcada */
+function firstPos(key, t){
+  const tb = TAB[key];
+  if(tb && tb.ph === "Primeira fase" && tb.o.includes(t)) return `${tb.o.indexOf(t) + 1}º na primeira fase`;
+  for(const g of groupsOf(key)){ const x = TAB[key + "-" + g]; if(x && x.ph === "Primeira fase" && x.o.includes(t)) return `${x.o.indexOf(t) + 1}º no ${g}`; }
+  return "";
 }
 /* até onde o time foi naquela competição e temporada */
 function campaign(t, c, s){
@@ -816,27 +853,29 @@ function campaign(t, c, s){
     const i = TAB[key].o.indexOf(t);
     if(i >= 0) return {r:`${i + 1}º lugar${leagueDone(key) ? "" : " (em andamento)"}`};
   }
-  const rk = phaseRank(key), mine = L.filter(m => m.h === t || m.a === t);
+  const rk = phaseRank(key), mine = L.filter(m => (m.h === t || m.a === t) && !SIDEPH.test(m.f));
   let best = null;
   mine.forEach(m => { if(best === null || rk.get(m.f) > rk.get(best.f)) best = m; });
   if(!best) return {r:""};
   const dm = best.f.match(/^Disputa do (\d)º lugar$/);
   if(dm){ const x = result(best) * (best.h === t ? 1 : -1); return {r: x > 0 ? `${dm[1]}º lugar` : x < 0 ? `${+dm[1] + 1}º lugar` : best.f}; }
   if(best.f === "Final") return {r:"Final"};
+  if(best.f === "Primeira fase"){ const p = firstPos(key, t); if(p) return {r:p}; }
   return {r:best.f};
 }
 /* tabela calculada a partir dos placares; a ordem oficial vem da Wikipédia quando existe */
 /* punições de pontos em tabelas de seleções */
 const NADJ = {"wcq-2026|América do Sul": {"n-ecu": -3}};
 function standings(key, grp){
-  const L = BYCS.get(key) || [], tb = TAB[grp ? key + "-" + grp : key];
+  const L = BYCS.get(key) || [], tb = TAB[grp ? key + "-" + grp : key], ph = tb && tb.ph;
   const st = new Map();
   const row = t => { if(!st.has(t)) st.set(t, {t, p:0, j:0, v:0, e:0, d:0, gp:0, gc:0}); return st.get(t); };
   if(tb) tb.o.forEach(row);
   L.forEach(m => {
     if(isFut(m)) return;
-    if(grp ? !(isNat(m.c) ? phaseGroup(m) === grp : (m.f === "Fase de grupos" && m.d === grp)) : !isLeague(m)) return;
+    if(ph ? m.f !== ph : grp ? !(isNat(m.c) ? phaseGroup(m) === grp : (m.f === "Fase de grupos" && m.d === grp)) : !isLeague(m)) return;
     [[m.h, m.gh, m.ga], [m.a, m.ga, m.gh]].forEach(([t, gf, gc]) => {
+      if(ph && grp && !tb.o.includes(t)) return;
       const r = row(t); r.j++; r.gp += gf; r.gc += gc;
       if(gf > gc){ r.v++; r.p += 3; } else if(gf === gc){ r.e++; r.p++; } else r.d++;
     });
@@ -889,21 +928,16 @@ function blobURL(uri){
   return URL.createObjectURL(new Blob([u8], {type: mime}));
 }
 const loadFlags = () => Promise.all([1, 2, 3, 4].map(n => getJSON(`dados/bandeiras-${n}.json`).then(o => Object.entries(o).forEach(([e, uri]) => { try { FLAG[e] = blobURL(uri); } catch(err){} })).catch(() => {})));
-async function loadData(){
-  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando jogos de clubes e seleções de 2020 a 2026…</p></div>`;
-  const prog = x => { const p = $("#lprog"); if(p) p.style.width = Math.round(x * 100) + "%"; };
-  let pa = 0, pb = 0; const upd = () => prog(pa * .7 + pb * .3);
-  const [T, P, S] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", x => { pa = x; upd(); }),
-    getJSON("dados/selecoes.json", x => { pb = x; upd(); }).catch(() => ({t:{}, fases:[], m:[], notas:{}})), loadFlags()]);
-  TEAMS = Object.assign(T, S.t); TAB = P.tab || {};
-  const IV = [null, "Ida", "Volta"];
-  const rows = (D, notas) => D.m.map(r => {
-    const [id, c, s, date, h, a, gh, ga, fi, d, iv, stadium, pen, fl, src, hora] = r;
-    return {id, c, s, date: date || null, h, a, gh, ga, f: D.fases[fi], d, iv: IV[iv], stadium, pen, aet: !!(fl & 1), approx: !!(fl & 2), fix: !!(fl & 4), prov: !!(fl & 8), src, hora: hora || "", note: NOTES[id] || notas[id] || ""};
-  });
-  MATCHES = rows(P, P.notas || P.notes || {}).concat(rows(S, S.notas || {}), CLASSICS);
-  MATCHES.forEach(m => {
-    m.k = m.date || `${m.s}-00`; MI.set(m.id, m);
+/* linhas compactas do JSON viram objetos de jogo */
+const IVN = [null, "Ida", "Volta"];
+const rowsOf = (D, notas) => D.m.map(r => {
+  const [id, c, s, date, h, a, gh, ga, fi, d, iv, stadium, pen, fl, src, hora] = r;
+  return {id, c, s, date: date || null, h, a, gh, ga, f: D.fases[fi], d, iv: IVN[iv], stadium, pen, aet: !!(fl & 1), approx: !!(fl & 2), fix: !!(fl & 4), prov: !!(fl & 8), src, hora: hora || "", note: NOTES[id] || notas[id] || ""};
+});
+/* põe jogos nos índices (por id, por time, por campeonato) e recalcula campeões */
+function ingest(list){
+  list.forEach(m => {
+    m.k = m.date || `${m.s}-00`; MI.set(m.id, m); MATCHES.push(m);
     [m.h, m.a].forEach(t => { if(!BYTEAM.has(t)) BYTEAM.set(t, []); BYTEAM.get(t).push(m); });
     const key = ck(m.c, m.s); if(!BYCS.has(key)) BYCS.set(key, []); BYCS.get(key).push(m);
   });
@@ -911,7 +945,36 @@ async function loadData(){
   BYCS.forEach(L => L.sort((a, b) => a.k.localeCompare(b.k)));
   /* temporadas com rodada só em parte dos jogos: tudo vira pontos corridos, agrupado por mês (a rodada fica guardada) */
   BYCS.forEach(L => { if(L.some(m => m.f === "Pontos corridos")) L.forEach(m => { if(/ª rodada$/.test(m.f)){ m.rd = m.f; m.f = "Pontos corridos"; } }); });
+  NATG.clear();
   computeChamps();
+}
+/* abertura: só clubes (times.json e partidas.json) */
+async function loadData(){
+  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos de 2020 a 2026…</p></div>`;
+  const prog = x => { const p = $("#lprog"); if(p) p.style.width = Math.round(x * 100) + "%"; };
+  const [T, P] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", prog)]);
+  TEAMS = T; TAB = P.tab || {};
+  ingest(rowsOf(P, P.notas || P.notes || {}).concat(CLASSICS));
+}
+/* seleções e bandeiras: em segundo plano, uma vez só (sempre a mesma promise) */
+let SEL_READY = false, SEL_FAIL = false, SEL_P = null;
+function ensureSel(){
+  if(SEL_P) return SEL_P;
+  SEL_P = Promise.all([getJSON("dados/selecoes.json"), loadFlags()]).then(([S]) => {
+    Object.assign(TEAMS, S.t);
+    ingest(rowsOf(S, S.notas || {}));
+    SEL_READY = true;
+    if(state.user && state.user.sel && !TEAMS[state.user.sel]){ delete state.user.sel; save(); }
+    greet();
+  }).catch(() => { SEL_FAIL = true; });
+  return SEL_P;
+}
+const loadingSel = () => `<div class="card empty selwait"><span class="spin" aria-hidden="true"></span>${SEL_FAIL ? "Não deu para carregar as seleções agora." : "Carregando seleções…"}</div>`;
+/* tela que depende das seleções: mostra o aviso e desenha de novo quando chegarem, se a pessoa ainda estiver nela */
+function waitSel(el){
+  (el || $("#view")).innerHTML = loadingSel();
+  const n = RN;
+  ensureSel().then(() => { if(RN === n && !SEL_FAIL) render(); });
 }
 function searchKey(m){
   if(m._q) return m._q;
@@ -926,9 +989,12 @@ function go(t){ tab = t; stack = []; ys = []; render(); window.scrollTo(0, 0); }
 function push(v){ ys.push(window.scrollY); stack.push(v); render(); window.scrollTo(0, 0); }
 function back(){ stack.pop(); const y = ys.pop() || 0; render(); window.scrollTo(0, y); }
 function rerender(){ const s = window.scrollY; render(); window.scrollTo(0, s); }
+let RN = 0;
+function greet(){ if(state.user && TEAMS[state.user.team]) $("#greeting").textContent = `@${state.user.name} · ${TEAMS[state.user.team].n}${state.user.sel && TEAMS[state.user.sel] ? " · " + TEAMS[state.user.sel].n : ""}`; }
 function render(){
+  RN++;
   $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  if(state.user) $("#greeting").textContent = `@${state.user.name} · ${TEAMS[state.user.team].n}${state.user.sel && TEAMS[state.user.sel] ? " · " + TEAMS[state.user.sel].n : ""}`;
+  greet();
   const top = stack[stack.length - 1];
   if(top) ({jogo:viewJogo, lista:viewLista, time:viewTime, h2h:viewH2H, comp:viewComp, temp:viewTemp})[top.k](top.id, top);
   else ({inicio:viewInicio, explorar:viewExplorar, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
@@ -954,7 +1020,29 @@ const POPSEL = ["n-bra","n-arg","n-por","n-fra","n-esp","n-ger","n-ita","n-eng",
 const CAPAS = [["time","Cores do time"],["selecao","Cores da seleção"],["gramado","Gramado"],["noite","Noite de jogo"],["sol","Pôr do sol"],["cor","Escolher cor"]];
 const firstName = () => { const u = state.user || {}; const n = (u.nome || u.name || "torcedor").trim().split(/[\s.]+/)[0]; return n.charAt(0).toUpperCase() + n.slice(1); };
 const okHandle = h => /^[a-z0-9._]{3,20}$/.test(h);
-const okMail = e => !e || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+/* idade calculada a partir do nascimento (nunca aparece na tela) */
+function idadeDe(nasc){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(nasc || "")) return null;
+  const [y, m, d] = nasc.split("-").map(Number), [ty, tm, td] = today.split("-").map(Number);
+  return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
+}
+/* nada no futuro, nada com menos de 5 ou mais de 110 anos */
+function nascErro(nasc){
+  if(!nasc) return "Informe sua data de nascimento";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(nasc) || isNaN(new Date(nasc + "T12:00:00"))) return "Confira a data de nascimento";
+  if(nasc > today) return "A data de nascimento não pode estar no futuro";
+  const i = idadeDe(nasc);
+  if(i < 5) return "Confira a data: a idade mínima é 5 anos";
+  if(i > 110) return "Confira a data: a idade máxima é 110 anos";
+  return "";
+}
+/* perfil completo: seleção, torcedor desde, estádio do coração e bio */
+const PERFIL_ITENS = [["sel", "seleção"], ["desde", "torcedor desde"], ["estadio", "estádio do coração"], ["bio", "bio"]];
+const faltaPerfil = u => PERFIL_ITENS.filter(([k]) => !(u[k] && String(u[k]).trim())).map(([, n]) => n);
+const lugarDe = u => {
+  const uf = u.uf === "EX" ? "fora do Brasil" : u.uf || "";
+  return [u.cidadePub && u.cidade ? u.cidade : "", uf].filter(Boolean).join(" · ");
+};
 /* cores da capa do perfil */
 function capaCores(u){
   const T = TEAMS[u.team] || {c1:"#2d5641", c2:"#163023"}, S = TEAMS[u.sel] || T;
@@ -986,27 +1074,30 @@ function pickGrid(kind, q, cur){
   return ids.map(k => `<button data-pick="${k}" class="${cur === k ? "on" : ""}" aria-pressed="${cur === k}">${badge(k)}<span>${esc(TEAMS[k].n)}</span></button>`).join("") || `<div class="card empty" style="grid-column:1/-1">Nenhum${nat ? "a seleção" : " time"} com esse nome.</div>`;
 }
 const YEARS = () => { const y = new Date().getFullYear(); return Array.from({length: y - 1939}, (_, i) => y - i); };
-function onbSection(key, d){
+const NASC_HELP = "Só pra confirmar sua idade. Não aparece no seu perfil.";
+function onbSection(key, d, edit){
+  const userF = `<div class="field"><label for="oUser">Nome de usuário</label><div class="at"><span>@</span><input type="text" id="oUser" maxlength="20" placeholder="theo.tigre" value="${esc(d.name || "")}" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="fhelp" id="oUserH">Letras minúsculas, números, ponto e sublinhado.</div></div>`;
+  const nascF = `<div class="field"><label for="oNasc">Nascimento</label><input type="date" id="oNasc" value="${esc(d.nasc || "")}" max="${today}" min="1900-01-01"><div class="fhelp" id="oNascH">${NASC_HELP}</div></div>`;
+  if(key === "conta") return `<div class="osec" data-sec="conta">${userF}${nascF}</div>`;
   if(key === "voce") return `<div class="osec" data-sec="voce">
-      <div class="field"><label for="oNome">Como quer ser chamado</label><input type="text" id="oNome" maxlength="40" placeholder="ex.: Theo" value="${esc(d.nome || "")}" autocomplete="given-name"></div>
-      <div class="field"><label for="oUser">Nome de usuário</label><div class="at"><span>@</span><input type="text" id="oUser" maxlength="20" placeholder="theo.tigre" value="${esc(d.name || "")}" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="fhelp" id="oUserH">Letras minúsculas, números, ponto e sublinhado.</div></div>
-      <div class="field"><label for="oMail">E-mail <span class="opt">(opcional)</span></label><input type="text" inputmode="email" id="oMail" maxlength="80" placeholder="voce@email.com" value="${esc(d.email || "")}" autocomplete="email"></div>
+      <div class="field"><label for="oNome">Como quer ser chamado <span class="opt">(opcional)</span></label><input type="text" id="oNome" maxlength="40" placeholder="ex.: Theo" value="${esc(d.nome || "")}" autocomplete="given-name"></div>
+      ${userF}${nascF}
       <div class="grid2">
-        <div class="field"><label for="oNasc">Nascimento</label><input type="date" id="oNasc" value="${esc(d.nasc || "")}" max="${today}" min="1920-01-01"></div>
         <div class="field"><label for="oUf">Estado</label><select id="oUf"><option value="">—</option>${UFS.map(u => `<option ${d.uf === u ? "selected" : ""}>${u}</option>`).join("")}<option value="EX" ${d.uf === "EX" ? "selected" : ""}>Fora do Brasil</option></select></div>
+        <div class="field"><label for="oCid">Cidade <span class="opt">(opcional)</span></label><input type="text" id="oCid" maxlength="40" placeholder="ex.: Criciúma" value="${esc(d.cidade || "")}" autocomplete="address-level2"></div>
       </div>
-      <div class="field"><label for="oCid">Cidade <span class="opt">(opcional)</span></label><input type="text" id="oCid" maxlength="40" placeholder="ex.: Criciúma" value="${esc(d.cidade || "")}" autocomplete="address-level2"></div>
+      <label class="switch"><input type="checkbox" id="oCidPub" ${d.cidadePub ? "checked" : ""}><span class="sw" aria-hidden="true"></span><span>Mostrar minha cidade no perfil</span></label>
     </div>`;
   if(key === "time") return `<div class="osec" data-sec="time">
       <div class="field"><label for="oTq">Time do coração</label><input type="search" id="oTq" placeholder="Buscar entre ${Object.keys(TEAMS).filter(t => !TEAMS[t].k).length} clubes" autocomplete="off"></div>
       <div class="teams-grid" id="oTg"></div>
-      <div class="grid2">
+      ${edit ? `<div class="grid2">
         <div class="field"><label for="oDesde">Torcedor desde</label><select id="oDesde"><option value="">—</option><option value="nasci" ${d.desde === "nasci" ? "selected" : ""}>Desde que nasci</option>${YEARS().map(y => `<option ${String(d.desde) === String(y) ? "selected" : ""}>${y}</option>`).join("")}</select></div>
         <div class="field"><span class="lab">Sócio-torcedor?</span><div class="seg" id="oSocio"><button data-v="1" class="${d.socio ? "on" : ""}">Sim</button><button data-v="0" class="${d.socio ? "" : "on"}">Não</button></div></div>
-      </div>
+      </div>` : ""}
     </div>`;
   if(key === "sel") return `<div class="osec" data-sec="sel">
-      <div class="field"><label for="oSq">Sua seleção</label><input type="search" id="oSq" placeholder="Buscar entre ${Object.keys(TEAMS).filter(t => TEAMS[t].k).length} seleções" autocomplete="off"></div>
+      <div class="field"><label for="oSq">Sua seleção</label><input type="search" id="oSq" placeholder="Buscar seleção" autocomplete="off"></div>
       <div class="teams-grid" id="oSg"></div><div class="fhelp" style="margin-top:-12px">Toque de novo para desmarcar.</div>
       <div class="field"><label for="oIdolo">Seu ídolo no futebol <span class="opt">(opcional)</span></label><input type="text" id="oIdolo" maxlength="40" placeholder="ex.: Zico, Marta, Messi" value="${esc(d.idolo || "")}"></div>
     </div>`;
@@ -1022,50 +1113,70 @@ function onbSection(key, d){
     </div>`;
   return "";
 }
-const ONB_STEPS = [["voce","Sobre você","Seu perfil no Golbook."],["time","Seu time","O clube que move sua semana."],["sel","Sua seleção","Copa, Eliminatórias, Copa América: tudo entra no diário."],["jeito","Seu jeito de torcer","Pra deixar o diário com a sua cara."]];
-function renderOnb(edit){
-  const d = Object.assign({capa:"time", assiste:"casa"}, edit && state.user ? JSON.parse(JSON.stringify(state.user)) : {});
-  if(!edit) d.sel = "n-bra";
+/* cadastro novo: duas telas, três perguntas */
+const ONB_STEPS = [["conta","Crie seu perfil","Só o básico. O resto você completa depois, se quiser."],["time","Seu time","O clube que move sua semana."]];
+function renderOnb(edit, foco){
+  const d = Object.assign({capa:"time"}, edit && state.user ? JSON.parse(JSON.stringify(state.user)) : {});
+  delete d.email;
   let step = 0;
-  const steps = edit ? [["tudo","Editar perfil","Mude o que quiser. Tudo fica salvo só neste aparelho."]] : ONB_STEPS;
+  const steps = edit ? [["tudo","Editar perfil",""]] : ONB_STEPS;
   $("#onbT").textContent = edit ? "Editar perfil" : "Todo jogo que você viu, num lugar só.";
   $("#onbP").textContent = edit ? "Foto, capa, time, seleção e o seu jeito de torcer." : "Dê nota em um toque, conte como foi, monte listas e poste o card nos stories.";
   const readAll = () => {
     const v = id => { const e = $("#" + id); return e ? e.value.trim() : undefined; };
     const set = (k, x) => { if(x !== undefined) d[k] = x; };
-    set("nome", v("oNome")); set("email", v("oMail")); set("nasc", v("oNasc")); set("uf", v("oUf")); set("cidade", v("oCid"));
+    set("nome", v("oNome")); set("nasc", v("oNasc")); set("uf", v("oUf")); set("cidade", v("oCid"));
     if($("#oUser")) d.name = $("#oUser").value.trim().toLowerCase().replace(/\s+/g, ".");
+    if($("#oCidPub")) d.cidadePub = $("#oCidPub").checked;
     set("desde", v("oDesde")); set("idolo", v("oIdolo")); set("estadio", v("oEst")); set("bio", v("oBio")); set("cor", v("oCor"));
   };
+  const nascMsg = msg => { const h = $("#oNascH"); if(h){ h.textContent = msg || NASC_HELP; h.classList.toggle("bad", !!msg); } };
   const check = k => {
-    if(k === "voce" || k === "tudo"){
+    if(k === "conta" || k === "tudo"){
       if(!okHandle(d.name || "")){ toast("Escolha um nome de usuário (3 a 20 caracteres)"); $("#oUser").focus(); return false; }
-      if(!okMail(d.email)){ toast("Confira o e-mail"); $("#oMail").focus(); return false; }
+      /* no cadastro o nascimento é obrigatório; no perfil antigo, só se for preenchido */
+      const e = k === "tudo" && !d.nasc ? "" : nascErro(d.nasc);
+      nascMsg(e);
+      if(e){ toast(e); $("#oNasc").focus(); return false; }
     }
     if((k === "time" || k === "tudo") && !d.team){ toast("Escolha seu time"); return false; }
     return true;
+  };
+  const finish = () => {
+    $("#onb").classList.remove("show"); go(edit ? "diario" : "inicio");
+    toast(edit ? "Perfil salvo" : `Bem-vindo, ${firstName()}!`);
   };
   const draw = () => {
     const [k, t, sub] = steps[step];
     const secs = k === "tudo" ? ["visual","voce","time","sel","jeito"] : [k];
     const titles = {visual:"Foto e capa", voce:"Sobre você", time:"Seu time", sel:"Sua seleção", jeito:"Seu jeito de torcer"};
     $("#onbBody").innerHTML = (edit ? "" : `<div class="osteps" aria-label="Passo ${step + 1} de ${steps.length}">${steps.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div><h2 class="oh">${esc(t)}</h2><p class="osub">${esc(sub)}</p>`)
-      + secs.map(x => (edit ? `<h2 class="oh">${titles[x]}</h2>` : "") + onbSection(x, d)).join("")
+      + secs.map(x => (edit ? `<h2 class="oh" id="oh-${x}">${titles[x]}</h2>` : "") + onbSection(x, d, edit)).join("")
       + `<div class="onav">${!edit && step > 0 ? `<button class="btn" id="oBack">Voltar</button>` : edit ? `<button class="btn" id="oCancel">Cancelar</button>` : ""}<button class="btn primary" id="oNext">${edit ? "Salvar perfil" : step < steps.length - 1 ? "Continuar" : "Começar"}</button></div>
-      <p class="note">${edit ? "" : "Protótipo com jogos de clubes e seleções de 2020 a 2026, placares conferidos. "}Tudo o que você registra fica salvo só neste aparelho.</p>`;
+      <p class="note">Tudo o que você registra fica salvo só neste aparelho.</p>`;
     $("#onb").classList.toggle("compact", !!edit || step > 0);
     bind();
-    $("#onb").scrollTo(0, 0);
+    const f = foco && $("#oh-" + foco);
+    if(f) f.scrollIntoView(); else $("#onb").scrollTo(0, 0);
+    foco = null;
   };
   const bind = () => {
     const grid = (gid, qid, kind, key) => {
       const g = $("#" + gid); if(!g) return;
-      const fill = () => { g.innerHTML = pickGrid(kind, $("#" + qid).value.trim(), d[key]); g.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
-        /* a seleção pode ficar em branco: tocar de novo desmarca */
-        const off = kind === "sel" && d[key] === b.dataset.pick;
-        d[key] = off ? "" : b.dataset.pick;
-        g.querySelectorAll("[data-pick]").forEach(x => { const on = !off && x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
-      }); };
+      const fill = () => {
+        if(kind === "sel" && !SEL_READY){
+          g.innerHTML = `<div style="grid-column:1/-1">${loadingSel()}</div>`;
+          ensureSel().then(() => { if(g.isConnected && SEL_READY) fill(); });
+          return;
+        }
+        g.innerHTML = pickGrid(kind, $("#" + qid).value.trim(), d[key]);
+        g.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+          /* a seleção pode ficar em branco: tocar de novo desmarca */
+          const off = kind === "sel" && d[key] === b.dataset.pick;
+          d[key] = off ? "" : b.dataset.pick;
+          g.querySelectorAll("[data-pick]").forEach(x => { const on = !off && x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+        });
+      };
       $("#" + qid).oninput = fill; fill();
     };
     grid("oTg", "oTq", "time", "team"); grid("oSg", "oSq", "sel", "sel");
@@ -1073,6 +1184,7 @@ function renderOnb(edit){
     $$("#oOnde button").forEach(b => b.onclick = () => { d.assiste = b.dataset.o; $$("#oOnde button").forEach(x => x.classList.toggle("on", x === b)); });
     $$("#oCapa button").forEach(b => b.onclick = () => { readAll(); d.capa = b.dataset.k; $$("#oCapa button").forEach(x => x.classList.toggle("on", x === b)); $("#oCorW").style.display = d.capa === "cor" ? "" : "none"; });
     const uh = $("#oUser"); if(uh) uh.oninput = () => { const v = uh.value.trim().toLowerCase(); $("#oUserH").textContent = !v ? "Letras minúsculas, números, ponto e sublinhado." : okHandle(v) ? `Seu perfil: @${v}` : "Use de 3 a 20 letras minúsculas, números, ponto ou sublinhado."; $("#oUserH").classList.toggle("bad", !!v && !okHandle(v)); };
+    const nh = $("#oNasc"); if(nh) nh.onchange = () => nascMsg(nh.value ? nascErro(nh.value) : "");
     const fi = $("#oFoto"); if(fi) fi.onchange = () => {
       const f = fi.files[0]; if(!f) return;
       const img = new Image(), url = URL.createObjectURL(f);
@@ -1095,10 +1207,18 @@ function renderOnb(edit){
       if(!edit && step < steps.length - 1){ step++; draw(); return; }
       const old = state.user || {};
       state.user = Object.assign({}, old, d, {since: old.since || Date.now()});
-      if(!state.user.sel || !TEAMS[state.user.sel]) delete state.user.sel;
+      delete state.user.email;
+      if(!state.user.sel || (SEL_READY && !TEAMS[state.user.sel])) delete state.user.sel;
       save();
-      $("#onb").classList.remove("show"); go(edit ? "diario" : "inicio");
-      toast(edit ? "Perfil salvo" : `Bem-vindo, ${firstName()}!`);
+      const idade = idadeDe(state.user.nasc);
+      if(!edit && idade !== null && idade < 16){
+        /* aviso de menor de 16 anos, no fim do cadastro */
+        $("#onbBody").innerHTML = `<div class="minor"><h2 class="oh">Antes de começar</h2><p>Na versão oficial, contas de menores de 16 anos vão precisar da autorização de um responsável.</p><button class="btn primary block" id="oOk">Entendi</button></div>`;
+        $("#onb").scrollTo(0, 0);
+        $("#oOk").onclick = finish;
+        return;
+      }
+      finish();
     };
   };
   draw();
@@ -1202,7 +1322,8 @@ const phaseKey = m => m.f + (m.d && m.f === "Fase de grupos" ? " · " + m.d : ""
 /* lista de uma temporada, na ordem das fases */
 function byPhase(lista){
   const ph = phasesOf(lista), idx = new Map(ph.map((p, i) => [p, i]));
-  return lista.slice().sort((a, b) => idx.get(phaseKey(a)) - idx.get(phaseKey(b)) || a.k.localeCompare(b.k) || TEAMS[a.h].n.localeCompare(TEAMS[b.h].n));
+  const rnd = m => /^\d+ª rodada$/.test(m.d || "") ? parseInt(m.d) : 0;
+  return lista.slice().sort((a, b) => idx.get(phaseKey(a)) - idx.get(phaseKey(b)) || rnd(a) - rnd(b) || a.k.localeCompare(b.k) || TEAMS[a.h].n.localeCompare(TEAMS[b.h].n));
 }
 const phaseGroup = m => m.f === "Pontos corridos" ? monthGroup(m) : phaseKey(m) + (m.d && m.f !== "Fase de grupos" ? " · " + m.d : "");
 
@@ -1238,6 +1359,12 @@ function openTeamPicker(title, cur, onPick, opts){
 
 /* ---------- Início ---------- */
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+function selSection(){
+  const sel = state.user.sel && TEAMS[state.user.sel] ? state.user.sel : null;
+  if(!sel) return SEL_FAIL ? `<h2>Sua seleção</h2>${loadingSel()}` : "";
+  const sj = (BYTEAM.get(sel) || []).filter(m => m.date && m.date <= today && played(m)).slice(0, 10);
+  return sj.length ? `<h2>Sua seleção <button class="lnk" data-team="${sel}">Todos ${doT(sel)} ${esc(TN(sel))}</button></h2><div class="hs">${sj.map(m => miniCard(m)).join("")}</div>` : "";
+}
 function viewInicio(){
   const my = state.user.team, T = TEAMS[my];
   const meus = (BYTEAM.get(my) || []).filter(m => m.date && m.date <= today && played(m));
@@ -1262,12 +1389,9 @@ function viewInicio(){
   /* próximos jogos (sem placar ainda): primeiro os dos seus times */
   const prox = MATCHES.filter(m => isFut(m) && m.date && m.date >= today).sort((a, b) => (isMine(b) - isMine(a)) || a.k.localeCompare(b.k) || (a.hora || "").localeCompare(b.hora || "")).slice(0, 8);
   if(prox.length) html += `<h2>Em breve <small>ainda sem placar</small></h2><div class="hs">${prox.map(m => miniCard(m)).join("")}</div>`;
-  /* sua seleção */
-  const sel = state.user.sel && TEAMS[state.user.sel] ? state.user.sel : null;
-  if(sel){
-    const sj = (BYTEAM.get(sel) || []).filter(m => m.date && m.date <= today && played(m)).slice(0, 10);
-    if(sj.length) html += `<h2>Sua seleção <button class="lnk" data-team="${sel}">Todos ${doT(sel)} ${esc(TN(sel))}</button></h2><div class="hs">${sj.map(m => miniCard(m)).join("")}</div>`;
-  }
+  /* sua seleção (as seleções chegam depois da primeira tela) */
+  if(state.user.sel) html += `<div id="selSec">${SEL_READY ? selSection() : `<h2>Sua seleção</h2>${loadingSel()}`}</div>`;
+  else html += `<div class="card selask"><div><b>Torce pra alguma seleção?</b><span>Os jogos dela aparecem aqui e no seu diário.</span></div><button class="btn sm" id="askSel">Escolher</button></div>`;
   /* neste dia, em anos anteriores */
   const md = today.slice(5);
   const w = c => { const i = CORDER.indexOf(c); return i < 0 ? 99 : i; };
@@ -1279,6 +1403,11 @@ function viewInicio(){
   if(fd.length) html += `<h2>Da galera <button class="lnk" id="toFeed">Ver tudo</button></h2><div class="list">${fd.map(([f, i]) => feedCard(f, i)).join("")}</div>`;
   $("#view").innerHTML = html;
   bindCommon();
+  const as = $("#askSel"); if(as) as.onclick = () => renderOnb(true, "sel");
+  if(state.user.sel && !SEL_READY){
+    const box = $("#selSec");
+    ensureSel().then(() => { if(box.isConnected){ box.innerHTML = selSection(); bindCommon(box); } });
+  }
   const tf = $("#toFeed"); if(tf) tf.onclick = () => go("feed");
   const qk = $("#quick");
   if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(mine.id, +b.dataset.n));
@@ -1296,6 +1425,7 @@ function viewExplorar(){
   $$("#xSeg [data-x]").forEach(b => b.onclick = () => { xs = b.dataset.x; rerender(); });
   $$("#xScope [data-sc]").forEach(b => b.onclick = () => { if(xsc === b.dataset.sc) return; xsc = b.dataset.sc; fc = "todos"; fs = "todas"; ff = "todas"; if(ft && !((BYTEAM.get(ft) || []).some(m => inScope(m.c)))){ ft = null; fo = null; } rerender(); });
   $("#busca").oninput = e => { busca = e.target.value; if(xs !== "jogos" && busca.trim()){ xs = "jogos"; render(); const i = $("#busca"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } else if(xs === "jogos") drawList(); };
+  if(xsc === "selecoes" && !SEL_READY && !SEL_FAIL){ waitSel($("#xBody")); return; }
   if(xs === "camps" && !busca.trim()){ drawCamps(); return; }
   $("#xBody").innerHTML = `<div id="xTeams"></div>
     <div id="xFil"><div class="chips" id="cComp">${COMPC.filter(([k]) => k === "todos" || inScope(k)).map(([k, t]) => `<button data-c="${k}" class="${fc === k ? "on" : ""}">${k === "todos" ? "" : `<i style="--cc:${CCOL[k]}"></i>`}${t}</button>`).join("")}</div>
@@ -1336,6 +1466,13 @@ function viewExplorar(){
     let lista, group, ctx = false;
     const byTeam = L => L.filter(m => (!ft || m.h === ft || m.a === ft) && (!fo || m.h === fo || m.a === fo));
     $("#xFil").style.display = q ? "none" : "";
+    if(q && !SEL_READY && !SEL_FAIL){
+      /* a busca procura em clubes e seleções: espera as seleções chegarem */
+      $("#xTeams").innerHTML = ""; $("#hBox").innerHTML = ""; $("#todosT").textContent = "";
+      const L = $("#lista"); L.innerHTML = loadingSel();
+      ensureSel().then(() => { if(L.isConnected && busca.trim()) drawList(); });
+      return;
+    }
     if(q){
       const toks = q.split(/\s+/);
       const tm = Object.keys(TEAMS).filter(t => { const s = norm(TEAMS[t].n + " " + (TEAMS[t].f || "")); return toks.every(x => s.includes(x)); }).sort((a, b) => nGames(b) - nGames(a)).slice(0, 8);
@@ -1401,7 +1538,7 @@ function otherLeg(m){
   return (BYTEAM.get(m.h) || []).find(x => x !== m && x.c === m.c && x.s === m.s && x.f === m.f && x.d === m.d && x.iv && x.h === m.a && x.a === m.h) || null;
 }
 function viewJogo(id){
-  const m = M(id); if(!m){ back(); return; }
+  const m = M(id); if(!m){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } back(); return; }
   const lg = state.logs[id], cr = crowd(m), H = TEAMS[m.h], A = TEAMS[m.a];
   const leg = otherLeg(m), key = ck(m.c, m.s);
   let info = [];
@@ -1413,7 +1550,7 @@ function viewJogo(id){
   }
   const ch = CHAMP.get(key);
   if(m.f === "Final" && ch && (!leg || m.iv === "Volta") && !factsOf(m).includes(`${TEAMS[ch.ch].n} ${campe(ch.ch)}`)) info.push(`<b>${esc(TEAMS[ch.ch].n)} ${campe(ch.ch)}</b>`);
-  const tbl = m.c !== "cl" && (isNat(m.c) ? groupsOf(key).includes(phaseGroup(m)) : ((isLeague(m) && TAB[key]) || (m.f === "Fase de grupos" && TAB[key + "-" + m.d])));
+  const tbl = m.c !== "cl" && (isNat(m.c) ? groupsOf(key).includes(phaseGroup(m)) : ((isLeague(m) && TAB[key]) || (m.f === "Fase de grupos" && TAB[key + "-" + m.d]) || (m.f === "Primeira fase" && !!firstPos(key, m.h))));
   const fut = isFut(m);
   let html = `<button class="back" id="back">‹ Voltar</button>
     <div class="pitch mhero duo" style="${duo(m)}">
@@ -1451,7 +1588,7 @@ function viewJogo(id){
 /* ---------- confronto direto ---------- */
 function viewH2H(id){
   const [a, b] = id.split(",");
-  if(!TEAMS[a] || !TEAMS[b]){ back(); return; }
+  if(!TEAMS[a] || !TEAMS[b]){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } back(); return; }
   const L = (BYTEAM.get(a) || []).filter(m => m.h === b || m.a === b);
   const r = record(L, a);
   const big = t => L.filter(m => played(m) && (m.h === t ? m.gh - m.ga : m.ga - m.gh) > 0).sort((x, y) => Math.abs(y.gh - y.ga) - Math.abs(x.gh - x.ga) || (y.gh + y.ga) - (x.gh + x.ga))[0];
@@ -1468,6 +1605,7 @@ function viewH2H(id){
 /* ---------- campeonatos ---------- */
 function viewComp(c){
   if(!COMPN[c]){ back(); return; }
+  if(isNat(c) && !SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const L = MATCHES.filter(m => m.c === c);
   const wcq = LOGO[c];
   let html = `<button class="back" id="back">‹ Voltar</button>
@@ -1490,6 +1628,7 @@ function viewComp(c){
   bindCommon();
 }
 function viewTemp(id, top){
+  if(isNat(id.split("|")[0]) && !SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const [c, s0] = id.split("|"), s = +s0, key = ck(c, s), L = BYCS.get(key) || [];
   if(!L.length){ back(); return; }
   const ch = CHAMP.get(key), groups = groupsOf(key), tabOk = hasTable(key);
@@ -1533,7 +1672,7 @@ function viewTemp(id, top){
 /* ---------- página do time ---------- */
 let tc = "todos", ts = "todas", tTeam = null, tAllCamp = false;
 function viewTime(id){
-  const T = TEAMS[id]; if(!T){ back(); return; }
+  const T = TEAMS[id]; if(!T){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } back(); return; }
   if(tTeam !== id){ tTeam = id; tc = "todos"; ts = "todas"; tAllCamp = false; }
   const all = BYTEAM.get(id) || [];
   const main = all.filter(m => m.c !== "cl");
@@ -1595,16 +1734,18 @@ function viewTime(id){
 
 /* ---------- Diário (perfil) ---------- */
 function viewDiario(){
+  if(!SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const s = stats(), T = TEAMS[state.user.team];
   const u = state.user, [pc1, pc2] = capaCores(u), S = u.sel && TEAMS[u.sel];
   const desde = u.desde === "nasci" ? " desde que nasceu" : u.desde ? ` desde ${u.desde}` : "";
-  const idade = u.nasc ? Math.floor((new Date(today) - new Date(u.nasc)) / 31557600000) : null;
-  const lugar = [u.cidade, u.uf && u.uf !== "EX" ? u.uf : u.uf === "EX" ? "fora do Brasil" : ""].filter(Boolean).join(" · ");
+  const lugar = lugarDe(u);
   let html = `<div class="pcard"><div class="pcover" style="--pc1:${pc1};--pc2:${pc2}"><div class="pdeco">${badge(u.team, "xl")}</div></div>
     <div class="phead">${avatar(u, "xl")}<button class="btn sm" id="edProf">Editar perfil</button></div>
-    <div class="pinfo"><div class="who">${esc(u.nome || u.name)}</div><div class="handle">@${esc(u.name)}${idade !== null && idade > 0 && idade < 120 ? ` · ${idade} anos` : ""}${lugar ? ` · ${esc(lugar)}` : ""}</div>
+    <div class="pinfo"><div class="who">${esc(u.nome || u.name)}</div><div class="handle">@${esc(u.name)}${lugar ? ` · ${esc(lugar)}` : ""}</div>
     ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ""}
     <div class="pchips"><button class="pc" data-team="${u.team}">${badge(u.team, "xs")}<span>${esc(T.n)}${esc(desde)}</span></button>${S ? `<button class="pc" data-team="${u.sel}">${badge(u.sel, "xs")}<span>${esc(S.n)}</span></button>` : ""}${u.socio ? `<span class="pc acc">Sócio-torcedor</span>` : ""}${u.idolo ? `<span class="pc">Ídolo: ${esc(u.idolo)}</span>` : ""}${u.estadio ? `<span class="pc">Casa: ${esc(u.estadio)}</span>` : ""}</div></div></div>`;
+  const falta = faltaPerfil(u);
+  if(falta.length) html += `<button class="card complete" id="completa"><span><b>Complete seu perfil</b><span>Falta: ${esc(falta.join(", "))}.</span></span><i aria-hidden="true">›</i></button>`;
   html += `<div class="nums"><div><b>${s.n}</b><span>jogos</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
   if(s.pe !== null) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio.</p>`;
   const cq = conquistas(s), got = cq.filter(x => x.ok).length;
@@ -1634,6 +1775,7 @@ function viewDiario(){
   $("#view").innerHTML = html;
   bindCommon();
   $("#edProf").onclick = () => renderOnb(true);
+  const cp = $("#completa"); if(cp) cp.onclick = () => renderOnb(true, faltaPerfil(state.user)[0] === "seleção" ? "sel" : null);
   $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
   $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
 }
@@ -1647,6 +1789,7 @@ function viewFeed(){
 
 /* ---------- Listas ---------- */
 function viewListas(){
+  if(!SEL_READY && !SEL_FAIL && state.lists.some(l => l.items.some(x => !MI.has(x)))){ waitSel(); return; }
   let html = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin-top:6px">Suas listas</h2><button class="btn primary" id="newL">Nova lista</button></div>`;
   html += state.lists.length ? `<div class="list">${state.lists.map(l => listCard(Object.assign({mine:true}, l))).join("")}</div>`
     : `<div class="card empty">Junte jogos que combinam: “Vi no estádio”, “Viradas que me fizeram gritar”, “Finais que doeram”.</div>`;
@@ -1657,6 +1800,7 @@ function viewListas(){
 }
 function viewLista(id){
   const l = allLists().find(x => x.id === id); if(!l){ back(); return; }
+  if(!SEL_READY && !SEL_FAIL && l.items.some(x => !MI.has(x))){ waitSel(); return; }
   const ms = l.items.map(M).filter(Boolean);
   const vistos = ms.filter(m => state.logs[m.id]).length;
   let html = `<button class="back" id="back">‹ Voltar</button>
@@ -1726,7 +1870,8 @@ function conquistas(s){
     {i:"🌎", n:"Copa do Mundo", d:"Registrou um jogo de Copa do Mundo", ok: has(m => m.c === "wc"), p:"Registre um jogo de Copa"},
     {i:"🚩", n:"Com a seleção", d:"Registrou um jogo da sua seleção", ok: !!sel && has(m => m.h === sel || m.a === sel), p: sel ? `Registre um jogo ${doT(sel)} ${TN(sel)}` : "Escolha sua seleção no perfil"},
     Object.assign({i:"✍", n:"Resenhista", d:"Escreveu cinco resenhas"}, ct((m, l) => !!l.txt, 5, "resenhas")),
-    {i:"🧭", n:"Rodado", d:"Jogos de cinco campeonatos diferentes", ok: s.camps >= 5, p:`${Math.min(s.camps, 5)} de 5 campeonatos`}
+    {i:"🧭", n:"Rodado", d:"Jogos de cinco campeonatos diferentes", ok: s.camps >= 5, p:`${Math.min(s.camps, 5)} de 5 campeonatos`},
+    (f => ({i:"★", n:"Perfil completo", d:"Seleção, torcedor desde, estádio do coração e bio", ok: !f.length, p:`Falta: ${f.join(", ")}`}))(faltaPerfil(state.user))
   ];
 }
 
@@ -1855,7 +2000,7 @@ function crestImg(t){
   if(T.k) return FLAG[T.e] ? loadImg("t:" + t, FLAG[T.e]) : Promise.resolve(null);
   return loadImg("t:" + t, "escudos/" + T.e);
 }
-const logoImg = c => !c || c === "cl" || NOLOGO[c] ? Promise.resolve(null) : loadImg("c:" + c, `ligas/${LOGO[c] || c}.png`);
+const logoImg = c => !c || c === "cl" || c === "cat" || NOLOGO[c] ? Promise.resolve(null) : loadImg("c:" + c, `ligas/${LOGO[c] || c}.png`);
 function wrap(ctx, text, maxW){
   const words = text.split(/\s+/); const lines = []; let line = "";
   for(const w of words){ const t = line ? line + " " + w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
@@ -2109,6 +2254,7 @@ async function openCard(id){
 loadData().then(() => {
   load();
   if(!state.user) renderOnb(); else go("inicio");
+  setTimeout(ensureSel, 0);
 }).catch(() => {
   $("#view").innerHTML = `<div class="card empty">Não foi possível carregar os jogos. <button class="btn block" id="retry" style="margin-top:12px">Tentar de novo</button></div>`;
   $("#retry").onclick = () => location.reload();
