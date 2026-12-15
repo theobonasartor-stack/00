@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a100d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, também de meio em meio ponto (7,5, 8,5, 9,5), com um toque só, e depois, se quiser, adiciona detalhes: observações, como saiu do jogo e quando e como assistiu, ao vivo (no estádio, em casa ou no bar) ou em reprise, quantas vezes quiser. O diário fica na ordem em que a pessoa assistiu. Monta listas e gera um card para os stories. Cada jogo mostra as escalações num campinho: os 11 titulares de cada time na formação usada, com a camisa nas cores e no estilo do time, o número e o nome de cada jogador, quem fez gol e os reservas que entraram. Tocando num jogador o torcedor dá nota de 1 a 10 para ele e escolhe o craque do jogo; cada jogador tem um código só, mesmo quando as fontes escrevem o nome de jeitos diferentes ou quando ele troca de clube; no diário aparecem os jogadores que ele mais viu jogar, os que mais vezes foram o seu craque, as suas melhores notas e os artilheiros dos jogos que viu, e cada jogador tem uma página com os clubes por onde passou e os jogos em que o torcedor o viu. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro e limpo de gramado à noite, com escudos, logos e bandeiras na mesma escala e destaque amarelo para as notas. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
+<meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2020 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Visual escuro com o fundo de cada jogo no estilo do seu campeonato, escalações num campinho, perfil com capa em foto e 30 conquistas em bronze, prata e ouro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -707,6 +707,63 @@ span.pc{padding-left:11px}
 .prow .pn b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prow .pn small{font-size:13px;color:var(--muted)}
 .prow .pv{font-size:13px;color:var(--acc);text-align:right;flex:none;max-width:40%;font-weight:700}
+
+/* ============ v12 ============ */
+/* Explorar: Clubes/Seleções respira antes dos filtros e da grade */
+.xtop{margin-bottom:16px}
+
+/* fundo de cada jogo pelo campeonato: base escura, brilho da cor do campeonato e um desenho discreto */
+[data-z]{--za:color-mix(in srgb,var(--zc) 9%,transparent);--zb:color-mix(in srgb,var(--zc) 18%,transparent);--zs:color-mix(in srgb,var(--zc) 6%,transparent);--zp:linear-gradient(transparent,transparent)}
+[data-z=diag]{--zp:repeating-linear-gradient(135deg,var(--za) 0 1.5px,transparent 1.5px 13px)}
+[data-z=diag2]{--zp:repeating-linear-gradient(45deg,var(--za) 0 1.5px,transparent 1.5px 13px)}
+[data-z=stripes]{--zp:repeating-linear-gradient(180deg,var(--za) 0 2px,transparent 2px 11px,var(--za) 11px 12px,transparent 12px 24px)}
+[data-z=vstripes]{--zp:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 16px,transparent 16px 32px)}
+[data-z=hstripes]{--zp:repeating-linear-gradient(180deg,var(--za) 0 8px,transparent 8px 16px)}
+[data-z=rings]{--zp:repeating-radial-gradient(circle at 92% 8%,transparent 0 15px,var(--za) 15px 16.5px)}
+[data-z=dots]{--zp:radial-gradient(circle,var(--zb) 0 1.2px,transparent 1.7px) 0 0/14px 14px}
+[data-z=grid]{--zp:linear-gradient(var(--za) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--za) 1px,transparent 1px) 0 0/22px 22px}
+[data-z=sun]{--zp:repeating-conic-gradient(from 0deg at 88% 0%,var(--zs) 0 2.5deg,transparent 2.5deg 12deg)}
+[data-z=waves]{--zp:radial-gradient(circle at 50% 100%,transparent 0 7.5px,var(--zb) 8px 9.5px,transparent 10px) 0 0/22px 11px}
+[data-z=chev]{--zp:linear-gradient(135deg,var(--za) 25%,transparent 25%) -11px 0/22px 22px,linear-gradient(225deg,var(--za) 25%,transparent 25%) -11px 0/22px 22px,linear-gradient(315deg,var(--za) 25%,transparent 25%) 0 0/22px 22px,linear-gradient(45deg,var(--za) 25%,transparent 25%) 0 0/22px 22px}
+[data-z=film]{--zp:repeating-linear-gradient(180deg,var(--za) 0 1px,transparent 1px 4px)}
+.pitch[data-z],.mini[data-z],.fav[data-z]{background:var(--zp),radial-gradient(110% 90% at 100% 0,var(--zb),transparent 62%),linear-gradient(160deg,var(--z1),var(--z2))}
+.ticket[data-z]{background:radial-gradient(240px 160px at 0 0,rgba(0,0,0,.25),transparent 80%),var(--zp),radial-gradient(120% 100% at 100% 0,var(--za),transparent 60%),linear-gradient(160deg,var(--z1),var(--z2))}
+.pitch[data-z] .comp{color:rgba(241,244,240,.82)}
+.mini[data-z]{border-color:color-mix(in srgb,var(--zc) 14%,transparent)}
+.mini[data-z] .yr{color:rgba(241,244,240,.7)}
+.mini[data-z] .ln.lo{color:rgba(241,244,240,.6)}
+.fav[data-z] .fy{color:var(--zc);border-top-color:color-mix(in srgb,var(--zc) 30%,transparent)}
+.fav[data-z] .cr .crest{box-shadow:0 0 0 2px var(--z1)}
+
+/* capa do perfil com foto da galeria */
+.pcover.foto{background-size:cover;background-position:center;background-color:var(--s2)}
+.pcover.foto::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.5))}
+.capas button i.ph{background-size:cover;background-position:center}
+.capas button i.add{display:grid;place-items:center;background:var(--s3);border:1.5px dashed var(--line2)}
+.capas button i.add::after{content:"+";font-size:22px;font-weight:500;color:var(--muted);line-height:1}
+.capaprev{display:block;width:100%;aspect-ratio:3/1;border-radius:12px;background-size:cover;background-position:center;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* conquistas: três faixas, bronze, prata e ouro */
+.t-b{--tc:#d99560}.t-p{--tc:#cdd6e0}.t-o{--tc:#ffd84a}
+.tier{margin-top:4px}
+.tier+.tier{margin-top:18px}
+.tier .th{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.tier .th b{font-family:var(--fd);font-size:19px;font-weight:900;color:var(--tc)}
+.tier .th span{font-size:13px;color:var(--muted)}
+.mds{padding-bottom:4px}
+.md{flex:none;width:142px;border:1px solid var(--line);border-radius:16px;background:var(--s1);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.md .mi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--dim);background:var(--s2);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--tc) 28%,transparent);font-family:var(--fd);font-weight:900;font-size:19px;margin-bottom:2px}
+.md .mi svg{width:24px;height:24px}
+.md b{font-size:14px;line-height:1.15;color:var(--ink);opacity:.75}
+.md p{margin:0;font-size:13px;color:var(--dim);line-height:1.3;flex:1}
+.md .mp{width:100%;height:4px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:4px}
+.md .mp i{display:block;height:100%;background:color-mix(in srgb,var(--tc) 75%,transparent);border-radius:9px}
+.md em{font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+.md.ok{background:radial-gradient(110px 80px at 50% 0,color-mix(in srgb,var(--tc) 16%,transparent),transparent 80%),var(--s1);border-color:color-mix(in srgb,var(--tc) 35%,transparent)}
+.md.ok .mi{color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,var(--s2));box-shadow:inset 0 0 0 2px var(--tc)}
+.md.ok b{opacity:1}
+.md.ok p{color:var(--muted)}
+.md.ok em{color:var(--tc)}
 </style>
 </head>
 <body>
@@ -867,7 +924,24 @@ function clogo(c, size){
 }
 /* placar no estilo das placas de estádio */
 const placar = m => isFut(m) ? `<div class="placar fut" aria-label="Ainda não aconteceu"><span>${m.hora || "–"}</span></div>` : `<div class="placar" aria-label="${m.gh} a ${m.ga}"><span>${m.gh}</span><i>x</i><span>${m.ga}</span></div>`;
-/* cores dos dois times para o fundo do jogo */
+/* fundo de cada jogo: o desenho do campeonato (base escura, uma cor de destaque e um padrão discreto) */
+const ZT = {
+  bra1:["#103d28","#06170e","#b9f23f","diag"], bra2:["#0f2b5e","#06132b","#ffd23f","stripes"], cdb:["#0d3a87","#061a3d","#f2b544","rings"],
+  lib:["#1d1810","#0a0907","#d9b45f","grid"], sul:["#0b2a56","#05132a","#43d3ea","dots"], cwc:["#1a1626","#0a0910","#d6b36a","sun"],
+  itc:["#0e2c63","#061330","#a9cbff","sun"], rec:["#202436","#0c0e18","#d9dfeb","chev"], sup:["#0f3d37","#061b18","#ffd84a","diag2"],
+  pau:["#1b1b1b","#0a0a0a","#e5484d","vstripes"], car:["#0c2e52","#06162a","#ff9c55","waves"], cat:["#103523","#07190f","#ef5a5f","hstripes"],
+  cl:["#2c2418","#120e08","#e2c690","film"], wc:["#4b1124","#1a050c","#f1c75f","sun"], wcq:["#2c2410","#110d05","#d3b04f","dots"],
+  ca:["#0e2c6a","#061434","#ff6b6b","diag"], euro:["#0d2060","#060d2c","#73bcff","grid"], eurq:["#0d2060","#060d2c","#73bcff","dots"],
+  unl:["#101c3d","#070b1d","#a5baff","rings"], can:["#0f3b24","#061a0f","#ffcf3f","chev"], canq:["#0f3b24","#061a0f","#ffcf3f","dots"],
+  asi:["#4b1116","#1b0507","#ffcc66","rings"], asiq:["#4b1116","#1b0507","#ffcc66","dots"], ouro:["#2f250a","#120e03","#f2c14e","sun"],
+  cnl:["#2b1342","#11071f","#e6a8ff","diag"], arab:["#0f3b38","#061a19","#7ee0d0","grid"], ofc:["#0a3142","#05151d","#4dd4e6","waves"],
+  fin:["#1f1f10","#0b0b05","#ffd84a","stripes"]
+};
+function zAttr(m){
+  const c = logoC(m), z = ZT[c] || ZT[m.c] || ["#18211c","#0d130f", CCOL[c] || "#9aa8a0", "dots"];
+  return `data-z="${z[3]}" style="--z1:${z[0]};--z2:${z[1]};--zc:${z[2]}"`;
+}
+/* cores dos dois times (o card dos stories ainda usa) */
 const duo = m => `--ch:${teamTint(TEAMS[m.h])};--ca:${teamTint(TEAMS[m.a])}`;
 
 /* avaliação */
@@ -1226,7 +1300,7 @@ function bindCommon(root){
 /* ---------- cadastro e perfil ---------- */
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const POPSEL = ["n-bra","n-arg","n-por","n-fra","n-esp","n-ger","n-ita","n-eng","n-uru","n-ned","n-jpn","n-mar","n-usa","n-mex","n-col","n-cro","n-bel","n-sen"];
-const CAPAS = [["time","Cores do time"],["selecao","Cores da seleção"],["gramado","Gramado"],["noite","Noite de jogo"],["sol","Pôr do sol"],["cor","Escolher cor"]];
+const CAPAS = [["foto","Sua foto"],["time","Cores do time"],["selecao","Cores da seleção"],["gramado","Gramado"],["noite","Noite de jogo"],["sol","Pôr do sol"],["cor","Escolher cor"]];
 const firstName = () => { const u = state.user || {}; const n = (u.nome || u.name || "torcedor").trim().split(/[\s.]+/)[0]; return n.charAt(0).toUpperCase() + n.slice(1); };
 const okHandle = h => /^[a-z0-9._]{3,20}$/.test(h);
 /* idade calculada a partir do nascimento (nunca aparece na tela) */
@@ -1252,6 +1326,9 @@ const lugarDe = u => {
   const uf = u.uf === "EX" ? "fora do Brasil" : u.uf || "";
   return [u.cidadePub && u.cidade ? u.cidade : "", uf].filter(Boolean).join(" · ");
 };
+/* foto da capa: só aceita a imagem que o próprio app gerou (data:image/...;base64) */
+const okImg = x => typeof x === "string" && x.length < 600000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x);
+const saveOk = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } };
 /* cores da capa do perfil */
 function capaCores(u){
   const T = TEAMS[u.team] || {c1:"#2d5641", c2:"#163023"}, S = TEAMS[u.sel] || T;
@@ -1317,7 +1394,8 @@ function onbSection(key, d, edit){
     </div>`;
   if(key === "visual") return `<div class="osec" data-sec="visual">
       <div class="field"><span class="lab">Foto de perfil</span><div class="photo"><span id="oAva">${avatar(d, "lg")}</span><div style="display:flex;flex-direction:column;gap:8px"><label class="btn sm" for="oFoto" style="margin:0;color:var(--ink)">Escolher foto</label><input type="file" id="oFoto" accept="image/*" hidden>${d.foto ? `<button class="btn sm ghost" id="oFotoRm">Tirar foto</button>` : ""}</div></div></div>
-      <div class="field"><span class="lab">Capa do perfil</span><div class="capas" id="oCapa">${CAPAS.map(([k, n]) => { const [a, b] = capaCores(Object.assign({}, d, {capa:k})); return `<button data-k="${k}" class="${(d.capa || "time") === k ? "on" : ""}" style="--pc1:${a};--pc2:${b}"><i></i><span>${n}</span></button>`; }).join("")}</div>
+      <div class="field"><span class="lab">Capa do perfil</span><div class="capas" id="oCapa">${CAPAS.map(([k, n]) => { const [a, b] = capaCores(Object.assign({}, d, {capa:k})); return `<button data-k="${k}" class="${(d.capa || "time") === k ? "on" : ""}" style="--pc1:${a};--pc2:${b}">${k === "foto" ? (okImg(d.capaFoto) ? `<i class="ph" style="background-image:url('${d.capaFoto}')"></i>` : `<i class="add" aria-hidden="true"></i>`) : "<i></i>"}<span>${n}</span></button>`; }).join("")}</div>
+        <div class="field" id="oCapaW" style="display:${d.capa === "foto" ? "" : "none"}"><span class="lab">Foto da capa</span>${okImg(d.capaFoto) ? `<span class="capaprev" style="background-image:url('${d.capaFoto}')"></span>` : ""}<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn sm" for="oCapaF" style="margin:0;color:var(--ink)">${okImg(d.capaFoto) ? "Trocar foto" : "Escolher da galeria"}</label><input type="file" id="oCapaF" accept="image/*" hidden>${okImg(d.capaFoto) ? `<button class="btn sm ghost" id="oCapaRm">Tirar foto</button>` : ""}</div><div class="fhelp">A foto é cortada no formato da capa, um retângulo largo. Fica salva só neste aparelho.</div></div>
         <div class="field" id="oCorW" style="display:${d.capa === "cor" ? "" : "none"}"><label for="oCor">Cor da capa</label><input type="color" id="oCor" value="${esc(d.cor || "#ffd84a")}"></div></div>
     </div>`;
   return "";
@@ -1391,7 +1469,23 @@ function renderOnb(edit, foco){
     grid("oTg", "oTq", "time", "team"); grid("oSg", "oSq", "sel", "sel");
     $$("#oSocio button").forEach(b => b.onclick = () => { d.socio = b.dataset.v === "1"; $$("#oSocio button").forEach(x => x.classList.toggle("on", x === b)); });
     $$("#oOnde button").forEach(b => b.onclick = () => { d.assiste = b.dataset.o; $$("#oOnde button").forEach(x => x.classList.toggle("on", x === b)); });
-    $$("#oCapa button").forEach(b => b.onclick = () => { readAll(); d.capa = b.dataset.k; $$("#oCapa button").forEach(x => x.classList.toggle("on", x === b)); $("#oCorW").style.display = d.capa === "cor" ? "" : "none"; });
+    $$("#oCapa button").forEach(b => b.onclick = () => { readAll(); d.capa = b.dataset.k; $$("#oCapa button").forEach(x => x.classList.toggle("on", x === b)); $("#oCorW").style.display = d.capa === "cor" ? "" : "none"; $("#oCapaW").style.display = d.capa === "foto" ? "" : "none"; if(d.capa === "foto" && !okImg(d.capaFoto)) $("#oCapaF").click(); });
+    /* capa: corta a foto num retângulo 3:1 e guarda pequena (JPEG) */
+    const cf = $("#oCapaF"); if(cf) cf.onchange = () => {
+      const f = cf.files[0]; if(!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => {
+        const W = 960, H = 320, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
+        const g = c.getContext("2d"); g.fillStyle = "#0a100d"; g.fillRect(0, 0, W, H); g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+        let q = .78, out = c.toDataURL("image/jpeg", q);
+        while(out.length > 260000 && q > .45){ q -= .1; out = c.toDataURL("image/jpeg", q); }
+        URL.revokeObjectURL(url); readAll(); d.capaFoto = out; d.capa = "foto"; draw(); toast("Capa escolhida");
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast("Não deu para abrir essa imagem"); };
+      img.src = url;
+    };
+    const cr = $("#oCapaRm"); if(cr) cr.onclick = () => { readAll(); delete d.capaFoto; d.capa = "time"; draw(); };
     const uh = $("#oUser"); if(uh) uh.oninput = () => { const v = uh.value.trim().toLowerCase(); $("#oUserH").textContent = !v ? "Letras minúsculas, números, ponto e sublinhado." : okHandle(v) ? `Seu perfil: @${v}` : "Use de 3 a 20 letras minúsculas, números, ponto ou sublinhado."; $("#oUserH").classList.toggle("bad", !!v && !okHandle(v)); };
     const nh = $("#oNasc"); if(nh) nh.onchange = () => nascMsg(nh.value ? nascErro(nh.value) : "");
     const fi = $("#oFoto"); if(fi) fi.onchange = () => {
@@ -1416,9 +1510,12 @@ function renderOnb(edit, foco){
       if(!edit && step < steps.length - 1){ step++; draw(); return; }
       const old = state.user || {};
       state.user = Object.assign({}, old, d, {since: old.since || Date.now()});
+      /* "Tirar foto" (perfil ou capa) apaga de verdade a imagem antiga */
+      if(edit) ["foto", "capaFoto"].forEach(k => { if(!(k in d)) delete state.user[k]; });
       delete state.user.email;
       if(!state.user.sel || (SEL_READY && !TEAMS[state.user.sel])) delete state.user.sel;
-      save();
+      if(state.user.capa === "foto" && !okImg(state.user.capaFoto)) state.user.capa = "time";
+      if(!saveOk() && state.user.capaFoto){ delete state.user.capaFoto; if(state.user.capa === "foto") state.user.capa = "time"; save(); toast("A foto da capa não coube no aparelho. Tente outra imagem."); }
       const idade = idadeDe(state.user.nasc);
       if(!edit && idade !== null && idade < 16){
         /* aviso de menor de 16 anos, no fim do cadastro */
@@ -1455,7 +1552,7 @@ function matchRow(m, i, ctx){
 }
 function miniCard(m, soAno){
   const r = result(m);
-  return `<button class="card mini" data-open="${m.id}" style="${duo(m)}">
+  return `<button class="card mini" data-open="${m.id}" ${zAttr(m)}>
       <div class="yr">${ctag(logoC(m), chip(m.c))}<span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : isFut(m) && m.date ? `${+m.date.slice(8, 10)} ${MES[+m.date.slice(5, 7) - 1]}` : fdate(m)}</span></div>
       <div class="ln${r < 0 ? " lo" : ""}">${badge(m.h, "xs")}<span>${esc(TEAMS[m.h].n)}</span><b${isFut(m) ? ' class="soon"' : ""}>${isFut(m) ? esc(m.hora) : m.gh}</b></div>
       <div class="ln${r > 0 ? " lo" : ""}">${badge(m.a, "xs")}<span>${esc(TEAMS[m.a].n)}</span><b>${isFut(m) ? "" : m.ga}</b></div>
@@ -1467,7 +1564,7 @@ function entryCard(l, withMatch, v){
   v = v || last;
   const full = v.i === last.i, nv = L.length > 1 ? L.findIndex(x => x.i === v.i) + 1 : 0;
   const pl = v.t === "reprise" ? `<span class="pill rev">Revi esse jogo</span>` : v.o === "estadio" ? `<span class="pill done">Eu estava lá</span>` : `<span class="pill">Ao vivo · ${ONDE[v.o]}</span>`;
-  return `<div class="ticket${full ? "" : " prev"}" style="${duo(m)}">
+  return `<div class="ticket${full ? "" : " prev"}" ${zAttr(m)}>
       <div class="main">
         ${withMatch ? `<div class="tk-comp">${ctag(logoC(m), cyear(m))}<span>${v.t === "reprise" ? `Revisto em ${mesAno(v.d)} · reprise` : fdate(m)}</span></div>
         <button class="tk-m" data-open="${m.id}">${badge(m.h, "sm")}<span>${esc(TEAMS[m.h].s)}</span><b>${m.gh} x ${m.ga}</b><span>${esc(TEAMS[m.a].s)}</span>${badge(m.a, "sm")}</button>` : ""}
@@ -1586,7 +1683,7 @@ function viewInicio(){
   let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(firstName())}.</div></div>`;
   if(mine){
     const lg = state.logs[mine.id];
-    html += `<div class="pitch mhero duo" style="${duo(mine)}">
+    html += `<div class="pitch mhero" ${zAttr(mine)}>
       <div class="comp"><span class="cl">${clogo(logoC(mine), "xs")}<span>${esc(compOf(mine))}</span></span><span>${fdate(mine)}</span></div>
       <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div>${placar(mine)}<div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
@@ -2247,7 +2344,7 @@ function viewJogo(id){
   const tbl = m.c !== "cl" && (isNat(m.c) ? groupsOf(key).includes(phaseGroup(m)) : ((isLeague(m) && TAB[key]) || (m.f === "Fase de grupos" && TAB[key + "-" + m.d]) || (m.f === "Primeira fase" && !!firstPos(key, m.h))));
   const fut = isFut(m);
   let html = `<button class="back" id="back">‹ Voltar</button>
-    <div class="pitch mhero duo" style="${duo(m)}">
+    <div class="pitch mhero" ${zAttr(m)}>
       <div class="comp"><span class="cl">${clogo(logoC(m), "xs")}<span>${esc(compOf(m))}</span></span><span>${fdate(m)}</span></div>
       <div class="match"><button class="team tbtn" data-team="${m.h}">${badge(m.h, "lg")}${esc(H.n)}</button>${placar(m)}<button class="team tbtn" data-team="${m.a}">${badge(m.a, "lg")}${esc(A.n)}</button></div>
       ${factsOf(m).length ? `<div class="facts c">${factsOf(m).map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
@@ -2445,7 +2542,7 @@ function viewDiario(){
   const u = state.user, [pc1, pc2] = capaCores(u), S = u.sel && TEAMS[u.sel];
   const desde = u.desde === "nasci" ? " desde que nasceu" : u.desde ? ` desde ${u.desde}` : "";
   const lugar = lugarDe(u);
-  let html = `<div class="pcard"><div class="pcover" style="--pc1:${pc1};--pc2:${pc2}"><div class="pdeco">${badge(u.team, "xl")}</div></div>
+  let html = `<div class="pcard">${u.capa === "foto" && okImg(u.capaFoto) ? `<div class="pcover foto" style="background-image:url('${u.capaFoto}')"></div>` : `<div class="pcover" style="--pc1:${pc1};--pc2:${pc2}"><div class="pdeco">${badge(u.team, "xl")}</div></div>`}
     <div class="phead">${avatar(u, "xl")}<button class="btn sm" id="edProf">Editar perfil</button></div>
     <div class="pinfo"><div class="who">${esc(u.nome || u.name)}</div><div class="handle">@${esc(u.name)}${lugar ? ` · ${esc(lugar)}` : ""}</div>
     ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ""}
@@ -2455,10 +2552,13 @@ function viewDiario(){
   html += `<div class="nums n5"><div><b>${s.n}</b><span>${s.n === 1 ? "jogo" : "jogos"}</span></div><div><b>${s.vezes}</b><span>${s.vezes === 1 ? "vez assistida" : "vezes assistidas"}</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
   if(s.pe !== null) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio, ao vivo.</p>`;
   const cq = conquistas(s), got = cq.filter(x => x.ok).length;
-  html += `<h2>Conquistas <small>${got} de ${cq.length}</small></h2><div class="medals">${cq.map(x => `<div class="medal${x.ok ? " ok" : ""}" title="${esc(x.d)}"><i>${x.i}</i><b>${esc(x.n)}</b><span>${esc(x.ok ? x.d : x.p)}</span></div>`).join("")}</div>`;
+  html += `<h2>Conquistas <small>${got} de ${cq.length}</small></h2>` + TIERS.map(([t, nome, dif]) => {
+    const G = cq.filter(x => x.t === t).map((x, j) => [x, j]).sort((a, b) => (b[0].ok - a[0].ok) || (b[0].k / b[0].N - a[0].k / a[0].N) || a[1] - b[1]).map(x => x[0]);
+    return `<div class="tier t-${t}"><div class="th"><b>${nome}</b><span>${dif} · ${G.filter(x => x.ok).length} de ${G.length}</span></div><div class="hs mds">${G.map(medalHTML).join("")}</div></div>`;
+  }).join("");
   html += `<h2>Quatro favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
     const m = id && M(id);
-    return m ? `<button class="fav" data-fav="${i}" aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa"><span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
+    return m ? `<button class="fav" data-fav="${i}" ${zAttr(m)} aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa"><span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
       : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
   }).join("") + `</div>`;
   if(s.n >= 3) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
@@ -2564,27 +2664,113 @@ function openAddToList(id){
   draw();
 }
 
-/* ---------- Diário: conquistas ---------- */
+/* ---------- Diário: conquistas ----------
+   30 conquistas em três níveis: bronze (fáceis), prata (médias) e ouro (difíceis).
+   Tudo é calculado na hora a partir do diário; nada novo fica salvo. */
+const TIERS = [["b", "Bronze", "fáceis"], ["p", "Prata", "médias"], ["o", "Ouro", "difíceis"]];
+const MICO = {
+  pen:"M4 20l1-4L16 5l3 3L8 19z M14 7l3 3",
+  eye:"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+  star:"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z",
+  stadium:"M3 9.5C3 7.6 7 6 12 6s9 1.6 9 3.5v5C21 16.4 17 18 12 18s-9-1.6-9-3.5z M3 9.5C3 11.4 7 13 12 13s9-1.6 9-3.5 M12 13v5 M7 12.5v4.6 M17 12.5v4.6",
+  vs:"M4 4l9 9 M20 4l-9 9 M7 17l-3 3 M17 17l3 3 M5.5 15.5l3 3 M18.5 15.5l-3 3",
+  list:"M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",
+  grid:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+  replay:"M4.5 12a7.5 7.5 0 1 0 2.2-5.3 M4.5 4v4h4",
+  seat:"M7 11V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V11 M4 11h16v4H4z M6 15v5 M18 15v5",
+  compass:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z",
+  pin:"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z",
+  trophy:"M8 4h8v5a4 4 0 0 1-8 0z M8 6H5v1a3 3 0 0 0 3 3 M16 6h3v1a3 3 0 0 1-3 3 M12 13v3 M8.5 20h7 M10 16h4v4h-4z",
+  heart:"M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z",
+  clip:"M9 3.5h6v3H9z M7 5H5.5v15.5h13V5H17 M8.5 11h7 M8.5 15h5",
+  ruler:"M3 15.5L15.5 3 21 8.5 8.5 21z M7 11.5l2 2 M10 8.5l2 2 M13 5.5l2 2",
+  flag:"M5.5 21V4 M5.5 4.5h12l-2.5 4 2.5 4h-12",
+  target:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01",
+  ticket:"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z M14.5 7v10",
+  cal:"M4 6h16v14H4z M4 10h16 M8 3.5v4 M16 3.5v4 M8 14h.01 M12 14h.01 M16 14h.01 M8 17h.01 M12 17h.01",
+  fire:"M12 21c-3.9 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 2 1.5 3 2.5 3.5C11 8 12 5 14 3c.5 3 5 5.5 5 11.5 0 3.8-3.1 6.5-7 6.5z",
+  crown:"M4 18h16 M4 18L3 8l5 4 4-7 4 7 5-4-1 10",
+  shield:"M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z M9 12l2 2 4-4",
+  globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z",
+  clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2",
+  layers:"M12 3l9 5-9 5-9-5z M3 12.5l9 5 9-5 M3 16.5l9 5 9-5"
+};
+const CLUBC = ["bra1","bra2","cdb","lib","sul","cwc","itc","rec","sup","pau","car","cat"];
 function conquistas(s){
   const L = s.logs, my = state.user.team, sel = state.user.sel;
-  const has = f => L.some(l => f(l.m, l));
-  const ct = (f, n, lab) => { const k = L.filter(l => f(l.m, l)).length; return {ok: k >= n, p: `${Math.min(k, n)} de ${n} ${lab}`}; };
+  const cnt = f => L.filter(l => f(l.m, l)).length;
+  const VZ = L.map(l => [l, vzList(l, l.m)]);
+  const vivoEst = V => V.filter(v => v.t === "vivo" && v.o === "estadio").length;
+  const estV = VZ.reduce((a, [, V]) => a + vivoEst(V), 0);
+  const estadios = new Set(VZ.filter(([l, V]) => vivoEst(V) && l.m.stadium).map(([l]) => l.m.stadium)).size;
+  const pnN = L.reduce((a, l) => a + Object.keys(l.pn || {}).length, 0);
+  const derby = cnt(m => !!DERBY[m.h + "|" + m.a]);
+  const isFinal = m => m.f === "Final" || m.c === "cl";
+  const notas = new Set(L.map(l => Math.floor(l.nota)).filter(n => n >= 1 && n <= 10)).size;
+  const lista = state.lists.reduce((a, x) => Math.max(a, (x.items || []).length), 0);
+  /* pé-quente: jogos do seu time vistos ao vivo no estádio */
+  const myEst = L.filter(l => vzEstadio(l, l.m) && (l.m.h === my || l.m.a === my));
+  const myWin = myEst.filter(l => (l.m.h === my && l.m.gh > l.m.ga) || (l.m.a === my && l.m.ga > l.m.gh)).length;
+  const pct = myEst.length ? Math.round(myWin / myEst.length * 100) : 0;
+  /* campanha inteira: a temporada de Brasileirão (A ou B) em que você viu mais jogos do seu time, contra o total dela */
+  let camp = [0, 38];
+  {
+    const by = new Map();
+    L.forEach(l => { const m = l.m; if((m.c === "bra1" || m.c === "bra2") && isLeague(m) && (m.h === my || m.a === my)){ const k = ck(m.c, m.s); by.set(k, (by.get(k) || 0) + 1); } });
+    by.forEach((n, k) => { const tot = (BYCS.get(k) || []).filter(m => isLeague(m) && (m.h === my || m.a === my)).length || 38; if(n / tot > camp[0] / camp[1]) camp = [n, tot]; });
+  }
+  /* títulos do seu time em finais que você registrou */
+  const tit = new Set(L.filter(l => l.m.f === "Final" && l.m.c !== "cl" && (CHAMP.get(ck(l.m.c, l.m.s)) || {}).ch === my && (l.m.h === my || l.m.a === my)).map(l => ck(l.m.c, l.m.s))).size;
+  const libF = new Set(L.filter(l => (l.m.c === "lib" && l.m.f === "Final") || (l.m.c === "cl" && logoC(l.m) === "lib")).map(l => l.m.date || l.m.s)).size;
+  const copa = (() => { const by = new Map(); L.filter(l => l.m.c === "wc").forEach(l => by.set(l.m.s, (by.get(l.m.s) || 0) + 1)); return Math.max(0, ...by.values()); })();
+  /* maratona: maior sequência de dias seguidos com jogo assistido (ao vivo: a data do jogo) */
+  const seq = (() => {
+    const D = [...new Set(VZ.flatMap(([l, V]) => V.map(v => v.d || l.m.date).filter(Boolean)))].map(d => Math.round(Date.parse(d + "T12:00:00Z") / 864e5)).sort((a, b) => a - b);
+    let best = D.length ? 1 : 0, run = 1;
+    for(let i = 1; i < D.length; i++){ run = D[i] === D[i - 1] + 1 ? run + 1 : 1; if(run > best) best = run; }
+    return best;
+  })();
+  const clubes = new Set(L.map(l => l.m.c).filter(c => CLUBC.includes(c))).size;
+  const C = (t, i, n, d, k, N, prog) => ({t, i, n, d, k: Math.min(k, N), N, ok: k >= N, prog});
   return [
-    Object.assign({i:"①", n:"Estreia", d:"Registrou o primeiro jogo"}, ct(() => true, 1, "jogo")),
-    Object.assign({i:"10", n:"Dez jogos", d:"Dez jogos no diário"}, ct(() => true, 10, "jogos")),
-    Object.assign({i:"50", n:"Cinquentão", d:"Cinquenta jogos no diário"}, ct(() => true, 50, "jogos")),
-    Object.assign({i:"🏟", n:"Arquibancada", d:"Cinco jogos no estádio"}, ct((m, l) => vzEstadio(l, m), 5, "no estádio")),
-    {i:"🍀", n:"Pé-quente", d:"Seu time venceu 60% dos jogos que você viu no estádio", ok: s.pe !== null && s.pe >= 60 && L.filter(l => vzEstadio(l, l.m) && (l.m.h === my || l.m.a === my)).length >= 3, p:"3 jogos no estádio e 60% de vitórias"},
-    {i:"🏆", n:"Dia de final", d:"Registrou uma final", ok: has(m => m.f === "Final" || m.c === "cl"), p:"Registre uma final"},
-    {i:"⚔", n:"Clássico", d:"Registrou um clássico", ok: has(m => !!DERBY[m.h + "|" + m.a]), p:"Registre um clássico"},
-    {i:"🌎", n:"Copa do Mundo", d:"Registrou um jogo de Copa do Mundo", ok: has(m => m.c === "wc"), p:"Registre um jogo de Copa"},
-    {i:"🚩", n:"Com a seleção", d:"Registrou um jogo da sua seleção", ok: !!sel && has(m => m.h === sel || m.a === sel), p: sel ? `Registre um jogo ${doT(sel)} ${TN(sel)}` : "Escolha sua seleção no perfil"},
-    Object.assign({i:"✍", n:"Resenhista", d:"Escreveu cinco resenhas"}, ct((m, l) => !!l.txt, 5, "resenhas")),
-    {i:"🧭", n:"Rodado", d:"Jogos de cinco campeonatos diferentes", ok: s.camps >= 5, p:`${Math.min(s.camps, 5)} de 5 campeonatos`},
-    (k => ({i:"⭐", n:"Olheiro", d:"Deu nota a 30 jogadores", ok: k >= 30, p:`${Math.min(k, 30)} de 30 notas de jogadores`}))(L.reduce((a, l) => a + Object.keys(l.pn || {}).length, 0)),
-    Object.assign({i:"👑", n:"Dono da prancheta", d:"Escolheu o craque em 10 jogos"}, ct((m, l) => !!l.craque, 10, "craques")),
-    (f => ({i:"★", n:"Perfil completo", d:"Seleção, torcedor desde, estádio do coração e bio", ok: !f.length, p:`Falta: ${f.join(", ")}`}))(faltaPerfil(state.user))
+    C("b", "1", "Primeiro apito", "Registre seu primeiro jogo", s.n, 1),
+    C("b", "10", "Caderneta", "10 jogos no diário", s.n, 10),
+    C("b", "pen", "Resenhista", "Escreva a resenha de 5 jogos", cnt((m, l) => !!(l.txt && l.txt.trim())), 5),
+    C("b", "eye", "Olheiro", "Dê nota a 25 jogadores", pnN, 25),
+    C("b", "star", "Dono da prancheta", "Escolha o craque do jogo 5 vezes", cnt((m, l) => !!l.craque), 5),
+    C("b", "stadium", "Batismo", "Veja um jogo ao vivo no estádio", estV, 1),
+    C("b", "vs", "Clássico é clássico", "Registre 3 clássicos", derby, 3),
+    C("b", "list", "Colecionador", "Monte uma lista com 5 jogos", lista, 5),
+    C("b", "grid", "Galeria", "Escolha seus quatro favoritos", state.favs.filter(Boolean).length, 4),
+    C("b", "replay", "De novo!", "Reveja um jogo em reprise", VZ.filter(([, V]) => V.some(v => v.t === "reprise")).length, 1),
+
+    C("p", "50", "Meio século", "50 jogos no diário", s.n, 50),
+    C("p", "seat", "Arquibancada", "10 vezes ao vivo no estádio", estV, 10),
+    C("p", "compass", "Rodado", "Jogos de 8 campeonatos diferentes", s.camps, 8),
+    C("p", "pin", "Viajante", "Ao vivo em 4 estádios diferentes", estadios, 4),
+    C("p", "trophy", "Dia de final", "Registre 10 finais", cnt(isFinal), 10),
+    C("p", "heart", "Coração na mão", "5 jogos decididos nos pênaltis", cnt(m => !!m.pen), 5),
+    C("p", "clip", "Olheiro profissional", "Dê nota a 150 jogadores", pnN, 150),
+    C("p", "ruler", "Régua completa", "Use todas as notas, de 1 a 10", notas, 10),
+    C("p", "flag", "Torcedor de seleção", sel && TEAMS[sel] ? `15 jogos ${doT(sel)} ${TN(sel)}` : "15 jogos da sua seleção", sel ? cnt(m => m.h === sel || m.a === sel) : 0, 15, sel ? "" : "Escolha sua seleção no perfil"),
+    C("p", "target", "Rival na mira", "Registre 15 clássicos", derby, 15),
+
+    C("o", "100", "Centenário", "100 jogos no diário", s.n, 100),
+    C("o", "300", "Enciclopédia", "300 jogos no diário", s.n, 300),
+    C("o", "ticket", "Cadeira cativa", "30 vezes ao vivo no estádio", estV, 30),
+    C("o", "cal", "Campanha inteira", "Todos os jogos do seu time num mesmo Brasileirão", camp[0], camp[1], `${camp[0]} de ${camp[1]} na melhor temporada`),
+    Object.assign(C("o", "fire", "Pé-quente de verdade", "15 jogos do seu time no estádio, com 70% de vitórias", myEst.length >= 15 && pct >= 70 ? 1 : 0, 1, myEst.length < 15 ? `${myEst.length} de 15 jogos no estádio` : `${pct}% de vitórias (precisa de 70%)`), {k: Math.min(myEst.length, 15) / 15 * (myEst.length < 15 ? 1 : Math.min(pct / 70, 1)), N: 1}),
+    C("o", "crown", "Volta olímpica", "Registre 3 finais em que seu time foi campeão", tit, 3),
+    C("o", "shield", "Glória eterna", "Registre 5 finais de Libertadores", libF, 5),
+    C("o", "globe", "Copa inteira", "30 jogos de uma mesma Copa do Mundo", copa, 30),
+    C("o", "clock", "Maratona", "Assista a jogos em 7 dias seguidos", seq, 7),
+    C("o", "layers", "Completista", "Jogos de todos os 12 campeonatos de clubes", clubes, 12)
   ];
+}
+function medalHTML(x){
+  const ic = MICO[x.i] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MICO[x.i]}"/></svg>` : `<span>${esc(x.i)}</span>`;
+  const pr = x.prog || (x.N === 1 && !x.ok ? "Ainda não" : `${Math.floor(x.k)} de ${x.N}`);
+  return `<div class="md${x.ok ? " ok" : ""}"><span class="mi">${ic}</span><b>${esc(x.n)}</b><p>${esc(x.d)}</p>${x.ok ? `<em>Conquistada</em>` : `<span class="mp"><i style="width:${Math.round(x.k / x.N * 100)}%"></i></span><em>${esc(pr)}</em>`}</div>`;
 }
 
 /* ---------- Diário: números e favoritos ---------- */
