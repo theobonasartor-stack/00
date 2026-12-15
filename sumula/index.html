@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a100d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2020 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Perfil com capa em foto, 30 conquistas e a assinatura Camarote, com a sala de troféus do seu clube e uma galeria de momentos.">
+<meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2020 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Perfil com capa em foto, 30 conquistas e o Sócio Golbook, com a sala de troféus do seu clube e da sua seleção e uma galeria de momentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -914,6 +914,49 @@ svg.taca{display:block;overflow:visible}
 .mcap b{display:block;font-size:17px;line-height:1.3}
 .mcap b.dim{color:var(--dim);font-weight:600}
 .mcap span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* ---------- v15: Sócio Golbook, seleção na sala de troféus, "nenhum time" ---------- */
+.camsub{color:var(--muted);font-size:15px;line-height:1.45;margin:6px 0 0}
+.th3{display:flex;align-items:center;gap:10px}
+.tsh .tn small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:1px}
+.tdiv{height:1px;background:var(--line);margin:16px -12px 14px}
+/* carteirinha de sócio */
+.carte{position:relative;overflow:hidden;margin-top:16px;border-radius:18px;padding:16px 16px 14px;aspect-ratio:1.62;display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,216,74,.28),rgba(255,216,74,0) 55%),linear-gradient(135deg,color-mix(in srgb,var(--cc) 70%,#0a100d) 0%,#0d1411 78%);
+  border:1px solid rgba(255,216,74,.35);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.carte::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);pointer-events:none}
+.ct-brilho{position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));transform:rotate(18deg);animation:ctbrilho 2.6s ease-out .3s 1 both;pointer-events:none}
+@keyframes ctbrilho{from{left:-60%}to{left:130%}}
+@media (prefers-reduced-motion:reduce){.ct-brilho{animation:none;display:none}}
+.ct-top,.ct-mid,.ct-bot{position:relative;display:flex;align-items:center}
+.ct-top{justify-content:space-between}
+.ct-logo{font-family:var(--fd);font-weight:900;font-size:20px;letter-spacing:.06em}
+.ct-logo b{color:var(--acc);font-weight:900}
+.ct-tipo{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:4px 10px 4px 8px}
+.ct-tipo .camico{width:12px;height:12px}
+.ct-mid{gap:12px}
+.ct-mid .ava{width:64px;height:64px}
+.ct-mid .ava.lg .mono{font-size:24px}
+.ct-mid .ava-b{transform:scale(.78);transform-origin:100% 100%}
+.ct-mid .ava img,.ct-mid .ava > .mono{box-shadow:0 0 0 2px rgba(255,216,74,.75),0 6px 16px rgba(0,0,0,.45)}
+.ct-nome{min-width:0;display:flex;flex-direction:column}
+.ct-nome b{font-size:19px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-nome span{font-size:13px;color:rgba(255,255,255,.7)}
+.ct-bot{gap:16px;align-items:flex-end}
+.ct-bot>div{display:flex;flex-direction:column;min-width:0}
+.ct-bot small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ct-bot b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-esc{margin-left:auto;display:flex;gap:6px;align-self:flex-end}
+/* cadastro: nenhum time / nenhuma seleção */
+.nopick{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:11px 14px;border-radius:14px;border:1px dashed var(--line2);background:none;color:var(--ink);text-align:left}
+.nopick i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
+.nopick span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.nopick b{font-size:15px}
+.nopick small{font-size:13px;color:var(--muted)}
+.nopick.on{border-style:solid;border-color:var(--sel);background:rgba(238,242,238,.06)}
+.nopick.on i{border-color:var(--sel);background:var(--sel)}
+.nopick.on i::after{content:"";width:9px;height:5px;border:2.4px solid var(--sel-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.nopick+.teams-grid{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1009,7 +1052,8 @@ const KEY = "resenha-proto-v2"; /* chave antiga mantida para não perder o que j
 let state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]};
 function load(){
   try{ const s = localStorage.getItem(KEY); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){}
-  if(state.user && !TEAMS[state.user.team]) state.user = null;
+  /* sem time ("nenhum") ou com um time que saiu da base: o perfil continua, só sem time */
+  if(state.user && (typeof state.user.team !== "string" || (state.user.team && !TEAMS[state.user.team]))) state.user.team = "";
   if(state.user && "email" in state.user){ delete state.user.email; save(); }
   if(!Array.isArray(state.lists)) state.lists = [];
   if(!Array.isArray(state.favs) || state.favs.length !== 4) state.favs = [null,null,null,null];
@@ -1421,8 +1465,8 @@ function back(){ stack.pop(); const y = ys.pop() || 0; render(); window.scrollTo
 function rerender(){ const s = window.scrollY; render(); window.scrollTo(0, s); }
 let RN = 0;
 function greet(){
-  if(!(state.user && TEAMS[state.user.team])) return;
-  $("#greeting").textContent = `@${state.user.name} · ${TEAMS[state.user.team].n}${state.user.sel && TEAMS[state.user.sel] ? " · " + TEAMS[state.user.sel].n : ""}`;
+  if(!state.user) return;
+  $("#greeting").textContent = [`@${state.user.name}`].concat([state.user.team, state.user.sel].filter(t => t && TEAMS[t]).map(t => TEAMS[t].n)).join(" · ");
   const me = $("#hdrMe"); if(!me) return;
   const k = [state.user.team, state.user.nome, state.user.name, (state.user.foto || "").length].join("|");
   if(me.dataset.k !== k){ me.dataset.k = k; me.innerHTML = avatar(state.user); me.hidden = false; }
@@ -1477,7 +1521,17 @@ function nascErro(nasc){
 }
 /* perfil completo: seleção, torcedor desde, estádio do coração e bio */
 const PERFIL_ITENS = [["sel", "seleção"], ["desde", "torcedor desde"], ["estadio", "estádio do coração"], ["bio", "bio"]];
-const faltaPerfil = u => PERFIL_ITENS.filter(([k]) => !(u[k] && String(u[k]).trim())).map(([, n]) => n);
+const faltaPerfil = u => {
+  const F = [];
+  if(!u.team && !u.semTime) F.push("time");
+  PERFIL_ITENS.forEach(([k, n]) => {
+    if(u[k] && String(u[k]).trim()) return;
+    if(k === "sel" && u.semSel) return;
+    if(k === "desde" && !u.team && !u.sel) return;   /* sem time e sem seleção, "torcedor desde" não se aplica */
+    F.push(n);
+  });
+  return F;
+};
 const lugarDe = u => {
   const uf = u.uf === "EX" ? "fora do Brasil" : u.uf || "";
   return [u.cidadePub && u.cidade ? u.cidade : "", uf].filter(Boolean).join(" · ");
@@ -1579,7 +1633,7 @@ function openFotos(id, i){
 
 /* cores da capa do perfil */
 function capaCores(u){
-  const T = TEAMS[u.team] || {c1:"#2d5641", c2:"#163023"}, S = TEAMS[u.sel] || T;
+  const T = TEAMS[u.team] || TEAMS[u.sel] || {c1:"#2d5641", c2:"#163023"}, S = TEAMS[u.sel] || T;
   const k = u.capa || "time";
   if(k === "selecao") return [S.c1, S.c2];
   if(k === "gramado") return ["#2f8f4e", "#0b2a17"];
@@ -1589,10 +1643,10 @@ function capaCores(u){
   return [T.c1, T.c2];
 }
 function avatar(u, size){
-  const T = TEAMS[u.team] || {c1:"#2d5641", c2:"#fff"};
+  const T = TEAMS[u.team] || TEAMS[u.sel] || {c1:"#2d5641", c2:"#fff"}, mb = TEAMS[u.team] ? u.team : TEAMS[u.sel] ? u.sel : "";
   const ini = (u.nome || u.name || "?").trim().split(/[\s.]+/).slice(0, 2).map(x => x[0] || "").join("").toUpperCase();
   const ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
-  return `<span class="ava ${size || ""}">${u.foto ? `<img src="${u.foto}" alt="">` : `<span class="mono" style="background:${T.c1};color:${ink}">${esc(ini)}</span>`}<span class="ava-b">${badge(u.team, "xs")}</span></span>`;
+  return `<span class="ava ${size || ""}">${u.foto ? `<img src="${u.foto}" alt="">` : `<span class="mono" style="background:${T.c1};color:${ink}">${esc(ini)}</span>`}${mb ? `<span class="ava-b">${badge(mb, "xs")}</span>` : ""}</span>`;
 }
 /* grade de times ou seleções para escolher */
 function pickGrid(kind, q, cur){
@@ -1624,14 +1678,16 @@ function onbSection(key, d, edit){
     </div>`;
   if(key === "time") return `<div class="osec" data-sec="time">
       <div class="field"><label for="oTq">Time do coração</label><input type="search" id="oTq" placeholder="Buscar entre ${Object.keys(TEAMS).filter(t => !TEAMS[t].k).length} clubes" autocomplete="off"></div>
+      <button type="button" class="nopick${d.semTime ? " on" : ""}" id="oTnone" aria-pressed="${!!d.semTime}"><i aria-hidden="true"></i><span><b>Não torço para nenhum time</b><small>Dá para escolher depois, no perfil.</small></span></button>
       <div class="teams-grid" id="oTg"></div>
       ${edit ? `<div class="grid2">
         <div class="field"><label for="oDesde">Torcedor desde</label><select id="oDesde"><option value="">—</option><option value="nasci" ${d.desde === "nasci" ? "selected" : ""}>Desde que nasci</option>${YEARS().map(y => `<option ${String(d.desde) === String(y) ? "selected" : ""}>${y}</option>`).join("")}</select></div>
-        <div class="field"><span class="lab">Sócio-torcedor?</span><div class="seg" id="oSocio"><button data-v="1" class="${d.socio ? "on" : ""}">Sim</button><button data-v="0" class="${d.socio ? "" : "on"}">Não</button></div></div>
+        <div class="field" id="oSocioW" style="display:${d.team ? "" : "none"}"><span class="lab">Sócio-torcedor?</span><div class="seg" id="oSocio"><button data-v="1" class="${d.socio ? "on" : ""}">Sim</button><button data-v="0" class="${d.socio ? "" : "on"}">Não</button></div></div>
       </div>` : ""}
     </div>`;
   if(key === "sel") return `<div class="osec" data-sec="sel">
       <div class="field"><label for="oSq">Sua seleção</label><input type="search" id="oSq" placeholder="Buscar seleção" autocomplete="off"></div>
+      <button type="button" class="nopick${d.semSel ? " on" : ""}" id="oSnone" aria-pressed="${!!d.semSel}"><i aria-hidden="true"></i><span><b>Não torço para nenhuma seleção</b><small>Dá para escolher depois, no perfil.</small></span></button>
       <div class="teams-grid" id="oSg"></div><div class="fhelp" style="margin-top:-12px">Toque de novo para desmarcar.</div>
       <div class="field"><label for="oIdolo">Seu ídolo no futebol <span class="opt">(opcional)</span></label><input type="text" id="oIdolo" maxlength="40" placeholder="ex.: Zico, Marta, Messi" value="${esc(d.idolo || "")}"></div>
     </div>`;
@@ -1674,7 +1730,7 @@ function renderOnb(edit, foco){
       nascMsg(e);
       if(e){ toast(e); $("#oNasc").focus(); return false; }
     }
-    if((k === "time" || k === "tudo") && !d.team){ toast("Escolha seu time"); return false; }
+    if((k === "time" || k === "tudo") && !d.team && !d.semTime){ toast("Escolha seu time ou marque que não torce para nenhum"); return false; }
     return true;
   };
   const finish = () => {
@@ -1710,11 +1766,23 @@ function renderOnb(edit, foco){
           const off = kind === "sel" && d[key] === b.dataset.pick;
           d[key] = off ? "" : b.dataset.pick;
           g.querySelectorAll("[data-pick]").forEach(x => { const on = !off && x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+          /* escolher um time (ou seleção) desmarca o "nenhum" */
+          if(!off) nenhum(kind, false);
         });
       };
       $("#" + qid).oninput = fill; fill();
     };
+    /* "nenhum time" / "nenhuma seleção": liga e desliga; ligado, tira a escolha da grade */
+    const nenhum = (kind, on) => {
+      const flag = kind === "sel" ? "semSel" : "semTime", key = kind === "sel" ? "sel" : "team", nb = $(kind === "sel" ? "#oSnone" : "#oTnone"), gr = $(kind === "sel" ? "#oSg" : "#oTg");
+      d[flag] = on;
+      if(on){ d[key] = ""; if(gr) gr.querySelectorAll("[data-pick]").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", false); }); }
+      if(nb){ nb.classList.toggle("on", on); nb.setAttribute("aria-pressed", on); }
+      const sw = $("#oSocioW"); if(sw && kind !== "sel") sw.style.display = d.team ? "" : "none";
+    };
     grid("oTg", "oTq", "time", "team"); grid("oSg", "oSq", "sel", "sel");
+    const tn = $("#oTnone"); if(tn) tn.onclick = () => nenhum("time", !d.semTime);
+    const sn = $("#oSnone"); if(sn) sn.onclick = () => nenhum("sel", !d.semSel);
     $$("#oSocio button").forEach(b => b.onclick = () => { d.socio = b.dataset.v === "1"; $$("#oSocio button").forEach(x => x.classList.toggle("on", x === b)); });
     $$("#oOnde button").forEach(b => b.onclick = () => { d.assiste = b.dataset.o; $$("#oOnde button").forEach(x => x.classList.toggle("on", x === b)); });
     $$("#oCapa button").forEach(b => b.onclick = () => { readAll(); d.capa = b.dataset.k; $$("#oCapa button").forEach(x => x.classList.toggle("on", x === b)); $("#oCorW").style.display = d.capa === "cor" ? "" : "none"; $("#oCapaW").style.display = d.capa === "foto" ? "" : "none"; if(d.capa === "foto" && !okImg(d.capaFoto)) $("#oCapaF").click(); });
@@ -1762,6 +1830,11 @@ function renderOnb(edit, foco){
       if(edit) ["foto", "capaFoto"].forEach(k => { if(!(k in d)) delete state.user[k]; });
       delete state.user.email;
       if(!state.user.sel || (SEL_READY && !TEAMS[state.user.sel])) delete state.user.sel;
+      /* "nenhum": só fica marcado se não houver escolha; sem time, não há sócio-torcedor */
+      if(state.user.team && TEAMS[state.user.team]) state.user.semTime = false; else state.user.team = "";
+      if(state.user.sel) state.user.semSel = false;
+      ["semTime", "semSel"].forEach(k => { if(!state.user[k]) delete state.user[k]; });
+      if(!state.user.team) delete state.user.socio;
       if(state.user.capa === "foto" && !okImg(state.user.capaFoto)) state.user.capa = "time";
       if(!saveOk() && state.user.capaFoto){ delete state.user.capaFoto; if(state.user.capa === "foto") state.user.capa = "time"; save(); toast("A foto da capa não coube no aparelho. Tente outra imagem."); }
       const idade = idadeDe(state.user.nasc);
@@ -1906,7 +1979,7 @@ function openTeamPicker(title, cur, onPick, opts){
       let top;
       if(cnt) top = pool.sort((a, b) => score(b) - score(a)).slice(0, 40);
       else top = POP.filter(t => TEAMS[t]).concat(pool.filter(t => !POP.includes(t)).sort((a, b) => score(b) - score(a))).slice(0, 40);
-      if(!cnt || cnt.has(my)) html += `<div class="group">Seu time</div>` + row(my);
+      if(my && TEAMS[my] && (!cnt || cnt.has(my))) html += `<div class="group">Seu time</div>` + row(my);
       html += `<div class="group">${cnt ? "Mais enfrentados" : "Mais jogos na base"}</div>` + top.filter(t => t !== my).map(row).join("");
     }
     $("#tpList").innerHTML = html;
@@ -1923,10 +1996,14 @@ function selSection(){
   const sj = (BYTEAM.get(sel) || []).filter(m => m.date && m.date <= today && played(m)).slice(0, 10);
   return sj.length ? `<h2>Sua seleção <button class="lnk" data-team="${sel}">Todos ${doT(sel)} ${esc(TN(sel))}</button></h2><div class="hs">${sj.map(m => miniCard(m)).join("")}</div>` : "";
 }
+/* jogo mais recente da base nas competições principais (para quem não escolheu time) */
+const ultimoJogo = () => MATCHES.filter(m => m.date && m.date <= today && played(m) && ["bra1","lib","cdb","sul","wc","ca","euro","cwc"].includes(m.c))
+  .sort((a, b) => b.date.localeCompare(a.date) || (b.hora || "").localeCompare(a.hora || ""))[0] || null;
 function viewInicio(){
-  const my = state.user.team, T = TEAMS[my];
-  const meus = (BYTEAM.get(my) || []).filter(m => m.date && m.date <= today && played(m));
-  const mine = meus[0];
+  const sel0 = state.user.sel && TEAMS[state.user.sel] && SEL_READY ? state.user.sel : "";
+  const my = TEAMS[state.user.team] ? state.user.team : sel0, T = TEAMS[my];
+  const meus = my ? (BYTEAM.get(my) || []).filter(m => m.date && m.date <= today && played(m)) : [];
+  const mine = meus[0] || (my ? null : ultimoJogo());
   const hr = new Date().getHours();
   const oi = hr >= 5 && hr < 12 ? "Bom dia" : hr >= 12 && hr < 18 ? "Boa tarde" : "Boa noite";
   let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(firstName())}.</div></div>`;
@@ -1937,19 +2014,19 @@ function viewInicio(){
       <button class="match" data-open="${mine.id}" style="width:100%;background:none;border:0;padding:0;color:inherit"><div class="team">${badge(mine.h, "lg")}${esc(TEAMS[mine.h].n)}</div>${placar(mine)}<div class="team">${badge(mine.a, "lg")}${esc(TEAMS[mine.a].n)}</div></button>
       ${mine.pen ? `<div class="hint" style="margin-top:0">${penTxt(mine)}</div>` : ""}
       ${quickRow(lg)}
-      <div class="hint">${lg ? "Está no seu diário. Toque numa nota para mudar e completar o registro." : `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.`}</div>
+      <div class="hint">${lg ? "Está no seu diário. Toque numa nota para mudar e completar o registro." : my ? `Último jogo ${doT(my)} ${esc(T.n)}. Dê sua nota e ele vai para o diário.` : "Jogo mais recente da base. Dê sua nota e ele vai para o diário."}</div>
     </div>`;
     const pend = meus.slice(1).filter(m => !state.logs[m.id]).slice(0, 10);
-    if(pend.length) html += `<h2>Para registrar <button class="lnk" data-team="${my}">Todos ${doT(my)} ${esc(T.n)}</button></h2><div class="hs">${pend.map(m => miniCard(m)).join("")}</div>`;
-  } else {
+    if(my && pend.length) html += `<h2>Para registrar <button class="lnk" data-team="${my}">Todos ${doT(my)} ${esc(T.n)}</button></h2><div class="hs">${pend.map(m => miniCard(m)).join("")}</div>`;
+  } else if(my){
     html += `<div class="card empty">Ainda não temos jogos ${doT(my)} ${esc(T.n)} na base.</div>`;
   }
   /* próximos jogos (sem placar ainda): primeiro os dos seus times */
   const prox = MATCHES.filter(m => isFut(m) && m.date && m.date >= today).sort((a, b) => (isMine(b) - isMine(a)) || a.k.localeCompare(b.k) || (a.hora || "").localeCompare(b.hora || "")).slice(0, 8);
   if(prox.length) html += `<h2>Em breve <small>ainda sem placar</small></h2><div class="hs">${prox.map(m => miniCard(m)).join("")}</div>`;
   /* sua seleção (as seleções chegam depois da primeira tela) */
-  if(state.user.sel) html += `<div id="selSec">${SEL_READY ? selSection() : `<h2>Sua seleção</h2>${loadingSel()}`}</div>`;
-  else html += `<div class="card selask"><div><b>Torce pra alguma seleção?</b><span>Os jogos dela aparecem aqui e no seu diário.</span></div><button class="btn sm" id="askSel">Escolher</button></div>`;
+  if(state.user.sel){ if(my !== state.user.sel) html += `<div id="selSec">${SEL_READY ? selSection() : `<h2>Sua seleção</h2>${loadingSel()}`}</div>`; }
+  else if(!state.user.semSel) html += `<div class="card selask"><div><b>Torce pra alguma seleção?</b><span>Os jogos dela aparecem aqui e no seu diário.</span></div><button class="btn sm" id="askSel">Escolher</button></div>`;
   /* neste dia, em anos anteriores */
   const md = today.slice(5);
   const w = c => { const i = CORDER.indexOf(c); return i < 0 ? 99 : i; };
@@ -1964,7 +2041,8 @@ function viewInicio(){
   const as = $("#askSel"); if(as) as.onclick = () => renderOnb(true, "sel");
   if(state.user.sel && !SEL_READY){
     const box = $("#selSec");
-    ensureSel().then(() => { if(box.isConnected){ box.innerHTML = selSection(); bindCommon(box); } });
+    /* sem time, a seleção vira o destaque: desenha a tela de novo quando as seleções chegarem */
+    ensureSel().then(() => { if(!TEAMS[state.user.team] && tab === "inicio" && !stack.length && $("#view").contains(document.querySelector(".hello"))) rerender(); else if(box && box.isConnected){ box.innerHTML = selSection(); bindCommon(box); } });
   }
   const tf = $("#toFeed"); if(tf) tf.onclick = () => go("feed");
   const qk = $("#quick");
@@ -2778,8 +2856,8 @@ function viewTime(id){
     <div class="chips" id="tSeas"></div><div class="filters"><button class="fbtn" id="tOpp"><span class="lab">Contra:</span><span>Qualquer um</span></button></div><div id="tLista"></div>`;
   $("#view").innerHTML = html;
   bindCommon();
-  const ss = $("#setSel"); if(ss) ss.onclick = () => ask(`Escolher ${T.n} como sua seleção?`, "Escolher", () => { state.user.sel = id; save(); render(); toast("Seleção atualizada"); });
-  const sf = $("#setFav"); if(sf) sf.onclick = () => ask(`Trocar seu time do coração para o ${T.n}?`, "Trocar", () => { state.user.team = id; save(); render(); toast("Time do coração atualizado"); });
+  const ss = $("#setSel"); if(ss) ss.onclick = () => ask(`Escolher ${T.n} como sua seleção?`, "Escolher", () => { state.user.sel = id; delete state.user.semSel; save(); render(); toast("Seleção atualizada"); });
+  const sf = $("#setFav"); if(sf) sf.onclick = () => ask(state.user.team ? `Trocar seu time do coração para o ${T.n}?` : `Escolher o ${T.n} como seu time do coração?`, state.user.team ? "Trocar" : "Escolher", () => { state.user.team = id; delete state.user.semTime; save(); render(); toast("Time do coração atualizado"); });
   const mc = $("#moreCamp"); if(mc) mc.onclick = () => { tAllCamp = true; rerender(); };
   $("#tOpp").onclick = () => {
     const cnt = new Map(); main.forEach(m => { const o = m.h === id ? m.a : m.h; cnt.set(o, (cnt.get(o) || 0) + 1); });
@@ -2871,15 +2949,15 @@ function viewDiario(){
   const u = state.user, [pc1, pc2] = capaCores(u), S = u.sel && TEAMS[u.sel];
   const desde = u.desde === "nasci" ? " desde que nasceu" : u.desde ? ` desde ${u.desde}` : "";
   const lugar = lugarDe(u);
-  let html = `<div class="pcard">${u.capa === "foto" && okImg(u.capaFoto) ? `<div class="pcover foto" style="background-image:url('${u.capaFoto}')"></div>` : `<div class="pcover" style="--pc1:${pc1};--pc2:${pc2}"><div class="pdeco">${badge(u.team, "xl")}</div></div>`}
+  let html = `<div class="pcard">${u.capa === "foto" && okImg(u.capaFoto) ? `<div class="pcover foto" style="background-image:url('${u.capaFoto}')"></div>` : `<div class="pcover" style="--pc1:${pc1};--pc2:${pc2}">${T || S ? `<div class="pdeco">${badge(T ? u.team : u.sel, "xl")}</div>` : ""}</div>`}
     <div class="phead">${avatar(u, "xl")}<button class="btn sm" id="edProf">Editar perfil</button></div>
     <div class="pinfo"><div class="who">${esc(u.nome || u.name)}</div><div class="handle">@${esc(u.name)}${lugar ? ` · ${esc(lugar)}` : ""}</div>
     ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ""}
-    <div class="pchips"><button class="pc" data-team="${u.team}">${badge(u.team, "xs")}<span>${esc(T.n)}${esc(desde)}</span></button>${S ? `<button class="pc" data-team="${u.sel}">${badge(u.sel, "xs")}<span>${esc(S.n)}</span></button>` : ""}${camOn() ? `<button type="button" class="pc cam" id="camChip" aria-label="Golbook Camarote: gerenciar assinatura">${CAM_ICO}<span>Camarote</span></button>` : ""}${u.socio ? `<span class="pc acc">Sócio-torcedor</span>` : ""}${u.idolo ? `<span class="pc">Ídolo: ${esc(u.idolo)}</span>` : ""}${u.estadio ? `<span class="pc">Casa: ${esc(u.estadio)}</span>` : ""}</div></div></div>`;
+    <div class="pchips">${T ? `<button class="pc" data-team="${u.team}">${badge(u.team, "xs")}<span>${esc(T.n)}${esc(desde)}</span></button>` : ""}${S ? `<button class="pc" data-team="${u.sel}">${badge(u.sel, "xs")}<span>${esc(S.n)}</span></button>` : ""}${camOn() ? `<button type="button" class="pc cam" id="camChip" aria-label="Sócio Golbook: ver carteirinha">${CAM_ICO}<span>Sócio Golbook</span></button>` : ""}${u.socio ? `<span class="pc acc">Sócio-torcedor</span>` : ""}${u.idolo ? `<span class="pc">Ídolo: ${esc(u.idolo)}</span>` : ""}${u.estadio ? `<span class="pc">Casa: ${esc(u.estadio)}</span>` : ""}</div></div></div>`;
   const falta = faltaPerfil(u);
   if(falta.length) html += `<button class="card complete" id="completa"><span><b>Complete seu perfil</b><span>Falta: ${esc(falta.join(", "))}.</span></span><i aria-hidden="true">›</i></button>`;
   html += `<div class="nums n5"><div><b>${s.n}</b><span>${s.n === 1 ? "jogo" : "jogos"}</span></div><div><b>${s.vezes}</b><span>${s.vezes === 1 ? "vez assistida" : "vezes assistidas"}</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
-  if(s.pe !== null) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio, ao vivo.</p>`;
+  if(s.pe !== null && T) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio, ao vivo.</p>`;
   html += camHTML();
   const cq = conquistas(s), got = cq.filter(x => x.ok).length;
   html += `<h2>Conquistas <small>${got} de ${cq.length}</small></h2>` + TIERS.map(([t, nome, dif]) => {
@@ -2908,7 +2986,7 @@ function viewDiario(){
       return h + `<div style="margin-bottom:12px">${entryCard(l, true, v)}</div>`;
     }).join("");
   }
-  if(camOn()) html += `<button type="button" class="camger" id="camGer">${CAM_ICO}<span><b>Golbook Camarote</b> · plano ${CAM_PLANOS[state.assin.plano].n.toLowerCase()}</span><i>Gerenciar</i></button>`;
+  if(camOn()) html += `<button type="button" class="camger" id="camGer">${CAM_ICO}<span><b>Sócio Golbook</b> · plano ${CAM_PLANOS[state.assin.plano].n.toLowerCase()}</span><i>Carteirinha</i></button>`;
   html += `<div style="margin-top:22px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
   $("#view").innerHTML = html;
   bindCommon();
@@ -2919,7 +2997,7 @@ function viewDiario(){
     $$("#mvT button").forEach(b => b.onclick = () => { mvTab = b.dataset.mv; $$("#mvT button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); drawMV(MVD); });
   }
   fillJogadores();
-  const cp = $("#completa"); if(cp) cp.onclick = () => renderOnb(true, faltaPerfil(state.user)[0] === "seleção" ? "sel" : null);
+  const cp = $("#completa"); if(cp) cp.onclick = () => renderOnb(true, ({"time":"time", "seleção":"sel"})[faltaPerfil(state.user)[0]] || null);
   $$("[data-fav]").forEach(b => b.onclick = () => openFavPicker(+b.dataset.fav));
   $("#reset").onclick = () => ask("Apagar tudo o que você registrou neste protótipo?", "Apagar tudo", () => { idbReq("readwrite", st => st.clear()).catch(() => {}); FOTO.cache.clear(); state = {user:null, logs:{}, liked:{}, lists:[], favs:[null,null,null,null]}; save(); closeSheet(); renderOnb(); });
 }
@@ -3092,9 +3170,9 @@ function conquistas(s){
     C("o", "100", "Centenário", "100 jogos no diário", s.n, 100),
     C("o", "300", "Enciclopédia", "300 jogos no diário", s.n, 300),
     C("o", "ticket", "Cadeira cativa", "30 vezes ao vivo no estádio", estV, 30),
-    C("o", "cal", "Campanha inteira", "Todos os jogos do seu time num mesmo Brasileirão", camp[0], camp[1], `${camp[0]} de ${camp[1]} na melhor temporada`),
-    Object.assign(C("o", "fire", "Pé-quente de verdade", "15 jogos do seu time no estádio, com 70% de vitórias", myEst.length >= 15 && pct >= 70 ? 1 : 0, 1, myEst.length < 15 ? `${myEst.length} de 15 jogos no estádio` : `${pct}% de vitórias (precisa de 70%)`), {k: Math.min(myEst.length, 15) / 15 * (myEst.length < 15 ? 1 : Math.min(pct / 70, 1)), N: 1}),
-    C("o", "crown", "Volta olímpica", "Registre 3 finais em que seu time foi campeão", tit, 3),
+    C("o", "cal", "Campanha inteira", "Todos os jogos do seu time num mesmo Brasileirão", camp[0], camp[1], my ? `${camp[0]} de ${camp[1]} na melhor temporada` : "Escolha um time no perfil"),
+    Object.assign(C("o", "fire", "Pé-quente de verdade", "15 jogos do seu time no estádio, com 70% de vitórias", myEst.length >= 15 && pct >= 70 ? 1 : 0, 1, !my ? "Escolha um time no perfil" : myEst.length < 15 ? `${myEst.length} de 15 jogos no estádio` : `${pct}% de vitórias (precisa de 70%)`), {k: Math.min(myEst.length, 15) / 15 * (myEst.length < 15 ? 1 : Math.min(pct / 70, 1)), N: 1}),
+    C("o", "crown", "Volta olímpica", "Registre 3 finais em que seu time foi campeão", tit, 3, my ? undefined : "Escolha um time no perfil"),
     C("o", "shield", "Glória eterna", "Registre 5 finais de Libertadores", libF, 5),
     C("o", "globe", "Copa inteira", "30 jogos de uma mesma Copa do Mundo", copa, 30),
     C("o", "clock", "Maratona", "Assista a jogos em 7 dias seguidos", seq, 7),
@@ -3639,12 +3717,43 @@ const TGART = {
   /* demais: taça clássica, em ouro ou prata */
   ouro: () => `${tgBase(true)}${tgFoot("o")}${tgCup("o", true)}`,
   prata: () => `${tgBase(true)}${tgFoot("p")}${tgCup("p", true)}`,
+  /* Copa do Mundo: ouro, duas figuras em espiral segurando o globo, faixas verdes na base */
+  wc: () => `<path d="M28.2 83.5h23.6l2.4 12.5H25.8z" fill="url(#tgG)"/><rect x="27.6" y="86.4" width="24.8" height="2.6" fill="#1d6a43"/><rect x="26.9" y="91" width="26.2" height="2.6" fill="#1d6a43"/><rect x="24" y="95.6" width="32" height="2.2" rx="1" fill="#070b09"/>
+    <path d="M30.4 83.5c-1.4-10 1.6-19 6.4-27.4 1.8-3.2 2.2-6.4 1.8-9.6h2.8c-.4 3.2 0 6.4 1.8 9.6 4.8 8.4 7.8 17.4 6.4 27.4z" fill="url(#tgG)"/>
+    <path d="M33 78c3.4-9 9.6-15 10.2-27M47 78c-2.6-7.4-7.6-12.4-9.8-20.6" fill="none" stroke="#6b4a10" stroke-opacity=".55" stroke-width="1.3"/>
+    <path d="M37.4 50c-4.6-1.8-8-6-8.6-11M42.6 50c4.6-1.8 8-6 8.6-11" fill="none" stroke="url(#tgG)" stroke-width="3.4" stroke-linecap="round"/>${tgShine("M34 76c-.8-8 1.2-15 4.4-21")}
+    <circle cx="40" cy="29" r="13.5" fill="url(#tgBG)"/><ellipse cx="40" cy="29" rx="6" ry="13.5" fill="none" stroke="#6b4a10" stroke-opacity=".5" stroke-width=".9"/><path d="M27 25.5h26M27.2 33h25.6M40 15.5v27" stroke="#6b4a10" stroke-opacity=".45" stroke-width=".9"/><path d="M33 22c2-3 4.6-4.4 7.6-4.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>`,
+  /* Copa América: prata, alças, tampa e base de madeira */
+  ca: () => `<path d="M23 78h34l3.6 18H19.4z" fill="url(#tgW)"/><path d="M23 78h34" stroke="#a0704a" stroke-width=".8"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${24.6 + i * 5.3}" y="82.4" width="4" height="3.2" rx=".5" fill="url(#tgG)" opacity=".85"/><rect x="${23.8 + i * 5.6}" y="88.6" width="4.2" height="3.2" rx=".5" fill="url(#tgG)" opacity=".85"/>`).join("")}<rect x="18" y="95.6" width="44" height="2.4" rx="1.2" fill="#0a0705"/>
+    <path d="M30 78c0-3.6 4.5-5.6 10-5.6s10 2 10 5.6z" fill="url(#tgS)"/><path d="M37.6 72.6 38.4 63h3.2l.8 9.6z" fill="url(#tgS)"/>
+    <path d="M21.5 33C9 33 9.5 53 27 56" fill="none" stroke="url(#tgS)" stroke-width="3.4" stroke-linecap="round"/><path d="M58.5 33C71 33 70.5 53 53 56" fill="none" stroke="url(#tgS)" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M20.5 30h39c0 19-8 31-19.5 33.4C28.5 61 20.5 49 20.5 30z" fill="url(#tgS)"/><ellipse cx="40" cy="30" rx="19.5" ry="3.2" fill="url(#tgSr)"/>${tgShine("M26 35c.4 11 3.6 18.6 8.6 22.6")}
+    <path d="M23.5 30c1.6-8 8.2-12 16.5-12s14.9 4 16.5 12z" fill="url(#tgS)"/><path d="M38.6 18.4 39 13h2l.4 5.4z" fill="url(#tgS)"/><circle cx="40" cy="11.4" r="2.8" fill="url(#tgBS)"/>`,
+  /* Eurocopa: prata, alta e fina, alças pequenas perto da boca */
+  euro: () => `${tgBase(true)}<path d="M30.5 86c0-3.8 4.3-5.8 9.5-5.8s9.5 2 9.5 5.8z" fill="url(#tgS)"/>
+    <path d="M30.4 26.5c-4.6.2-5.2 8.6-.6 10.4M49.6 26.5c4.6.2 5.2 8.6.6 10.4" fill="none" stroke="url(#tgS)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M34.6 80.5C33.4 64 29.6 42 29.6 22.5h20.8c0 19.5-3.8 41.5-5 58z" fill="url(#tgS)"/><ellipse cx="40" cy="22.5" rx="10.4" ry="2.2" fill="url(#tgSr)"/><ellipse cx="40" cy="22.5" rx="8.4" ry="1.3" fill="#4a5259" opacity=".55"/>
+    <path d="M33.4 27c.2 16 2.4 34 3.8 49" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><path d="M31 44h18" stroke="#4a5259" stroke-opacity=".35" stroke-width=".8"/>`,
   /* estaduais: taça clássica com tampa */
   est: () => `${tgBase(true)}${tgFoot("p")}${tgCup("p", true, `<path d="M22.5 26c1.6-8.4 8.6-12.6 17.5-12.6s15.9 4.2 17.5 12.6z" fill="url(#tgS)"/><path d="M27 24c2-5 6.6-7.6 11-8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/><path d="M38.4 13.6 39 8.6h2l.6 5z" fill="url(#tgS)"/><circle cx="40" cy="7" r="2.6" fill="url(#tgBS)"/>`)}`
 };
 /* ordem na estante: mundiais, continentais, nacionais, regionais, estadual */
 const UFN = {sp:"Paulistão", rj:"Carioca", mg:"Mineiro", rs:"Gaúcho", pr:"Paranaense", sc:"Catarinense", ba:"Baiano", pe:"Pernambucano", ce:"Cearense", go:"Goiano", pa:"Paraense", am:"Amazonense", ma:"Maranhense", pi:"Piauiense", rn:"Potiguar", pb:"Paraibano", al:"Alagoano", se:"Sergipano", es:"Capixaba", df:"Brasiliense", mt:"Mato-Grossense", ms:"Sul-Mato-Grossense", to:"Tocantinense", ro:"Rondoniense", rr:"Roraimense", ap:"Amapaense", ac:"Acreano"};
 const TACAC = [
+  /* seleções */
+  ["wc", "Copa do Mundo", "Copa do Mundo da FIFA", "wc"],
+  ["conf", "Confederações", "Copa das Confederações", "ouro"],
+  ["fin", "Finalíssima", "Finalíssima (Conmebol–UEFA)", "prata"],
+  ["ca", "Copa América", "Copa América", "ca"],
+  ["euro", "Eurocopa", "Eurocopa", "euro"],
+  ["can", "Copa Africana", "Copa Africana de Nações", "ouro"],
+  ["asi", "Copa da Ásia", "Copa da Ásia", "prata"],
+  ["ouro", "Copa Ouro", "Copa Ouro da Concacaf", "ouro"],
+  ["unl", "Liga das Nações", "Liga das Nações da UEFA", "rec"],
+  ["cnl", "Liga das Nações", "Liga das Nações da Concacaf", "prata"],
+  ["ofc", "Copa da Oceania", "Copa das Nações da Oceania", "prata"],
+  ["arab", "Copa Árabe", "Copa Árabe", "ouro"],
+  /* clubes */
   ["cwc", "Mundial de Clubes", "Copa do Mundo de Clubes da FIFA", "cwc"],
   ["itc", "Intercontinental", "Copa Intercontinental", "itc"],
   ["lib", "Libertadores", "Copa Libertadores da América", "lib"],
@@ -3670,26 +3779,51 @@ function tacaSVG(c, cls){
   return `<svg class="taca${cls ? " " + cls : ""}" viewBox="0 0 80 100" role="img" aria-label="Taça: ${esc(x[2])}"><ellipse cx="40" cy="97.6" rx="24" ry="2.2" fill="#000" opacity=".45"/>${TGART[x[3]]()}</svg>`;
 }
 
-/* ---------- Golbook Camarote (assinatura) ----------
-   No protótipo não há pagamento: "Assinar grátis" só liga a assinatura neste aparelho (state.assin = {plano, desde}).
+/* ---------- Sócio Golbook (assinatura) ----------
+   No protótipo não há pagamento: "Virar sócio grátis" só liga a assinatura neste aparelho (state.assin = {plano, desde}).
    Cancelar tira a sala de troféus e a galeria do perfil, mas não apaga nada: os momentos (state.momentos) e as fotos ficam guardados. */
 const CAM_PLANOS = {
   anual:{n:"Anual", p:"R$ 65,99", per:"/ano", meses:12, eq:"R$ 5,50 por mês, pago uma vez por ano", off:"Economize 30%"},
   mensal:{n:"Mensal", p:"R$ 7,90", per:"/mês", meses:1, eq:"Cancele quando quiser"}
 };
 const camOn = () => !!(state.assin && CAM_PLANOS[state.assin.plano]);
-const CAM_ICO = `<svg class="camico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2l4.6 3.9L12 5.2l3.9 6.9 4.6-3.9-1.8 10.3H5.3z"/></svg>`;
+const CAM_ICO = `<svg class="camico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.2l-5.3 2.9 1.1-5.9-4.4-4.1 6-.8z"/></svg>`;
 const ICO_TACA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.6 3M17 6h3a3 3 0 0 1-3.6 3M12 13v4M8.5 20h7M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FOTO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="1.8" fill="currentColor"/><path d="M4.5 17.5l5-4.5 3.5 3 2.5-2 4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const ICO_CART = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 16.2c.8-1.6 2-2.3 3.3-2.3s2.5.7 3.3 2.3M14 10h4.5M14 13.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const dataBR = ts => { const d = new Date(ts); return `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`; };
+const mesAnoTs = ts => { const d = new Date(ts); return `${MES[d.getMonth()]} ${d.getFullYear()}`; };
 const maisMeses = (ts, n) => { const d = new Date(ts), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return d.getTime(); };
 /* ano em que a pessoa começou a torcer: o informado no cadastro, ou o do nascimento */
 function torceDesde(u){
   const y = parseInt(u.desde === "nasci" ? String(u.nasc || "").slice(0, 4) : u.desde, 10);
   return y >= 1900 && y <= new Date().getFullYear() ? y : null;
 }
+/* time e seleção da pessoa que existem no app (qualquer um dos dois pode faltar) */
+const meusTimes = () => { const u = state.user || {}; return [u.team, u.sel].filter((id, i, a) => id && TEAMS[id] && a.indexOf(id) === i); };
+/* "do Criciúma e do Brasil", "do Brasil", "" */
+const dosMeus = () => { const L = meusTimes(); return L.map(id => `${doT(id)} ${TEAMS[id].n}`).join(" e "); };
 
-/* ---------- títulos (dados/tacas.json: {t: {time: {competição: [anos]}}}) ---------- */
+/* ---------- carteirinha de sócio ---------- */
+function numSocio(){
+  const s = `${(state.user || {}).name || ""}|${(state.assin || {}).desde || 0}`;
+  let h = 7; for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const n = String(100000 + h % 900000);
+  return n.slice(0, 3) + "." + n.slice(3);
+}
+function carteira(){
+  const u = state.user, a = state.assin || {plano:"anual", desde: Date.now()}, T = TEAMS[u.team], S = TEAMS[u.sel];
+  const cor = T || S, c1 = cor ? teamTint(cor) : "#2d5641";
+  return `<div class="carte" style="--cc:${c1}" role="img" aria-label="Carteirinha de Sócio Golbook de ${esc(u.nome || u.name)}, número ${numSocio()}">
+    <div class="ct-brilho" aria-hidden="true"></div>
+    <div class="ct-top"><span class="ct-logo">GOL<b>BOOK</b></span><span class="ct-tipo">${CAM_ICO}Sócio</span></div>
+    <div class="ct-mid">${avatar(u, "lg")}<div class="ct-nome"><b>${esc(u.nome || u.name)}</b><span>@${esc(u.name)}</span></div></div>
+    <div class="ct-bot"><div><small>Nº de sócio</small><b>${numSocio()}</b></div><div><small>Desde</small><b>${mesAnoTs(a.desde || Date.now())}</b></div><div><small>Plano</small><b>${CAM_PLANOS[a.plano] ? CAM_PLANOS[a.plano].n : "Anual"}</b></div>
+      <span class="ct-esc">${meusTimes().map(id => badge(id, "sm")).join("")}</span></div>
+  </div>`;
+}
+
+/* ---------- títulos (dados/tacas.json: {t: {time ou seleção: {competição: [anos]}}}) ---------- */
 let TACAS = null, TACP = null;
 const getTacas = () => TACP || (TACP = getJSON("dados/tacas.json").then(o => (TACAS = (o && o.t) || {})).catch(e => { TACP = null; throw e; }));
 const clubeBR = id => (BYTEAM.get(id) || []).some(m => m.c === "bra1" || m.c === "bra2" || m.c === "cdb" || m.c === "pau" || m.c === "car" || m.c === "cat");
@@ -3699,98 +3833,118 @@ function tacasDe(id, desde){
     .filter(x => x[1].length).sort((a, b) => TACAI.get(a[0]) - TACAI.get(b[0]));
 }
 const somaT = L => L.reduce((n, x) => n + x[1].length, 0);
-const tTile = (c, ys) => `<button type="button" class="tt" data-tc="${c}">${tacaSVG(c)}<b>${esc(TACAC[TACAI.get(c)][1])}</b><span>${ys.length === 1 ? ys[0] : plural(ys.length, "título", "títulos")}</span></button>`;
+const tTile = (id, c, ys) => `<button type="button" class="tt" data-tt="${id}" data-tc="${c}">${tacaSVG(c)}<b>${esc(TACAC[TACAI.get(c)][1])}</b><span>${ys.length === 1 ? ys[0] : plural(ys.length, "título", "títulos")}</span></button>`;
 const TFONTE = `Títulos oficiais, segundo a Wikipédia e a RSSSF; os de 2020 a 2026 foram conferidos com os jogos do Golbook. Os desenhos são inspirados nas taças reais.`;
 
-/* bloco do perfil: chamada para quem não assina, ou a sala de troféus e os momentos */
+/* bloco do perfil: chamada para quem não é sócio, ou a sala de troféus e os momentos */
 function camHTML(){
-  const u = state.user, T = TEAMS[u.team];
-  if(!camOn()) return `<button type="button" class="card camtz" id="camTz"><span class="camtz-a">${tacaSVG("bra1")}${tacaSVG("lib")}${tacaSVG("cdb")}</span>
-    <span class="camtz-t"><small>${CAM_ICO}Golbook Camarote</small><b>As taças ${doT(u.team)} ${esc(T.n)} e seus momentos no perfil</b><span>A partir de R$ 5,50 por mês</span></span><i aria-hidden="true">›</i></button>`;
+  const u = state.user, dos = dosMeus();
+  if(!camOn()) return `<button type="button" class="card camtz" id="camTz"><span class="camtz-a">${tacaSVG(u.team || !u.sel ? "bra1" : "ca")}${tacaSVG(u.team || !u.sel ? "lib" : "wc")}${tacaSVG(u.team || !u.sel ? "cdb" : "conf")}</span>
+    <span class="camtz-t"><small>${CAM_ICO}Seja Sócio Golbook</small><b>${dos ? `As taças ${esc(dos)} no seu perfil` : "Sua sala de troféus e seus momentos no perfil"}</b><span>A partir de R$ 5,50 por mês</span></span><i aria-hidden="true">›</i></button>`;
   const n = momentos().length;
-  return `<h2 id="camS">Sala de troféus <small>${CAM_ICO}Camarote</small></h2><div class="card tsala" id="tSala"><div class="selwait"><span class="spin" aria-hidden="true"></span>Buscando as taças…</div></div>
+  return `<h2 id="camS">Sala de troféus <small>${CAM_ICO}Sócio</small></h2><div class="card tsala" id="tSala"><div class="selwait"><span class="spin" aria-hidden="true"></span>Buscando as taças…</div></div>
     <h2>Momentos históricos <small>${n} de ${MOM_MAX}</small></h2>${momHTML()}<input type="file" id="momF" accept="image/*" hidden>`;
 }
-function salaHTML(){
-  const u = state.user, T = TEAMS[u.team], desde = torceDesde(u);
-  if(!TACAS || !TACAS[u.team]) return `<div class="tsh">${badge(u.team, "sm")}<span class="tn"><b>${esc(T.n)}</b><span>${clubeBR(u.team) ? "Ainda sem títulos na nossa lista" : "Clube de fora do Brasil"}</span></span></div>
-    <p class="tvazio">${clubeBR(u.team) ? `Quando o ${esc(T.n)} levantar uma taça, ela aparece nesta estante.` : `Por enquanto, a sala de troféus mostra os títulos dos clubes brasileiros e as copas sul-americanas e mundiais.`}</p>`;
-  const L = tacasDe(u.team, desde), tot = somaT(L), all = somaT(tacasDe(u.team, null));
-  const head = `<div class="tsh">${badge(u.team, "sm")}<span class="tn"><b>${esc(T.n)}</b><span>${desde ? (u.desde === "nasci" ? `desde que você nasceu, em ${desde}` : `desde ${desde}, quando você começou a torcer`) : "em toda a história"}${clubeBR(u.team) ? "" : " · copas sul-americanas e mundiais"}</span></span><span class="tq">${tot}<small>${tot === 1 ? "título" : "títulos"}</small></span></div>`;
-  if(!L.length) return head + `<p class="tvazio">Nenhum título desde ${desde} por enquanto. Quando vier, a taça aparece nesta estante.</p>${all ? `<button type="button" class="btn sm ghost block" id="tAll" data-m="tudo">Ver toda a história · ${plural(all, "título", "títulos")}</button>` : ""}`;
+/* uma prateleira por time: o clube e a seleção */
+function prateleira(id){
+  const u = state.user, T = TEAMS[id], nat = !!T.k, desde = torceDesde(u);
+  const quando = desde ? (u.desde === "nasci" ? `desde que você nasceu, em ${desde}` : `desde ${desde}, quando você começou a torcer`) : "em toda a história";
+  const tipo = nat ? "Sua seleção" : "Seu time";
+  if(!TACAS || !TACAS[id]) return `<div class="tsh">${badge(id, "sm")}<span class="tn"><small>${tipo}</small><b>${esc(T.n)}</b><span>${nat || clubeBR(id) ? "Ainda sem títulos na nossa lista" : "Clube de fora do Brasil"}</span></span></div>
+    <p class="tvazio">${nat || clubeBR(id) ? `Quando ${nat ? "a seleção levantar" : `o ${esc(T.n)} levantar`} uma taça, ela aparece nesta estante.` : `Por enquanto, a sala de troféus mostra os títulos dos clubes brasileiros e as copas sul-americanas e mundiais.`}</p>`;
+  const L = tacasDe(id, desde), tot = somaT(L), all = somaT(tacasDe(id, null));
+  const head = `<div class="tsh">${badge(id, "sm")}<span class="tn"><small>${tipo}</small><b>${esc(T.n)}</b><span>${quando}${nat || clubeBR(id) ? "" : " · copas sul-americanas e mundiais"}</span></span><span class="tq">${tot}<small>${tot === 1 ? "título" : "títulos"}</small></span></div>`;
+  if(!L.length) return head + `<p class="tvazio">Nenhum título desde ${desde} por enquanto. Quando vier, a taça aparece nesta estante.</p>${all ? `<button type="button" class="btn sm ghost block" data-sala="${id}" data-m="tudo">Ver toda a história · ${plural(all, "título", "títulos")}</button>` : ""}`;
   const MAX = 6;
-  return head + `<div class="tgrid">${L.slice(0, MAX).map(([c, ys]) => tTile(c, ys)).join("")}</div>
-    <button type="button" class="btn sm ghost block tmais" id="tAll" data-m="${L.length > MAX || !(desde && all > tot) ? "desde" : "tudo"}">${L.length > MAX ? `Ver a sala completa · ${L.length} taças` : desde && all > tot ? `Ver toda a história · ${plural(all, "título", "títulos")}` : "Abrir a sala de troféus"}</button>`;
+  return head + `<div class="tgrid">${L.slice(0, MAX).map(([c, ys]) => tTile(id, c, ys)).join("")}</div>
+    <button type="button" class="btn sm ghost block tmais" data-sala="${id}" data-m="${L.length > MAX || !(desde && all > tot) ? "desde" : "tudo"}">${L.length > MAX ? `Ver a sala completa · ${L.length} taças` : desde && all > tot ? `Ver toda a história · ${plural(all, "título", "títulos")}` : "Abrir a sala de troféus"}</button>`;
+}
+function salaHTML(){
+  const ids = meusTimes();
+  if(!ids.length) return `<p class="tvazio">Escolha um time ou uma seleção no seu perfil e as taças deles aparecem aqui.</p><button type="button" class="btn sm block" id="tEsc">Escolher time ou seleção</button>`;
+  return ids.map(prateleira).join(`<div class="tdiv" aria-hidden="true"></div>`);
 }
 function drawSala(){
   const box = $("#tSala"); if(!box) return;
   const put = () => {
     const b = $("#tSala"); if(!b) return;
     b.innerHTML = salaHTML();
-    $$("#tSala [data-tc]").forEach(x => x.onclick = () => openTaca(x.dataset.tc, "desde"));
-    const a = $("#tAll"); if(a) a.onclick = () => openSala(a.dataset.m);
+    $$("#tSala [data-tc]").forEach(x => x.onclick = () => openTaca(x.dataset.tt, x.dataset.tc, "desde"));
+    $$("#tSala [data-sala]").forEach(x => x.onclick = () => openSala(x.dataset.sala, x.dataset.m));
+    const e = $("#tEsc"); if(e) e.onclick = () => renderOnb(true, "time");
   };
   if(TACAS) put();
   else getTacas().then(put, () => { const b = $("#tSala"); if(b) b.innerHTML = `<p class="tvazio">Não deu para carregar as taças agora.</p><button type="button" class="btn sm block" id="tRe">Tentar de novo</button>`; const r = $("#tRe"); if(r) r.onclick = () => { b.innerHTML = `<div class="selwait"><span class="spin" aria-hidden="true"></span>Buscando as taças…</div>`; drawSala(); }; });
 }
-/* a sala completa: todas as taças, desde que você torce ou de toda a história */
-function openSala(modo){
-  const u = state.user, T = TEAMS[u.team], desde = torceDesde(u);
+/* a sala completa de um time: todas as taças, desde que você torce ou de toda a história */
+function openSala(id, modo){
+  const u = state.user, T = TEAMS[id], desde = torceDesde(u);
+  if(!T) return;
   if(!desde) modo = "tudo";
-  const L = tacasDe(u.team, modo === "desde" ? desde : null), tot = somaT(L);
-  openSheet(`<div class="camk">${CAM_ICO}Sala de troféus</div><h3>${esc(T.n)}</h3>
+  const L = tacasDe(id, modo === "desde" ? desde : null), tot = somaT(L);
+  openSheet(`<div class="camk">${CAM_ICO}Sala de troféus</div><h3 class="th3">${badge(id, "sm")}${esc(T.n)}</h3>
     ${desde ? `<div class="seg2 wide" id="tsM"><button type="button" data-m="desde" class="${modo === "desde" ? "on" : ""}" aria-pressed="${modo === "desde"}">Desde ${desde}</button><button type="button" data-m="tudo" class="${modo === "tudo" ? "on" : ""}" aria-pressed="${modo === "tudo"}">Toda a história</button></div>` : ""}
     <p class="tsub">${plural(tot, "título", "títulos")} em ${plural(L.length, "competição", "competições")}</p>
-    ${L.length ? `<div class="tgrid">${L.map(([c, ys]) => tTile(c, ys)).join("")}</div>` : `<p class="tvazio">Nenhum título neste período.</p>`}
+    ${L.length ? `<div class="tgrid">${L.map(([c, ys]) => tTile(id, c, ys)).join("")}</div>` : `<p class="tvazio">Nenhum título neste período.</p>`}
     <p class="fine">${TFONTE}</p>`);
-  $$("#tsM button").forEach(b => b.onclick = () => openSala(b.dataset.m));
-  $$("#sheet [data-tc]").forEach(b => b.onclick = () => openTaca(b.dataset.tc, modo, true));
+  $$("#tsM button").forEach(b => b.onclick = () => openSala(id, b.dataset.m));
+  $$("#sheet [data-tc]").forEach(b => b.onclick = () => openTaca(id, b.dataset.tc, modo, true));
 }
 /* uma taça: o desenho grande e os anos */
-function openTaca(c, modo, daSala){
+function openTaca(id, c, modo, daSala){
   const u = state.user, desde = torceDesde(u), x = TACAC[TACAI.get(c)];
-  const ys = ((TACAS && TACAS[u.team] && TACAS[u.team][c]) || []).slice(), meus = ys.filter(y => !desde || y >= desde);
+  const ys = ((TACAS && TACAS[id] && TACAS[id][c]) || []).slice(), meus = ys.filter(y => !desde || y >= desde);
   const mostra = modo === "desde" && desde ? meus : ys;
   const cont = new Map(); mostra.forEach(y => cont.set(y, (cont.get(y) || 0) + 1));
   openSheet(`${daSala ? `<button type="button" class="back" id="tVolta">‹ Sala de troféus</button>` : `<div class="camk">${CAM_ICO}Sala de troféus</div>`}
     <div class="tbig">${tacaSVG(c)}</div><h3 class="tcen">${esc(x[2])}</h3>
-    <p class="tsub tcen">${plural(mostra.length, "título", "títulos")} ${modo === "desde" && desde ? `desde ${desde}` : "na história"}${modo === "desde" && desde && ys.length > meus.length ? ` · ${ys.length} no total` : ""}</p>
+    <p class="tsub tcen">${esc(TEAMS[id] ? TEAMS[id].n : "")} · ${plural(mostra.length, "título", "títulos")} ${modo === "desde" && desde ? `desde ${desde}` : "na história"}${modo === "desde" && desde && ys.length > meus.length ? ` · ${ys.length} no total` : ""}</p>
     <div class="tyears">${[...cont.entries()].sort((a, b) => b[0] - a[0]).map(([y, n]) => `<span>${y}${n > 1 ? ` <small>×${n}</small>` : ""}</span>`).join("")}</div>
     <p class="fine tcen">${TFONTE}</p>`);
-  const v = $("#tVolta"); if(v) v.onclick = () => openSala(modo);
+  const v = $("#tVolta"); if(v) v.onclick = () => openSala(id, modo);
 }
 
-/* ---------- assinar, gerenciar, cancelar ---------- */
+/* ---------- virar sócio, carteirinha, cancelar ---------- */
 function openCam(){
-  const u = state.user, T = TEAMS[u.team], desde = torceDesde(u);
+  const u = state.user, desde = torceDesde(u), dos = dosMeus();
   let plano = "anual";
-  openSheet(`<div class="camhero">${tacaSVG("bra1")}${tacaSVG("lib", "mid")}${tacaSVG("cdb")}</div>
-    <div class="camk">${CAM_ICO}Golbook Camarote</div><h3>Seu clube e suas memórias, em destaque no perfil</h3>
+  openSheet(`<div class="camhero">${tacaSVG(u.team || !u.sel ? "bra1" : "ca")}${tacaSVG(u.team || !u.sel ? "lib" : "wc", "mid")}${tacaSVG(u.team || !u.sel ? "cdb" : "conf")}</div>
+    <div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Vire sócio do Golbook</h3><p class="camsub">Seu clube, sua seleção e suas memórias em destaque no perfil.</p>
     <ul class="camben">
-      <li><i>${ICO_TACA}</i><span><b>Sala de troféus</b>As taças reais que o ${esc(T.n)} ganhou ${desde ? (u.desde === "nasci" ? "desde que você nasceu" : `desde ${desde}`) : "desde que você começou a torcer"}.</span></li>
+      <li><i>${ICO_TACA}</i><span><b>Sala de troféus</b>${dos ? `As taças reais ${esc(dos)} ${desde ? (u.desde === "nasci" ? "desde que você nasceu" : `desde ${desde}`) : "desde que você começou a torcer"}.` : "As taças reais do seu time e da sua seleção, assim que você escolher."}</span></li>
       <li><i>${ICO_FOTO}</i><span><b>Momentos históricos</b>Uma galeria no seu perfil com as fotos que marcaram você como torcedor.</span></li>
-      <li><i>${CAM_ICO}</i><span><b>Selo Camarote</b>Um selo discreto ao lado do seu nome.</span></li>
+      <li><i>${ICO_CART}</i><span><b>Carteirinha de sócio</b>Seu número de sócio e o selo Sócio Golbook ao lado do seu nome.</span></li>
     </ul>
     <div class="planos" role="radiogroup" aria-label="Plano">${Object.entries(CAM_PLANOS).map(([k, p]) => `<button type="button" role="radio" class="plano${k === plano ? " on" : ""}" data-pl="${k}" aria-checked="${k === plano}"><i class="pdot" aria-hidden="true"></i><span class="pr"><b>${p.n}</b>${p.off ? `<em>${p.off}</em>` : ""}</span><span class="pv"><b>${p.p}</b><small>${p.per}</small></span><span class="pe">${p.eq}</span></button>`).join("")}</div>
-    <button type="button" class="btn primary block" id="camGo">Assinar grátis (teste)</button>
+    <button type="button" class="btn primary block" id="camGo">Virar sócio grátis (teste)</button>
     <p class="fine tcen">Protótipo: nenhum pagamento é feito e nenhum dado de cartão é pedido. Você pode cancelar quando quiser.</p>`);
   $$("#sheet [data-pl]").forEach(b => b.onclick = () => { plano = b.dataset.pl; $$("#sheet [data-pl]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); });
   $("#camGo").onclick = () => {
-    state.assin = {plano, desde: Date.now()}; save(); closeSheet();
-    toast("Bem-vindo ao Camarote");
-    if(tab === "diario" && !stack.length){ render(); const s = $("#camS"); if(s) window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.scrollY - 76)); }
+    state.assin = {plano, desde: Date.now()}; save();
+    if(tab === "diario" && !stack.length) rerender();
+    /* boas-vindas com a carteirinha nova */
+    openSheet(`<div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Bem-vindo, sócio!</h3><p class="camsub">Esta é a sua carteirinha. A sala de troféus e a galeria de momentos já estão no seu perfil.</p>
+      ${carteira()}
+      <button type="button" class="btn primary block" id="camVer" style="margin-top:18px">Ver minha sala de troféus</button>`);
+    $("#camVer").onclick = () => {
+      closeSheet();
+      if(tab !== "diario" || stack.length) go("diario");
+      const s = $("#camS"); if(s) window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.scrollY - 76));
+    };
   };
 }
 function openCamGer(){
-  const a = state.assin, p = CAM_PLANOS[a.plano], outro = a.plano === "anual" ? "mensal" : "anual";
-  openSheet(`<div class="camk">${CAM_ICO}Golbook Camarote</div><h3>Sua assinatura</h3>
-    <div class="camrows"><div><span>Plano</span><b>${p.n} · ${p.p}${p.per}</b></div><div><span>Assinante desde</span><b>${dataBR(a.desde || Date.now())}</b></div><div><span>Próxima renovação</span><b>${dataBR(maisMeses(a.desde || Date.now(), p.meses))}</b></div></div>
+  const a = state.assin; if(!a || !CAM_PLANOS[a.plano]) return;
+  const p = CAM_PLANOS[a.plano], outro = a.plano === "anual" ? "mensal" : "anual";
+  openSheet(`<div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Sua carteirinha</h3>
+    ${carteira()}
+    <div class="camrows"><div><span>Plano</span><b>${p.n} · ${p.p}${p.per}</b></div><div><span>Sócio desde</span><b>${dataBR(a.desde || Date.now())}</b></div><div><span>Próxima renovação</span><b>${dataBR(maisMeses(a.desde || Date.now(), p.meses))}</b></div></div>
     <p class="fine">Protótipo: nada é cobrado, nem na renovação.</p>
     <div class="camacts"><button type="button" class="btn block" id="camTroca">Mudar para o plano ${CAM_PLANOS[outro].n.toLowerCase()} · ${CAM_PLANOS[outro].p}${CAM_PLANOS[outro].per}</button><button type="button" class="btn danger block" id="camSai">Cancelar assinatura</button></div>`);
-  $("#camTroca").onclick = () => { state.assin = {plano: outro, desde: a.desde || Date.now()}; save(); toast(`Plano ${CAM_PLANOS[outro].n.toLowerCase()} ativado`); openCamGer(); };
+  $("#camTroca").onclick = () => { state.assin = {plano: outro, desde: a.desde || Date.now()}; save(); toast(`Plano ${CAM_PLANOS[outro].n.toLowerCase()} ativado`); if(tab === "diario" && !stack.length) rerender(); openCamGer(); };
   $("#camSai").onclick = () => {
-    openSheet(`<h3>Cancelar o Camarote?</h3><p class="tsub">A sala de troféus e a galeria de momentos saem do seu perfil. Suas fotos não são apagadas: ficam guardadas neste aparelho e voltam se você assinar de novo.</p>
-      <div class="actions"><button type="button" class="btn" id="cNo">Manter assinatura</button><button type="button" class="btn danger" id="cOk">Cancelar assinatura</button></div>`);
+    openSheet(`<h3>Deixar de ser sócio?</h3><p class="tsub">A sala de troféus e a galeria de momentos saem do seu perfil. Suas fotos não são apagadas: ficam guardadas neste aparelho e voltam se você virar sócio de novo.</p>
+      <div class="actions"><button type="button" class="btn" id="cNo">Continuar sócio</button><button type="button" class="btn danger" id="cOk">Cancelar assinatura</button></div>`);
     $("#cNo").onclick = openCamGer;
     $("#cOk").onclick = () => { delete state.assin; save(); closeSheet(); toast("Assinatura cancelada. Seus momentos continuam guardados."); if(tab === "diario" && !stack.length) rerender(); };
   };
