@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08130d">
 <title>Golbook · protótipo</title>
-<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, também de meio em meio ponto (7,5, 8,5, 9,5), escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
+<meta name="claude:search" content="Golbook, protótipo de app de diário de futebol no estilo Letterboxd com todos os jogos de 2020 a 2026 do Brasileirão Séries A e B, Copa do Brasil, Libertadores, Copa Sul-Americana, Mundial de Clubes, Copa Intercontinental, Recopa Sul-Americana, Supercopa do Brasil, Paulistão, Carioca e Campeonato Catarinense, com 446 clubes, e todos os 4353 jogos oficiais de 217 seleções desde 2020: Copa do Mundo, Eliminatórias de todos os continentes, Copa América, Eurocopa, Liga das Nações da UEFA e da Concacaf, Copa Africana, Copa da Ásia, Copa Ouro, Copa Árabe, Copa da Oceania e Finalíssima, com bandeiras, datas e estádios. Jogos marcados até o fim do ano aparecem como em breve, com data, hora e estádio. O torcedor filtra jogos por campeonato, temporada, fase e por qualquer time e adversário, vê o confronto direto, a classificação de cada Brasileirão, da primeira fase do Catarinense e de cada grupo, os campeões de cada temporada e a página de cada clube com títulos e campanhas. O início mostra o último jogo do seu time, os jogos para registrar e os jogos deste dia em outros anos. Dá nota de 1 a 10, também de meio em meio ponto (7,5, 8,5, 9,5), escreve observações, marca se estava no estádio, monta listas e gera um card para os stories. Cada jogo mostra as escalações num campinho: os 11 titulares de cada time na formação usada, com a camisa nas cores e no estilo do time, o número e o nome de cada jogador, quem fez gol e os reservas que entraram. Cada campeonato aparece com o seu logo. Na avaliação o torcedor diz como saiu do jogo (em êxtase, feliz, aliviado, indiferente, frustrado ou revoltado) e marca momentos como virada, golaço, gol no fim, primeira vez no estádio ou debaixo de chuva; clássicos, finais, pênaltis e goleadas o app reconhece sozinho. O diário guarda cada jogo como um ingresso com a nota no canhoto, e o card para os stories vira um ingresso com as cores de um dos times, do campeonato ou do gramado. Visual escuro de gramado à noite com destaque amarelo. O cadastro é curto: nome de usuário, data de nascimento (só para confirmar a idade, nunca aparece) e time do coração. O resto fica em Editar perfil: nome, estado, cidade (escondida por padrão), desde quando torce, sócio-torcedor, seleção, ídolo, onde costuma ver os jogos, estádio do coração, bio, foto e capa. O perfil tem conquistas como Arquibancada, Pé-quente, Dia de final, Copa do Mundo e Perfil completo. As seleções carregam em segundo plano, depois da primeira tela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -552,6 +552,35 @@ small.meio{font-size:.56em;font-weight:inherit;letter-spacing:-.01em}
 .bars .b.h i{background:#24432f}
 .bars .b.h i.me{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.rate-big .meio-btn{transition:none}}
+/* v8: escalações */
+.esc{padding:12px}
+.campo{display:block;width:100%;height:auto;border-radius:18px;font-family:var(--fd)}
+.campo .pnum{font-family:var(--fd);font-size:13.5px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke-width:1.4px}
+.campo .pname{font-family:var(--fb);font-size:9.6px;font-weight:600;fill:#f1f5ef;text-anchor:middle;paint-order:stroke;stroke:rgba(4,14,9,.85);stroke-width:2.6px;stroke-linejoin:round}
+.pteam{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:2px 4px 10px}.pteam+.subsw,.campo+.pteam{padding:10px 4px 2px}.pteam b{margin-left:auto;font-family:var(--fd);font-size:17px;font-weight:700;color:var(--muted)}
+.campo .pn{font-family:var(--fd);font-size:10px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#0b1a12;stroke-width:2.4px}
+.gls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;margin:2px 2px 12px;font-size:14px}
+.gls ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.gls ul.r{text-align:right}
+.gls li{line-height:1.3}
+.gls li span{color:var(--muted);font-size:13px}
+.gls i{font-style:normal;font-size:13px;opacity:.7;padding-top:1px}
+.subsw{display:grid;gap:14px;margin-top:14px}
+.subs .sh{display:flex;align-items:center;gap:8px;font-size:15px}
+.subs .sh span{margin-left:auto;font-family:var(--fd);font-size:16px;font-weight:700;color:var(--muted)}
+.subs .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 4px}
+.subs ul{list-style:none;margin:0;padding:0}
+.subs li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.subs .mn{flex:none;width:34px;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--win)}
+.subs .msh{flex:none;width:28px;height:27px;overflow:visible}
+.subs .msh .pnum{font-family:var(--fd);font-size:13px;font-weight:800;text-anchor:middle}
+.subs .who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.subs .who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subs .who small{color:var(--muted);font-size:12.5px}
+.subs .g{margin-left:auto;flex:none;font-size:13px;color:var(--ink)}
+.subs .xi{margin:8px 0 0;padding:0;list-style:none;columns:2;column-gap:14px;font-size:14px}
+.subs .xi li{padding:3px 0;border:0;break-inside:avoid}
+.subs .xi li span{display:inline-block;width:24px;color:var(--muted);font-family:var(--fd);font-weight:700}
 </style>
 </head>
 <body>
@@ -1565,6 +1594,167 @@ function otherLeg(m){
   if(!m.iv) return null;
   return (BYTEAM.get(m.h) || []).find(x => x !== m && x.c === m.c && x.s === m.s && x.f === m.f && x.d === m.d && x.iv && x.h === m.a && x.a === m.h) || null;
 }
+const ESCF = {"canq|2021":"africa-2021-27","can|2021":"africa-2021-27","canq|2023":"africa-2021-27","can|2023":"africa-2021-27","canq|2025":"africa-2021-27","can|2025":"africa-2021-27","canq|2027":"africa-2021-27","ca|2021":"america-2021-24","ca|2024":"america-2021-24","asiq|2023":"asia-2023-27","asi|2023":"asia-2023-27","asiq|2027":"asia-2023-27","bra1|2020":"bra1-2020-21","bra1|2021":"bra1-2020-21","bra1|2022":"bra1-2022-23","bra1|2023":"bra1-2022-23","bra1|2024":"bra1-2024-25","bra1|2025":"bra1-2024-25","bra1|2026":"bra1-2026","bra2|2020":"bra2-2020-21","bra2|2021":"bra2-2020-21","bra2|2022":"bra2-2022-23","bra2|2023":"bra2-2022-23","bra2|2024":"bra2-2024-25","bra2|2025":"bra2-2024-25","bra2|2026":"bra2-2026","car|2020":"car-2020-26","car|2021":"car-2020-26","car|2022":"car-2020-26","car|2023":"car-2020-26","car|2024":"car-2020-26","car|2025":"car-2020-26","car|2026":"car-2020-26","cat|2020":"cat-2020-26","cat|2021":"cat-2020-26","cat|2022":"cat-2020-26","cat|2023":"cat-2020-26","cat|2024":"cat-2020-26","cat|2025":"cat-2020-26","cat|2026":"cat-2020-26","cdb|2020":"cdb-2020-24","cdb|2021":"cdb-2020-24","cdb|2022":"cdb-2020-24","cdb|2023":"cdb-2020-24","cdb|2024":"cdb-2020-24","cdb|2025":"cdb-2025-26","cdb|2026":"cdb-2025-26","cnl|2019":"concacaf-2019-26","ouro|2021":"concacaf-2019-26","cnl|2022":"concacaf-2019-26","ouro|2023":"concacaf-2019-26","cnl|2023":"concacaf-2019-26","cnl|2024":"concacaf-2019-26","ouro|2025":"concacaf-2019-26","cnl|2026":"concacaf-2019-26","sup|2020":"copas-2020-26","rec|2020":"copas-2020-26","rec|2021":"copas-2020-26","sup|2021":"copas-2020-26","sup|2022":"copas-2020-26","rec|2022":"copas-2020-26","fin|2022":"copas-2020-26","sup|2023":"copas-2020-26","rec|2023":"copas-2020-26","sup|2024":"copas-2020-26","rec|2024":"copas-2020-26","sup|2025":"copas-2020-26","rec|2025":"copas-2020-26","sup|2026":"copas-2020-26","rec|2026":"copas-2020-26","euro|2020":"euro-2020-24","euro|2024":"euro-2020-24","eurq|2020":"eurq-2020-24","eurq|2024":"eurq-2020-24","lib|2020":"lib-2020-23","lib|2021":"lib-2020-23","lib|2022":"lib-2020-23","lib|2023":"lib-2020-23","lib|2024":"lib-2024-26","lib|2025":"lib-2024-26","lib|2026":"lib-2024-26","cwc|2020":"mundial-2020-26","cwc|2021":"mundial-2020-26","cwc|2022":"mundial-2020-26","cwc|2023":"mundial-2020-26","itc|2024":"mundial-2020-26","cwc|2025":"mundial-2020-26","itc|2025":"mundial-2020-26","itc|2026":"mundial-2020-26","pau|2020":"pau-2020-26","pau|2021":"pau-2020-26","pau|2022":"pau-2020-26","pau|2023":"pau-2020-26","pau|2024":"pau-2020-26","pau|2025":"pau-2020-26","pau|2026":"pau-2020-26","sul|2020":"sul-2020-23","sul|2021":"sul-2020-23","sul|2022":"sul-2020-23","sul|2023":"sul-2020-23","sul|2024":"sul-2024-26","sul|2025":"sul-2024-26","sul|2026":"sul-2024-26","unl|2020":"unl-2020-24","unl|2022":"unl-2020-24","unl|2024":"unl-2020-24","unl|2026":"unl-2026","wc|2022":"wc-2022-26","wc|2026":"wc-2022-26","wcq|2022":"wcq-2022","wcq|2026":"wcq-2026"};
+/* ---------- escalações (campinho) ---------- */
+/* ESCF: "campeonato|temporada" -> arquivo em dados/escalacoes/. Cada arquivo traz nomes (n), camisas (k) e jogos (m). */
+const ESCC = new Map();
+function escFile(m){ return ESCF[`${m.c}|${m.s}`] || null; }
+function loadEsc(m){
+  const f = escFile(m); if(!f) return Promise.resolve(null);
+  if(!ESCC.has(f)) ESCC.set(f, getJSON(`dados/escalacoes/${f}.json`).catch(e => { ESCC.delete(f); throw e; }));
+  return ESCC.get(f);
+}
+/* nome curto debaixo da camisa: o nome inteiro se couber, senão o sobrenome */
+const PART = /^(de|da|do|dos|das|di|del|della|van|von|der|den|ter|le|la|el|al|bin|ben|mac)$/;
+const SUF = /^(júnior|junior|jr\.?|filho|neto|sobrinho|ii|iii)$/i;
+function curto(n){
+  n = String(n || "").trim(); if(n.length <= 12) return n;
+  const w = n.split(/\s+/); let k = w.length - 1, suf = "";
+  if(k > 0 && SUF.test(w[k])){ suf = /^j/i.test(w[k]) ? " Jr." : " " + w[k]; k--; }
+  let s = w[k] + suf;
+  while(k > 0 && PART.test(w[k - 1])){ k--; s = w[k] + " " + s; }
+  return s.length > 14 ? s.slice(0, 13) + "…" : s;
+}
+const minTxt = t => t ? `${t.replace(/[pc]$/, "")}'` : "";
+/* camisa: grade de cores do corpo (Wikipédia, predefinição Football kit) ou as cores do time */
+const kLum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+function kitOf(t, K){
+  const k = K && K[t];
+  if(k) return k;
+  const T = TEAMS[t] || {}, a = T.c1 || "#cccccc", b = T.c2 || "#333333";
+  return {p:[a, b], g:Array(16).fill("0".repeat(12)), sl:0, cu:1};
+}
+const SHIRT = "M15 2.2 9 4.2 2 12 7 17.2 11 14.2 11 36 29 36 29 14.2 33 17.2 38 12 31 4.2 25 2.2C23.4 4.6 16.6 4.6 15 2.2Z";
+function kitDefs(t, K, uid){
+  const k = kitOf(t, K), cw = 22 / 12, chh = 34 / 16;
+  let rects = "";
+  k.g.forEach((row, r) => {
+    let c = 0;
+    while(c < row.length){
+      let e = c; while(e + 1 < row.length && row[e + 1] === row[c]) e++;
+      rects += `<rect x="${(9 + c * cw).toFixed(2)}" y="${(2 + r * chh).toFixed(2)}" width="${((e - c + 1) * cw + .05).toFixed(2)}" height="${(chh + .05).toFixed(2)}" fill="${k.p[+row[c]]}"/>`;
+      c = e + 1;
+    }
+  });
+  const sl = k.p[k.sl] || k.p[0], cu = k.p[k.cu] || sl;
+  /* cor da média do peito decide o número branco ou escuro */
+  const mid = k.g.slice(5, 10).map(r => r.slice(4, 8)).join("");
+  const cnt = {}; [...mid].forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+  const dom = k.p[+Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]] || k.p[0];
+  const ink = kLum(dom) > .6 ? "#111" : "#fff";
+  return {ink, defs: `<clipPath id="tc${uid}"><path d="M11 14.2V36H29V14.2L31 4.2 25 2.2C23.4 4.6 16.6 4.6 15 2.2L9 4.2Z"/></clipPath>
+    <symbol id="sh${uid}" viewBox="0 0 40 38" overflow="visible">
+      <path d="M9 4.2 2 12 7 17.2 11 14.2Z M31 4.2 38 12 33 17.2 29 14.2Z" fill="${sl}"/>
+      <path d="M2 12 3.7 10.1 8.8 15.8 7 17.2Z M38 12 36.3 10.1 31.2 15.8 33 17.2Z" fill="${cu}"/>
+      <g clip-path="url(#tc${uid})">${rects}</g>
+      <path d="M15 2.2C16.6 4.6 23.4 4.6 25 2.2" fill="none" stroke="${cu}" stroke-width="1.3"/>
+      <path d="${SHIRT}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width=".9" stroke-linejoin="round"/>
+    </symbol>`};
+}
+function ball(x, y, og, n){
+  return `<g transform="translate(${x} ${y})"><circle r="5" fill="${og ? "#ff7c6e" : "#fff"}" stroke="#0b1a12" stroke-width="1"/><path d="M0-2.1 2 -.6 1.2 1.7-1.2 1.7-2-.6Z" fill="#0b1a12"/>${n > 1 ? `<text x="7.5" y="3.3" class="pn">${n}</text>` : ""}</g>`;
+}
+/* desenha os 11 de um lado: baixo = mandante (ataca para cima), cima = visitante */
+function teamOnPitch(sd, top, uid, ink, W, H){
+  const [rows, st] = sd;
+  const sizes = rows.split("-").map(Number);
+  const lines = [st.slice(0, 1)]; let i = 1;
+  sizes.forEach(n => { lines.push(st.slice(i, i + n)); i += n; });
+  if(i < st.length) lines[lines.length - 1] = lines[lines.length - 1].concat(st.slice(i));
+  const R = lines.length - 1, half = H / 2;
+  const yGK = H - 34, yA = H - 104, yB = half + 40;
+  let out = "";
+  lines.forEach((L, r) => {
+    let y = r === 0 ? yGK : R === 1 ? (yA + yB) / 2 : yA - (yA - yB) * (r - 1) / (R - 1);
+    if(top) y = H - y;
+    L.forEach((p, k) => {
+      const n = L.length, frac = (k + .5) / n;
+      /* lista vem da direita para a esquerda do time: embaixo a direita do time fica à direita da tela */
+      let x = 30 + (W - 60) * (top ? frac : 1 - frac);
+      if(n === 1) x = W / 2;
+      out += playerG(p, x, y, uid, ink);
+    });
+  });
+  return out;
+}
+function playerG(p, x, y, uid, ink){
+  const [num, nm, gl, out] = p, name = ESCN[nm] || "";
+  const gs = (gl || "").split(" ").filter(Boolean), og = gs.filter(g => g.endsWith("c")).length, g = gs.length - og;
+  return `<g class="pl" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><title>${esc(`${num ? num + " " : ""}${name}${gs.length ? " · gol " + gs.map(minTxt).join(", ") : ""}${out ? ` · saiu aos ${minTxt(out)}` : ""}`)}</title>
+    <use href="#sh${uid}" x="-17" y="-17" width="34" height="32.3"/>
+    <text y="4" class="pnum" fill="${ink}" stroke="${ink === "#fff" ? "rgba(0,0,0,.45)" : "rgba(255,255,255,.4)"}">${esc(num || "")}</text>
+    <text y="25.5" class="pname">${esc(curto(name))}</text>
+    ${g ? ball(15, -12, false, g) : ""}${og ? ball(g ? -15 : 15, -12, true, og) : ""}
+    ${out ? `<g transform="translate(-16 -12)"><circle r="5.2" fill="#0b1a12" stroke="#ff7c6e" stroke-width="1"/><path d="M0 2.6-2.4-.2H-.8V-2.6H.8V-.2H2.4Z" fill="#ff7c6e"/></g>` : ""}
+  </g>`;
+}
+let ESCN = [];
+function escHTML(m, D){
+  const L = D.m[m.id]; if(!L) return "";
+  ESCN = D.n;
+  const [H, A] = L, W = 340, Hh = 600;
+  const dh = kitDefs(m.h, D.k, "H"), da = kitDefs(m.a, D.k, "A");
+  const scorers = (sd, other) => {
+    const out = [];
+    sd[1].concat(sd[2].map(b => [b[0], b[1], b[4]])).forEach(p => (p[2] || "").split(" ").filter(Boolean).forEach(g => { if(!g.endsWith("c")) out.push([g, ESCN[p[1]], g.endsWith("p")]); }));
+    other[1].concat(other[2].map(b => [b[0], b[1], b[4]])).forEach(p => (p[2] || "").split(" ").filter(Boolean).forEach(g => { if(g.endsWith("c")) out.push([g, ESCN[p[1]], false, true]); }));
+    const key = g => { const x = g.match(/(\d+)(?:\+(\d+))?/); return x ? +x[1] * 100 + +(x[2] || 0) : 9999; };
+    out.sort((a, b) => key(a[0]) - key(b[0]));
+    /* junta os gols do mesmo jogador: Fulano 12', 40' (pên.) */
+    const by = new Map();
+    out.forEach(([g, n, pen, og]) => { const k = n + (og ? "|c" : ""); if(!by.has(k)) by.set(k, {n, og, gs:[]}); by.get(k).gs.push(minTxt(g) + (pen ? " pên." : "")); });
+    return [...by.values()].map(x => `<li>${esc(curto(x.n))} <span>${x.gs.join(", ")}${x.og ? " (contra)" : ""}</span></li>`).join("");
+  };
+  const sh = scorers(H, A), sa = scorers(A, H);
+  const pitchOK = H[0] && A[0];
+  let html = "";
+  if(sh || sa) html += `<div class="gls"><ul>${sh}</ul><i aria-hidden="true">⚽</i><ul class="r">${sa}</ul></div>`;
+  if(pitchOK){
+    const lab = (t, f) => `<div class="pteam">${badge(t, "xs")}<span>${esc(TEAMS[t].n)}</span><b>${esc(f)}</b></div>`;
+    html += lab(m.a, A[0]) + `<svg class="campo" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Escalações: ${esc(TEAMS[m.h].n)} no ${H[0]} embaixo, ${esc(TEAMS[m.a].n)} no ${A[0]} em cima">
+      <defs>${dh.defs}${da.defs}<pattern id="gr" width="${W}" height="60" patternUnits="userSpaceOnUse"><rect width="${W}" height="30" fill="#14402a"/><rect y="30" width="${W}" height="30" fill="#103522"/></pattern></defs>
+      <rect width="${W}" height="${Hh}" rx="18" fill="url(#gr)"/>
+      <g fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5">
+        <rect x="10" y="10" width="${W - 20}" height="${Hh - 20}" rx="3"/><line x1="10" y1="${Hh / 2}" x2="${W - 10}" y2="${Hh / 2}"/><circle cx="${W / 2}" cy="${Hh / 2}" r="44"/>
+        <rect x="${W / 2 - 92}" y="10" width="184" height="82"/><rect x="${W / 2 - 42}" y="10" width="84" height="28"/>
+        <rect x="${W / 2 - 92}" y="${Hh - 92}" width="184" height="82"/><rect x="${W / 2 - 42}" y="${Hh - 38}" width="84" height="28"/>
+        <path d="M${W / 2 - 34} 92a42 42 0 0 0 68 0M${W / 2 - 34} ${Hh - 92}a42 42 0 0 1 68 0"/>
+      </g>
+      ${teamOnPitch(A, true, "A", da.ink, W, Hh)}
+      ${teamOnPitch(H, false, "H", dh.ink, W, Hh)}
+    </svg>` + lab(m.h, H[0]);
+  }
+  const subs = (sd, t, uid, ink) => {
+    const st = sd[1];
+    const rows = sd[2].map(b => {
+      const out = st.find(p => p[0] && p[0] === b[3]) || sd[2].find(x => x !== b && x[0] && x[0] === b[3]);
+      const gs = (b[4] || "").split(" ").filter(Boolean);
+      return `<li><span class="mn">${minTxt(b[2]) || "–"}</span><svg class="msh" viewBox="0 0 40 38" aria-hidden="true"><use href="#sh${uid}" width="40" height="38"/><text x="20" y="25" class="pnum" fill="${ink}">${esc(b[0] || "")}</text></svg><span class="who"><b>${esc(ESCN[b[1]] || "")}</b>${out ? `<small>no lugar de ${esc(curto(ESCN[out[1]] || ""))}</small>` : ""}</span>${gs.length ? `<span class="g">${gs.map(g => `⚽ ${minTxt(g)}${g.endsWith("c") ? " contra" : ""}`).join(" ")}</span>` : ""}</li>`;
+    }).join("");
+    return `<div class="subs"><div class="sh">${badge(t, "xs")}<b>${esc(TEAMS[t].n)}</b></div>
+      ${pitchOK ? "" : `<ol class="xi">${st.map(p => `<li><span>${esc(p[0] || "")}</span>${esc(ESCN[p[1]] || "")}${(p[2] || "").split(" ").filter(Boolean).map(() => " ⚽").join("")}</li>`).join("")}</ol>`}
+      ${rows ? `<p class="lbl">Entraram</p><ul>${rows}</ul>` : `<p class="lbl">Nenhuma substituição</p>`}</div>`;
+  };
+  html += `<div class="subsw">${subs(H, m.h, "H", dh.ink)}${subs(A, m.a, "A", da.ink)}</div>`;
+  if(!pitchOK) html = `<svg width="0" height="0" style="position:absolute"><defs>${dh.defs}${da.defs}</defs></svg>` + html;
+  const notes = [];
+  if(pitchOK && !(H[3] && A[3])) notes.push("Posições aproximadas: a fonte só diz quem jogou na defesa, no meio e no ataque.");
+  if(!pitchOK) notes.push("A fonte não traz as posições deste jogo, só os nomes.");
+  if(L[3] === 0) notes.push("Os gols da escalação não batem com o placar oficial; vale o placar acima.");
+  notes.push(`Escalações: ${SRCN[L[2]] || L[2]}. Camisas desenhadas a partir do uniforme atual de cada time na Wikipédia.`);
+  return html + `<p class="fine">${notes.join(" ")}</p>`;
+}
+function fillEsc(m){
+  const box = $("#esc"); if(!box) return;
+  const n = RN;
+  loadEsc(m).then(D => {
+    if(RN !== n || !$("#esc")) return;
+    const h = D ? escHTML(m, D) : "";
+    if(h){ $("#esc").innerHTML = h; }
+    else { const s = $("#escS"); if(s) s.remove(); }
+  }).catch(() => { if(RN === n && $("#esc")) $("#esc").innerHTML = `<div class="empty">Não deu para carregar as escalações agora.</div>`; });
+}
+
 function viewJogo(id){
   const m = M(id); if(!m){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } back(); return; }
   const lg = state.logs[id], cr = crowd(m), H = TEAMS[m.h], A = TEAMS[m.a];
@@ -1598,6 +1788,7 @@ function viewJogo(id){
   if(fut) html += `<div class="card empty">Este jogo ainda não aconteceu. Depois do apito final, volte aqui para dar sua nota.</div>`;
   else if(lg) html += entryCard(Object.assign({m}, lg), false);
   else html += `<div class="card">${quickRow(null, "margin-top:0")}<div class="hint">Toque numa nota para registrar este jogo. Depois dá para somar meio ponto.</div></div>`;
+  if(!fut && escFile(m)) html += `<section id="escS"><h2>Escalações</h2><div id="esc" class="card esc"><div class="selwait"><span class="spin" aria-hidden="true"></span>Carregando escalações…</div></div></section>`;
   if(!fut) html += `<h2>Nota da galera</h2><div class="card crowd"><div class="avg"><div class="n">${fmt1(cr.avg)}</div><div class="l">${cr.total.toLocaleString("pt-BR")} notas</div></div>${bars(cr.counts, lg ? lg.nota : 0)}</div><p class="fine">Notas da galera são números de exemplo do protótipo.${lg ? " A barra amarela é a sua." : ""}</p>`;
   const fr = FEED.map((f, i) => [f, i]).filter(([f]) => f.match === id);
   if(!fut) html += `<h2>O que os amigos disseram</h2>` + (fr.length ? `<div class="list">${fr.map(([f, i]) => feedCard(f, i)).join("")}</div>` : `<div class="card empty">Ninguém que você segue registrou este jogo ainda.</div>`);
@@ -1609,6 +1800,7 @@ function viewJogo(id){
   if(m.src) html += `<p class="fine">Placar conferido em: ${esc(m.src.split(",").map(s => SRCN[s] || s).join(", "))}${m.fix ? ". Uma das fontes trazia este jogo errado; o placar foi confirmado na imprensa" : ""}.</p>`;
   $("#view").innerHTML = html;
   bindCommon();
+  fillEsc(m);
   const qk = $("#quick"); if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(id, +b.dataset.n));
   $("#addList").onclick = () => openAddToList(id);
 }
