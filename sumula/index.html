@@ -965,6 +965,34 @@ svg.taca{display:block;overflow:visible}
 .fav .flg.wide img{height:14px;max-width:100%;border-radius:3px}
 .fav .flg.txt{height:20px;line-height:14px;margin:2px 0;min-width:0;padding:3px 6px;background:rgba(255,255,255,.1);box-shadow:none;font-family:var(--fd);font-weight:800;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--zc,var(--acc));display:block;text-overflow:ellipsis;white-space:nowrap}
 .fav .cr .crest{width:26px;height:26px}
+/* v17: lembranças no topo do Início */
+#lemSec:empty{display:none}
+.lem{margin:0 0 18px;padding:14px 14px 12px;background:linear-gradient(140deg,rgba(255,216,74,.12),rgba(255,216,74,0) 60%),var(--s1);border-color:rgba(255,216,74,.3)}
+.lemk{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.lemk .camico{width:13px;height:13px;margin:0}
+.lemt{margin:6px 0 10px;font-family:var(--fd);font-weight:900;font-size:24px;line-height:1.08;color:var(--ink)}
+.lemf{display:block;width:100%;padding:0;margin:0 0 6px;border:0;background:var(--s2);border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+.lemf img{width:100%;height:100%;object-fit:cover;display:block}
+.lemr .row{padding:10px 0}
+.lemq{margin:6px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0;font-style:italic;font-size:15px;line-height:1.45;color:var(--ink)}
+.lemq cite{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--muted)}
+.lemn{margin:6px 0 0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.lema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.lema .btn{padding-left:6px;padding-right:6px;white-space:nowrap}
+.lemtz{position:relative;padding:0;overflow:hidden}
+.lemtzb{display:flex;align-items:center;gap:14px;width:100%;padding:12px 44px 12px 12px;background:none;border:0;color:var(--ink);text-align:left}
+.lemblur{flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--s2);display:grid;place-items:center}
+.lemblur img{width:100%;height:100%;object-fit:cover;filter:blur(7px) saturate(1.2);transform:scale(1.25)}
+.lemblur .lemcr{display:flex;gap:2px;filter:blur(5px);transform:scale(.8)}
+.lemtzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lemtzt small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.lemtzt small .camico{width:13px;height:13px;margin:0}
+.lemtzt b{font-size:16px;line-height:1.25}
+.lemtzt span{font-size:14px;color:var(--muted)}
+.lemtzx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:var(--s2);color:var(--muted);font-size:13px}
+/* ficha por cima da ficha */
+#scrim2{z-index:22}
+.sheet.sheet2{z-index:23}
 </style>
 </head>
 <body>
@@ -973,7 +1001,7 @@ svg.taca{display:block;overflow:visible}
     <div class="brand"><div class="logo">G<b>O</b>LBOOK</div><button class="hme" id="hdrMe" type="button" aria-label="Abrir seu diário" hidden></button></div>
     <div class="sr" id="greeting">O diário do torcedor</div>
   </header>
-  <main id="view"><div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando jogos de 2010 a 2026…</p></div></main>
+  <main id="view"><div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos…</p></div></main>
 </div>
 
 <nav class="tabs"><div class="in">
@@ -986,6 +1014,8 @@ svg.taca{display:block;overflow:visible}
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="scrim" id="scrim2"></div>
+<div class="sheet sheet2" id="mini" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <div class="onb" id="onb"><div class="in">
@@ -1000,7 +1030,7 @@ svg.taca{display:block;overflow:visible}
 <script>
 {
 /* ---------- dados fixos ---------- */
-/* Os jogos (2020–2026), os times e as classificações ficam em dados/partidas.json e dados/times.json; os de 2010 a 2019 em dados/partidas-2010.json e dados/selecoes-2010.json. Escudos em escudos/ (Wikipédia / Wikimedia). */
+/* Os jogos (2020–2026), os times e as classificações ficam em dados/partidas.json e dados/times.json; os de 2010 a 2019 em dados/partidas-2010.json e dados/selecoes-2010.json, que carregam depois da primeira tela (ensureAntigos). Escudos em escudos/ (Wikipédia / Wikimedia). */
 const NATC = ["wc","wcq","ca","euro","eurq","unl","can","canq","asi","asiq","ouro","cnl","arab","ofc","fin"];
 const COMPN = {wc:"Copa do Mundo", wcq:"Eliminatórias da Copa", ca:"Copa América", euro:"Eurocopa", eurq:"Eliminatórias da Euro", unl:"Liga das Nações da UEFA", can:"Copa Africana de Nações", canq:"Eliminatórias da Copa Africana", asi:"Copa da Ásia", asiq:"Eliminatórias da Copa da Ásia", ouro:"Copa Ouro", cnl:"Liga das Nações da Concacaf", arab:"Copa Árabe", ofc:"Copa das Nações da Oceania", fin:"Finalíssima", bra1:"Brasileirão Série A", bra2:"Brasileirão Série B", cdb:"Copa do Brasil", lib:"Libertadores", sul:"Copa Sul-Americana", cwc:"Mundial de Clubes", itc:"Copa Intercontinental", rec:"Recopa Sul-Americana", sup:"Supercopa do Brasil", pau:"Paulistão", car:"Carioca", cat:"Campeonato Catarinense", cl:"Clássicos"};
 const COMPC = [["todos","Todos"],["bra1","Série A"],["bra2","Série B"],["cdb","Copa do Brasil"],["lib","Libertadores"],["sul","Sul-Americana"],["cwc","Mundial"],["itc","Intercontinental"],["rec","Recopa"],["sup","Supercopa"],["pau","Paulistão"],["car","Carioca"],["cat","Catarinense"],["cl","Clássicos"],["wc","Copa do Mundo"],["wcq","Eliminatórias"],["ca","Copa América"],["euro","Eurocopa"],["eurq","Elim. Euro"],["unl","Liga das Nações"],["can","Copa Africana"],["canq","Elim. Africana"],["asi","Copa da Ásia"],["asiq","Elim. Ásia"],["ouro","Copa Ouro"],["cnl","Liga Concacaf"],["arab","Copa Árabe"],["ofc","Copa da Oceania"],["fin","Finalíssima"]];
@@ -1069,6 +1099,8 @@ function load(){
   if(!state.liked || typeof state.liked !== "object") state.liked = {};
   if(state.momentos !== undefined && !Array.isArray(state.momentos)) delete state.momentos;
   if(state.assin && (typeof state.assin !== "object" || !CAM_PLANOS[state.assin.plano])) delete state.assin;
+  /* sócio de antes do número em ordem de entrada: recebe o número agora */
+  if(state.assin && !(state.assin.num > 0)){ state.assin.num = proximoNumSocio(); save(); }
   /* registros de antes das "vezes que assisti": viram uma vez ao vivo, na data do jogo, com o onde que já tinham */
   let mig = false;
   Object.entries(state.logs).forEach(([id, l]) => {
@@ -1108,7 +1140,18 @@ const doT = t => { const a = art(t); return a === "" ? "de" : "d" + a; };   /* d
 const paraT = t => { const a = art(t); return a === "" ? "para" : "para " + a; };
 const TN = t => TEAMS[t].n;
 const plural = (n, a, b) => `${n.toLocaleString("pt-BR")} ${n === 1 ? a : b}`;
-const _d = new Date();
+/* ?hoje=AAAA-MM-DD no endereço simula a data (para testar as lembranças); sem ele, vale a data real.
+   No link do claude.ai, que só repassa um #nome simples, o mesmo vai como #hoje-AAAA-MM-DD. */
+const hojeHash = () => (location.hash.match(/hoje[-=](\d{4}-\d{2}-\d{2})/) || [])[1] || "";
+const HOJE0 = hojeHash();
+window.addEventListener("hashchange", () => { if(hojeHash() !== HOJE0) location.reload(); });
+const _d = (() => {
+  try{
+    const q = new URLSearchParams(location.search).get("hoje") || HOJE0;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(q || "")){ const [y, mo, d] = q.split("-").map(Number), x = new Date(y, mo - 1, d, 12); if(x.getFullYear() === y && x.getMonth() === mo - 1 && x.getDate() === d) return x; }
+  }catch(e){}
+  return new Date();
+})();
 const today = `${_d.getFullYear()}-${String(_d.getMonth() + 1).padStart(2, "0")}-${String(_d.getDate()).padStart(2, "0")}`;
 const penTxt = m => m.pen ? `pên. ${m.pen.replace("-", " x ")}` : "";
 const ck = (c, s) => c + "-" + s;
@@ -1440,23 +1483,24 @@ function ingest(list){
   NATG.clear();
   computeChamps();
 }
-/* abertura: só clubes (times.json e partidas.json) */
+/* índice pequeno dos jogos de 2010 a 2019, que já vem na página: os clubes que só jogaram nesses anos
+   (o time do perfil precisa existir desde a abertura) e quantos jogos tem cada temporada (filtros do Explorar) */
+const IDX10 = {"t":{"aimore":{"n":"Aimoré","s":"AIM","c1":"#01458E","c2":"#FAFAFC","f":"Clube Esportivo Aimoré","e":"aimore.webp"},"al-sadd":{"n":"Al-Sadd","s":"SAD","c1":"#000000","c2":"#C60000","f":"Al Sadd SC"},"al-wahda":{"n":"Al-Wahda","s":"WAH","c1":"#000000","c2":"#C60000","f":"Al Wahda FC"},"alecrim":{"n":"Alecrim","s":"ALE","c1":"#000000","c2":"#C60000","f":"Alecrim Futebol Clube"},"almirante-barroso":{"n":"Almirante Barroso","s":"ALB","c1":"#0B3D91","c2":"#FFFFFF","f":"Clube Náutico Almirante Barroso (Itajaí)"},"amadense":{"n":"Amadense","s":"AMA","c1":"#000000","c2":"#C60000","f":"Associação Desportiva Amadense"},"america-am":{"n":"América-AM","s":"AMA","c1":"#C8102E","c2":"#FFFFFF","f":"América Futebol Clube (Manaus)"},"america-mex":{"n":"América (MEX)","s":"AME","c1":"#FFFF91","c2":"#001C58","f":"Club América","e":"america-mex.webp"},"anapolina":{"n":"Anapolina","s":"ANA","c1":"#000000","c2":"#C60000","f":"Associação Atlética Anapolina"},"aracruz":{"n":"Aracruz","s":"ARA","c1":"#000000","c2":"#C60000","f":"Associação Desportiva Aracruz"},"araguaia-mt":{"n":"Araguaia-MT","s":"ARG","c1":"#1B5E20","c2":"#FFFFFF","f":"Araguaia Atlético Clube (Barra do Garças)"},"arapongas":{"n":"Arapongas","s":"ARP","c1":"#000000","c2":"#C60000","f":"Arapongas Esporte Clube"},"assu":{"n":"ASSU","s":"ASU","c1":"#1F3A93","c2":"#FFFFFF","f":"Associação Sportiva Sociedade Unida (Assu-RN)"},"atlas":{"n":"Atlas","s":"ATL","c1":"#EF0107","c2":"#E1E1E1","f":"Atlas Fútbol Club","e":"atlas.webp"},"atletico-cearense":{"n":"Atlético Cearense","s":"ATC","c1":"#000000","c2":"#C60000","f":"Associação Atlético Cearense"},"atletico-huila":{"n":"Atlético Huila","s":"HUI","c1":"#2B8744","c2":"#000000","f":"Club Deportivo Atlético Huila","e":"atletico-huila.webp"},"atletico-itapemirim":{"n":"Atlético Itapemirim","s":"ATI","c1":"#000000","c2":"#FAFAFC","f":"Atlético Itapemirim","e":"atletico-itapemirim.webp"},"atletico-roraima":{"n":"Atlético Roraima","s":"ATR","c1":"#C8102E","c2":"#111111","f":"Atlético Roraima Clube (Boa Vista)"},"atletico-sorocaba":{"n":"Atlético Sorocaba","s":"ASO","c1":"#000000","c2":"#C60000","f":"Clube Atlético Sorocaba"},"atletico-venezuela":{"n":"Atlético Venezuela","s":"AVE","c1":"#2F4AB8","c2":"#C60000","f":"Atlético Venezuela Club de Fútbol","e":"atletico-venezuela.webp"},"audax-sp":{"n":"Audax-SP","s":"AUD","c1":"#000000","c2":"#C60000","f":"Grêmio Osasco Audax Esporte Clube","e":"audax-sp.webp"},"auto-esporte-pb":{"n":"Auto Esporte-PB","s":"AUT","c1":"#C8102E","c2":"#FFFFFF","f":"Auto Esporte Clube (João Pessoa)"},"avenida":{"n":"Avenida","s":"AVE","c1":"#3B5B4C","c2":"#F0EFED","f":"Esporte Clube Avenida","e":"avenida.webp"},"barcelona-esp":{"n":"Barcelona","s":"BAR","c1":"#990000","c2":"#FCE38A","f":"Futbol Club Barcelona","e":"barcelona-esp.webp"},"barra-mansa":{"n":"Barra Mansa","s":"BMA","c1":"#0033A0","c2":"#FFFFFF","f":"Barra Mansa Futebol Clube"},"barras":{"n":"Barras","s":"BAR","c1":"#0B3D91","c2":"#FFFFFF","f":"Barras Futebol Clube (Barras-PI)"},"bella-vista":{"n":"Bella Vista","s":"BVI","c1":"#F2C200","c2":"#FFFFFF","f":"Club Atlético Bella Vista"},"bonsucesso":{"n":"Bonsucesso","s":"BON","c1":"#C60000","c2":"#302681","f":"Bonsucesso Futebol Clube","e":"bonsucesso.webp"},"brasilia":{"n":"Brasília","s":"BRA","c1":"#000000","c2":"#C60000","f":"Brasília Futebol Clube"},"cameta":{"n":"Cametá","s":"CAM","c1":"#000000","c2":"#C60000","f":"Cametá Sport Club"},"campos":{"n":"Campos","s":"CAM","c1":"#000000","c2":"#C60000","f":"Campos Atlético Associação","e":"campos.webp"},"catanduvense":{"n":"Catanduvense","s":"CAT","c1":"#000000","c2":"#C60000","f":"Grêmio Catanduvense de Futebol"},"cene":{"n":"CENE","s":"CEN","c1":"#000000","c2":"#C60000","f":"Clube Esportivo Nova Esperança"},"central-pe":{"n":"Central","s":"CEN","c1":"#000000","c2":"#C60000","f":"Central Sport Club"},"ceramica":{"n":"Cerâmica","s":"CER","c1":"#E4572E","c2":"#FFFFFF","f":"Cerâmica Atlético Clube (Gravataí)"},"cerro":{"n":"Cerro","s":"CER","c1":"#6BC7F5","c2":"#000000","f":"Club Atlético Cerro","e":"cerro.webp"},"chiapas":{"n":"Jaguares de Chiapas","s":"CHI","c1":"#007550","c2":"#F7A800","f":"Chiapas Fútbol Club","e":"chiapas.webp"},"cobreloa":{"n":"Cobreloa","s":"COB","c1":"#050505","c2":"#050505","f":"Club de Deportes Cobreloa","e":"cobreloa.webp"},"comercial-ms":{"n":"Comercial-MS","s":"COM","c1":"#000000","c2":"#C60000","f":"Esporte Clube Comercial","e":"comercial-ms.webp"},"comercial-pi":{"n":"Comercial-PI","s":"CPI","c1":"#111111","c2":"#FFFFFF","f":"Comercial Atlético Clube (Campo Maior)"},"comercial-rp":{"n":"Comercial-SP","s":"COM","c1":"#000000","c2":"#C60000","f":"Comercial Futebol Clube (Ribeirão Preto)"},"comerciantes-unidos":{"n":"Comerciantes Unidos","s":"CUN","c1":"#000000","c2":"#C60000","f":"Club Comerciantes Unidos","e":"comerciantes-unidos.webp"},"corinthians-al":{"n":"Corinthians-AL","s":"CAL","c1":"#111111","c2":"#FFFFFF","f":"Sport Club Corinthians Alagoano (Maceió)"},"corinthians-pr":{"n":"Corinthians-PR","s":"CPR","c1":"#111111","c2":"#FFFFFF","f":"Corinthians Paranaense (Curitiba)"},"corintians-rn":{"n":"Corintians-RN","s":"CRN","c1":"#111111","c2":"#FFFFFF","f":"Corintians Futebol Clube (Caicó)"},"corumbaense":{"n":"Corumbaense","s":"COR","c1":"#232122","c2":"#FAFAFC","f":"Corumbaense Futebol Clube","e":"corumbaense.webp"},"crac":{"n":"CRAC","s":"CRA","c1":"#C60000","c2":"#000000","f":"Clube Recreativo e Atlético Catalano"},"deportes-temuco":{"n":"Deportes Temuco","s":"TEM","c1":"#212121","c2":"#000000","f":"Club de Deportes Temuco","e":"deportes-temuco.webp"},"deportivo-anzoategui":{"n":"Deportivo Anzoátegui","s":"ANZ","c1":"#E40101","c2":"#000000","f":"Deportivo Anzoátegui","e":"deportivo-anzoategui.webp"},"deportivo-capiata":{"n":"Deportivo Capiatá","s":"DCP","c1":"#212121","c2":"#C60000","f":"Club Deportivo Capiatá","e":"deportivo-capiata.webp"},"deportivo-municipal":{"n":"Deportivo Municipal","s":"MUN","c1":"#000000","c2":"#000000","f":"Club Centro Deportivo Municipal","e":"deportivo-municipal.webp"},"deportivo-petare":{"n":"Deportivo Petare","s":"PET","c1":"#000000","c2":"#000000","f":"Deportivo Petare","e":"deportivo-petare.webp"},"deportivo-quito":{"n":"Deportivo Quito","s":"DQU","c1":"#00205B","c2":"#C8102E","f":"Sociedad Deportivo Quito","e":"deportivo-quito.webp"},"deportivo-santani":{"n":"Deportivo Santaní","s":"SAN","c1":"#212121","c2":"#C60000","f":"Club Sportivo Santaní","e":"deportivo-santani.webp"},"dom-bosco":{"n":"Dom Bosco","s":"DBO","c1":"#28156E","c2":"#FAFAFC","f":"Clube Esportivo Dom Bosco","e":"dom-bosco.webp"},"duque-de-caxias":{"n":"Duque de Caxias","s":"DQC","c1":"#C8102E","c2":"#FFFFFF","f":"Duque de Caxias Futebol Clube"},"el-tanque-sisley":{"n":"El Tanque Sisley","s":"ETS","c1":"#1E5204","c2":"#000000","f":"Club Social y Deportivo El Tanque Sisley","e":"el-tanque-sisley.webp"},"envigado":{"n":"Envigado","s":"ENV","c1":"#EF7F02","c2":"#000000","f":"Envigado Fútbol Club","e":"envigado.webp"},"es-setif":{"n":"ES Sétif","s":"ESS","c1":"#000000","c2":"#000000","f":"Entente Sportive de Sétif","e":"es-setif.webp"},"espigao":{"n":"Espigão","s":"ESP","c1":"#0B3D91","c2":"#FFFFFF","f":"Espigão Esporte Clube (Espigão d'Oeste)"},"estanciano":{"n":"Estanciano","s":"EST","c1":"#000000","c2":"#C60000","f":"Estanciano Esporte Clube"},"estrela-do-norte":{"n":"Estrela do Norte","s":"ESN","c1":"#000000","c2":"#C60000","f":"Estrela do Norte Futebol Clube"},"estudiantes-de-caracas":{"n":"Estudiantes de Caracas","s":"EDC","c1":"#212121","c2":"#C60000","f":"Estudiantes de Caracas Sport Club","e":"estudiantes-de-caracas.webp"},"flamengo-pi":{"n":"Flamengo-PI","s":"FPI","c1":"#000000","c2":"#C60000","f":"Esporte Clube Flamengo (Piauí)"},"floresta-ce":{"n":"Floresta","s":"FLO","c1":"#006838","c2":"#8FCD48","f":"Floresta Esporte Clube","e":"floresta-ce.webp"},"fluminense-de-feira":{"n":"Fluminense de Feira","s":"FLF","c1":"#006838","c2":"#C60000","f":"Fluminense de Feira Futebol Clube","e":"fluminense-de-feira.webp"},"foz-do-iguacu":{"n":"Foz do Iguaçu","s":"FOZ","c1":"#000000","c2":"#C60000","f":"Foz do Iguaçu Futebol Clube"},"fuerza-amarilla":{"n":"Fuerza Amarilla","s":"FAM","c1":"#FFFF00","c2":"#C60000","f":"Fuerza Amarilla Sporting Club","e":"fuerza-amarilla.webp"},"general-diaz":{"n":"General Díaz","s":"GDI","c1":"#212121","c2":"#000000","f":"Club General Díaz","e":"general-diaz.webp"},"genus":{"n":"Genus","s":"GEN","c1":"#000000","c2":"#C60000","f":"Genus Esporte Clube"},"goytacaz":{"n":"Goytacaz","s":"GOY","c1":"#006AAA","c2":"#FAFAFA","f":"Goytacaz Futebol Clube","e":"goytacaz.webp"},"gremio-barueri":{"n":"Grêmio Barueri","s":"GBA","c1":"#0033A0","c2":"#FFFFFF","f":"Grêmio Barueri Futebol"},"guadalajara":{"n":"Guadalajara","s":"GDL","c1":"#EF0107","c2":"#104E8A","f":"Club Deportivo Guadalajara","e":"guadalajara.webp"},"guangzhou":{"n":"Guangzhou Evergrande","s":"GZE","c1":"#F9183E","c2":"#F7F316","f":"Guangzhou Evergrande","e":"guangzhou.webp"},"guarani-de-juazeiro":{"n":"Guarani de Juazeiro","s":"GJU","c1":"#000000","c2":"#C60000","f":"Guarani Esporte Clube (Juazeiro do Norte)"},"guarani-de-palhoca":{"n":"Guarani de Palhoça","s":"GPA","c1":"#1B5E20","c2":"#FFFFFF","f":"Guarani de Palhoça Futebol (Palhoça)"},"guaratingueta":{"n":"Guaratinguetá","s":"GTA","c1":"#C8102E","c2":"#FFFFFF","f":"Guaratinguetá Futebol"},"gurupi":{"n":"Gurupi","s":"GUR","c1":"#000000","c2":"#C60000","f":"Gurupi Esporte Clube","e":"gurupi.webp"},"hekari-united":{"n":"Hekari United","s":"HEK","c1":"#000000","c2":"#C60000","f":"PRK Hekari United"},"hermann-aichinger":{"n":"Hermann Aichinger","s":"HAI","c1":"#1B5E20","c2":"#FFFFFF","f":"Clube Atlético Hermann Aichinger (Ibirama)"},"hienghene":{"n":"Hienghène Sport","s":"HIE","c1":"#000000","c2":"#C60000","f":"AS Hienghène Sport"},"horizonte":{"n":"Horizonte","s":"HOR","c1":"#000000","c2":"#C60000","f":"Horizonte Futebol Clube"},"imbituba":{"n":"Imbituba","s":"IMB","c1":"#0B3D91","c2":"#FFFFFF","f":"Imbituba Futebol Clube (CFZ Imbituba)"},"independiente-fbc":{"n":"Independiente FBC","s":"IFB","c1":"#212121","c2":"#C60000","f":"Club Independiente F.B.C.","e":"independiente-fbc.webp"},"interporto":{"n":"Interporto","s":"INT","c1":"#000000","c2":"#C60000","f":"Interporto Futebol Clube","e":"interporto.webp"},"ipatinga":{"n":"Ipatinga","s":"IPA","c1":"#4CBB17","c2":"#FAFAFC","f":"Ipatinga Futebol Clube"},"iraty":{"n":"Iraty","s":"IRA","c1":"#C8102E","c2":"#FFFFFF","f":"Iraty Sport Club (Irati-PR)"},"j-malucelli":{"n":"J. Malucelli","s":"JMA","c1":"#000000","c2":"#C60000","f":"J. Malucelli Futebol"},"jaguares-de-cordoba":{"n":"Jaguares de Córdoba","s":"JAG","c1":"#329BD4","c2":"#C60000","f":"Jaguares de Córdoba Fútbol Club","e":"jaguares-de-cordoba.webp"},"jeonbuk":{"n":"Jeonbuk Hyundai","s":"JEO","c1":"#27AE60","c2":"#7DCEA0","f":"Jeonbuk Hyundai Motors"},"juan-aurich":{"n":"Juan Aurich","s":"JAU","c1":"#000000","c2":"#C60000","f":"Club Juan Aurich","e":"juan-aurich.webp"},"juazeiro":{"n":"Juazeiro","s":"JUA","c1":"#000000","c2":"#C60000","f":"Juazeiro Social Clube"},"juventus-ac":{"n":"Juventus-AC","s":"JAC","c1":"#7A1F2B","c2":"#FFFFFF","f":"Associação Desportiva Juventus (Rio Branco-AC)"},"jv-lideral":{"n":"JV Lideral","s":"JVL","c1":"#0B3D91","c2":"#FFFFFF","f":"JV Lideral Futebol Clube (Imperatriz)"},"kashima-antlers":{"n":"Kashima Antlers","s":"KAS","c1":"#EF0107","c2":"#060040","f":"Kashima Antlers","e":"kashima-antlers.webp"},"kashiwa-reysol":{"n":"Kashiwa Reysol","s":"KAS","c1":"#000000","c2":"#C60000","f":"Kashiwa Reysol"},"lajeadense":{"n":"Lajeadense","s":"LAJ","c1":"#000000","c2":"#C60000","f":"Clube Esportivo Lajeadense"},"leon-de-huanuco":{"n":"León de Huánuco","s":"LHU","c1":"#000000","c2":"#C60000","f":"Club León de Huánuco","e":"leon-de-huanuco.webp"},"liga-de-loja":{"n":"Liga de Loja","s":"LDL","c1":"#FFFFFF","c2":"#C8102E","f":"Liga Deportiva Universitaria de Loja"},"linense":{"n":"Linense","s":"LIN","c1":"#C60000","c2":"#FAFAFA","f":"Clube Atlético Linense","e":"linense.webp"},"liverpool-eng":{"n":"Liverpool","s":"LIV","c1":"#D11317","c2":"#FFFFFF","f":"Liverpool Football Club","e":"liverpool-eng.webp"},"luziania":{"n":"Luziânia","s":"LUZ","c1":"#000000","c2":"#C60000","f":"Associação Atlética Luziânia"},"moghreb-tetouan":{"n":"Moghreb Tétouan","s":"MAT","c1":"#D71920","c2":"#FFFFFF","f":"Moghreb Athletic Tétouan","e":"moghreb-tetouan.webp"},"mogi-mirim":{"n":"Mogi Mirim","s":"MOG","c1":"#DC0000","c2":"#FAFAFA","f":"Mogi Mirim Esporte Clube","e":"mogi-mirim.webp"},"monte-azul":{"n":"Monte Azul","s":"MAZ","c1":"#000000","c2":"#C60000","f":"Atlético Monte Azul"},"morelia":{"n":"Morelia","s":"MOR","c1":"#FFD011","c2":"#212121","f":"Club Atlético Morelia","e":"morelia.webp"},"nacional-am":{"n":"Nacional-AM","s":"NAM","c1":"#0B3D91","c2":"#FFFFFF","f":"Nacional Futebol Clube (Manaus)"},"nautico-rr":{"n":"Náutico-RR","s":"NRR","c1":"#000000","c2":"#C60000","f":"Náutico Futebol Clube (Roraima)"},"naviraiense":{"n":"Naviraiense","s":"NAV","c1":"#000000","c2":"#C60000","f":"Clube Esportivo Naviraiense"},"novoperario":{"n":"Novoperário","s":"NOV","c1":"#000000","c2":"#FAFAFC","f":"Novoperário Futebol Clube","e":"novoperario.webp"},"paragominas":{"n":"Paragominas","s":"PGM","c1":"#000000","c2":"#C60000","f":"Paragominas Futebol Clube"},"parauapebas":{"n":"Parauapebas","s":"PAR","c1":"#000000","c2":"#C60000","f":"Parauapebas Futebol Clube"},"patriotas":{"n":"Patriotas","s":"PAT","c1":"#CA0034","c2":"#000000","f":"Patriotas Boyacá","e":"patriotas.webp"},"paulista":{"n":"Paulista","s":"PAU","c1":"#C8102E","c2":"#FFFFFF","f":"Paulista Futebol Clube (Jundiaí)"},"penapolense":{"n":"Penapolense","s":"PEN","c1":"#000000","c2":"#C60000","f":"Clube Atlético Penapolense"},"penarol-am":{"n":"Penarol-AM","s":"PAM","c1":"#F2C500","c2":"#111111","f":"Penarol Atlético Clube (Itacoatiara)"},"petrolero":{"n":"Petrolero","s":"PET","c1":"#000000","c2":"#000000","f":"Club Petrolero (Yacuiba)","e":"petrolero.webp"},"placido-de-castro":{"n":"Plácido de Castro","s":"PLA","c1":"#000000","c2":"#C60000","f":"Plácido de Castro Futebol Clube"},"potiguar":{"n":"Potiguar de Mossoró","s":"PTG","c1":"#000000","c2":"#C60000","f":"Associação Cultural e Desportiva Potiguar"},"potyguar-cn":{"n":"Potyguar","s":"POT","c1":"#C8102E","c2":"#FFFFFF","f":"Potyguar Seridoense (Currais Novos)"},"pstc":{"n":"PSTC","s":"PST","c1":"#000000","c2":"#C60000","f":"Clube Atlético Paranavaí"},"puebla":{"n":"Puebla","s":"PUE","c1":"#FFFFFF","c2":"#0032A8","f":"Club Puebla","e":"puebla.webp"},"pumas":{"n":"Pumas","s":"PUM","c1":"#FFFFFF","c2":"#060040","f":"Club Universidad Nacional","e":"pumas.webp"},"quissama":{"n":"Quissamã","s":"QUI","c1":"#000000","c2":"#C60000","f":"Quissamã Futebol Clube"},"raja-casablanca":{"n":"Raja Casablanca","s":"RAJ","c1":"#00CC00","c2":"#FFFFFF","f":"Raja Club Athletic"},"rampla-juniors":{"n":"Rampla Juniors","s":"RAM","c1":"#012801","c2":"#000000","f":"Rampla Juniors Fútbol Club","e":"rampla-juniors.webp"},"real-potosi":{"n":"Real Potosí","s":"RPO","c1":"#0000FF","c2":"#000000","f":"Club Real Potosí","e":"real-potosi.webp"},"real-rr":{"n":"Real-RR","s":"RRR","c1":"#0B3D91","c2":"#FFFFFF","f":"Real Atlético Clube (Caracaraí)"},"red-bull-brasil":{"n":"Red Bull Brasil","s":"RBR","c1":"#000000","c2":"#C60000","f":"Red Bull Brasil","e":"red-bull-brasil.webp"},"rio-branco-sp":{"n":"Rio Branco-SP","s":"RBS","c1":"#111111","c2":"#FFFFFF","f":"Rio Branco Esporte Clube (Americana)"},"rio-claro":{"n":"Rio Claro","s":"RCL","c1":"#0033A0","c2":"#FFFFFF","f":"Rio Claro Futebol Clube"},"river-plate-se":{"n":"River Plate-SE","s":"RPS","c1":"#C8102E","c2":"#FFFFFF","f":"River Plate Esporte Clube (Carmópolis)"},"rondoniense":{"n":"Rondoniense","s":"RON","c1":"#000000","c2":"#C60000","f":"Rondoniense Social Clube","e":"rondoniense.webp"},"rondonopolis":{"n":"Rondonópolis","s":"ROO","c1":"#000000","c2":"#C60000","f":"Rondonópolis Esporte Clube"},"san-luis-mex":{"n":"San Luis","s":"SLU","c1":"#C8102E","c2":"#FFFFFF","f":"San Luis Fútbol Club","e":"san-luis-mex.webp"},"san-martin-per":{"n":"San Martín","s":"SMA","c1":"#000000","c2":"#000000","f":"Universidad San Martín de Porres","e":"san-martin-per.webp"},"sanfrecce-hiroshima":{"n":"Sanfrecce Hiroshima","s":"SAN","c1":"#69519F","c2":"#F9BED4","f":"Sanfrecce Hiroshima","e":"sanfrecce-hiroshima.webp"},"santa-cruz-rn":{"n":"Santa Cruz-RN","s":"SCR","c1":"#000000","c2":"#C60000","f":"Santa Cruz Futebol Clube (Santa Cruz-RN)"},"santa-helena":{"n":"Santa Helena","s":"SHE","c1":"#C8102E","c2":"#FFFFFF","f":"Santa Helena Esporte Clube (Santa Helena de Goiás)"},"santa-quiteria":{"n":"Santa Quitéria","s":"SQT","c1":"#0B3D91","c2":"#FFFFFF","f":"Santa Quitéria Futebol Clube (Santa Quitéria-MA)"},"santa-rita":{"n":"Santa Rita","s":"SRT","c1":"#000000","c2":"#C60000","f":"Santa Rita Futebol Clube"},"santiago-wanderers":{"n":"Santiago Wanderers","s":"SWA","c1":"#12592D","c2":"#FAFAFC","f":"Santiago Wanderers","e":"santiago-wanderers.webp"},"santos-laguna":{"n":"Santos Laguna","s":"SLA","c1":"#15926D","c2":"#00331B","f":"Club Santos Laguna","e":"santos-laguna.webp"},"sao-domingos-se":{"n":"São Domingos","s":"SDO","c1":"#1B5E20","c2":"#FFFFFF","f":"Associação Desportiva São Domingos (São Domingos-SE)"},"sao-francisco-pa":{"n":"São Francisco-PA","s":"SFP","c1":"#000000","c2":"#C60000","f":"São Francisco Futebol Clube (Santarém)"},"sao-jose-ap":{"n":"São José-AP","s":"SJA","c1":"#0B3D91","c2":"#FFFFFF","f":"São José Esporte Clube (Macapá)"},"sao-mateus":{"n":"São Mateus","s":"SMT","c1":"#0B3D91","c2":"#FFFFFF","f":"Associação Atlética São Mateus (São Mateus-ES)"},"sao-raimundo-pa":{"n":"São Raimundo-PA","s":"SRP","c1":"#000000","c2":"#C60000","f":"São Raimundo Esporte Clube (Santarém)"},"sapucaiense":{"n":"Sapucaiense","s":"SAP","c1":"#0B3D91","c2":"#FFFFFF","f":"Sociedade Esportiva Sapucaiense (Sapucaia do Sul)"},"seongnam":{"n":"Seongnam","s":"SEO","c1":"#000000","c2":"#C60000","f":"Seongnam Ilhwa Chunma"},"serra":{"n":"Serra","s":"SER","c1":"#0033A0","c2":"#FFFFFF","f":"Serra Futebol Clube"},"sertaozinho":{"n":"Sertãozinho","s":"SER","c1":"#C8102E","c2":"#FFFFFF","f":"Sertãozinho Futebol Clube"},"sete-de-dourados":{"n":"Sete de Dourados","s":"SET","c1":"#000000","c2":"#C60000","f":"Sete de Setembro Esporte Clube","e":"sete-de-dourados.webp"},"sinop":{"n":"Sinop","s":"SIN","c1":"#0093EC","c2":"#FAFAFC","f":"Sinop Futebol Clube","e":"sinop.webp"},"sobradinho":{"n":"Sobradinho","s":"SOB","c1":"#000000","c2":"#C60000","f":"Sobradinho Esporte Clube"},"sport-alagoano":{"n":"Sport-AL","s":"SPA","c1":"#000000","c2":"#C60000","f":"Sport-AL"},"sport-boys-warnes":{"n":"Sport Boys Warnes","s":"SBW","c1":"#000000","c2":"#C60000","f":"Club Sport Boys Warnes","e":"sport-boys-warnes.webp"},"sport-rosario":{"n":"Sport Rosario","s":"SRO","c1":"#212121","c2":"#C60000","f":"Club Sport Rosario","e":"sport-rosario.webp"},"team-wellington":{"n":"Team Wellington","s":"WEL","c1":"#000000","c2":"#F7AA25","f":"Team Wellington","e":"team-wellington.webp"},"tecos":{"n":"Estudiantes Tecos","s":"TEC","c1":"#FFCC00","c2":"#C8102E","f":"Estudiantes Tecos","e":"tecos.webp"},"tigres-do-brasil":{"n":"Tigres do Brasil","s":"TIG","c1":"#000000","c2":"#C60000","f":"Esporte Clube Tigres do Brasil","e":"tigres-do-brasil.webp"},"tijuana":{"n":"Tijuana","s":"TIJ","c1":"#EF0107","c2":"#E1E1E1","f":"Club Tijuana","e":"tijuana.webp"},"tp-mazembe":{"n":"TP Mazembe","s":"MAZ","c1":"#000000","c2":"#000000","f":"Tout Puissant Mazembe"},"trujillanos":{"n":"Trujillanos","s":"TRU","c1":"#B1381D","c2":"#000000","f":"Trujillanos Fútbol Club","e":"trujillanos.webp"},"tupi":{"n":"Tupi","s":"TUP","c1":"#010101","c2":"#FAFAFA","f":"Tupi Football Club","e":"tupi.webp"},"uberaba":{"n":"Uberaba","s":"UBE","c1":"#C8102E","c2":"#FFFFFF","f":"Uberaba Sport Club (Uberaba-MG)"},"uniao-barbarense":{"n":"União Barbarense","s":"UNB","c1":"#000000","c2":"#C60000","f":"União Agrícola Barbarense Futebol Clube"},"union-comercio":{"n":"Unión Comercio","s":"UCO","c1":"#000000","c2":"#C60000","f":"Club Unión Comercio","e":"union-comercio.webp"},"union-san-felipe":{"n":"Unión San Felipe","s":"USF","c1":"#C22222","c2":"#C22222","f":"Club Unión San Felipe","e":"union-san-felipe.webp"},"universidad-de-concepcion":{"n":"Universidad de Concepción","s":"UDC","c1":"#0C4DA2","c2":"#FBE805","f":"Club Deportivo Universidad de Concepción","e":"universidad-de-concepcion.webp"},"universitario-de-sucre":{"n":"Universitario de Sucre","s":"USU","c1":"#212121","c2":"#000000","f":"Club Universitario (Sucre)","e":"universitario-de-sucre.webp"},"veranopolis":{"n":"Veranópolis","s":"VER","c1":"#1C60AA","c2":"#00A859","f":"Veranópolis Esporte Clube Recreativo e Cultural","e":"veranopolis.webp"},"vilhena":{"n":"Vilhenense","s":"VIL","c1":"#000000","c2":"#C60000","f":"Vilhena Esporte Clube"},"vitoria-da-conquista":{"n":"Vitória da Conquista","s":"VDC","c1":"#000000","c2":"#C60000","f":"Esporte Clube Primeiro Passo Vitória da Conquista"},"votoraty":{"n":"Votoraty","s":"VOT","c1":"#0B3D91","c2":"#FFFFFF","f":"Votoraty Futebol Clube (Votorantim)"},"western-sydney":{"n":"Western Sydney Wanderers","s":"WSW","c1":"#C60000","c2":"#C9B177","f":"Western Sydney Wanderers FC","e":"western-sydney.webp"},"yaracuyanos":{"n":"Yaracuyanos","s":"YAR","c1":"#FFFFFF","c2":"#0000FF","f":"Yaracuyanos Fútbol Club","e":"yaracuyanos.webp"},"zulia":{"n":"Zulia","s":"ZUL","c1":"#0000FC","c2":"#C60000","f":"Zulia Fútbol Club","e":"zulia.webp"}},"n":{"bra1|2010":380,"bra1|2011":380,"bra1|2012":380,"bra1|2013":380,"bra1|2014":380,"bra1|2015":380,"bra1|2016":379,"bra1|2017":380,"bra1|2018":380,"bra1|2019":380,"bra2|2010":380,"bra2|2011":380,"bra2|2012":380,"bra2|2013":380,"bra2|2014":380,"bra2|2015":380,"bra2|2016":380,"bra2|2017":380,"bra2|2018":380,"bra2|2019":380,"car|2010":131,"car|2011":126,"car|2012":128,"car|2013":126,"car|2014":126,"car|2015":126,"car|2016":127,"car|2017":109,"car|2018":103,"car|2019":103,"cat|2010":98,"cat|2011":98,"cat|2012":96,"cat|2013":96,"cat|2014":89,"cat|2015":89,"cat|2016":92,"cat|2017":92,"cat|2018":91,"cat|2019":93,"cdb|2010":116,"cdb|2011":111,"cdb|2012":111,"cdb|2013":156,"cdb|2014":157,"cdb|2015":156,"cdb|2016":162,"cdb|2017":120,"cdb|2018":120,"cdb|2019":120,"cwc|2010":8,"cwc|2011":8,"cwc|2012":8,"cwc|2013":8,"cwc|2014":8,"cwc|2015":8,"cwc|2016":8,"cwc|2017":8,"cwc|2018":8,"cwc|2019":8,"lib|2010":138,"lib|2011":138,"lib|2012":138,"lib|2013":138,"lib|2014":138,"lib|2015":138,"lib|2016":138,"lib|2017":156,"lib|2018":156,"lib|2019":155,"pau|2010":202,"pau|2011":201,"pau|2012":201,"pau|2013":202,"pau|2014":158,"pau|2015":158,"pau|2016":158,"pau|2017":120,"pau|2018":121,"pau|2019":121,"rec|2010":2,"rec|2011":2,"rec|2012":2,"rec|2013":2,"rec|2014":2,"rec|2015":2,"rec|2016":2,"rec|2017":2,"rec|2018":2,"rec|2019":2,"sul|2010":76,"sul|2011":76,"sul|2012":92,"sul|2013":92,"sul|2014":92,"sul|2015":92,"sul|2016":90,"sul|2017":106,"sul|2018":106,"sul|2019":105,"asiq|2011":19,"can|2010":29,"wc|2010":64,"canq|2012":134,"eurq|2012":248,"asi|2011":32,"ouro|2011":25,"wcq|2014":804,"ca|2011":26,"canq|2013":60,"can|2012":32,"ofc|2012":16,"euro|2012":31,"arab|2012":19,"can|2013":32,"asiq|2015":60,"ouro|2013":25,"canq|2015":125,"wc|2014":64,"eurq|2016":268,"asi|2015":32,"can|2015":32,"wcq|2018":853,"ouro|2015":28,"ca|2015":26,"canq|2017":144,"ca|2016":34,"ofc|2016":15,"asiq|2019":87,"euro|2016":51,"can|2017":32,"canq|2019":144,"ouro|2017":27,"wc|2018":64,"cnl|2019":169,"unl|2018":142,"asi|2019":51,"eurq|2020":250,"wcq|2022":135,"ca|2019":26,"ouro|2019":31,"can|2019":52,"canq|2021":56}};
+/* abertura: só clubes de 2020 a 2026 (times.json e partidas.json); 2010 a 2019 vêm logo depois, em ensureAntigos() */
 async function loadData(){
-  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos de 2010 a 2026…</p></div>`;
-  const got = [0, 0], W = [0.4, 0.6];
-  const prog = () => { const p = $("#lprog"); if(p) p.style.width = Math.round((got[0] * W[0] + got[1] * W[1]) * 100) + "%"; };
-  const [T, P, Q] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", x => { got[0] = x; prog(); }), getJSON("dados/partidas-2010.json", x => { got[1] = x; prog(); })]);
-  TEAMS = Object.assign({}, Q.t || {}, T); TAB = Object.assign({}, Q.tab || {}, P.tab || {});
-  Object.assign(CHX, Q.champ || {});
-  ingest(rowsOf(Q, Q.notas || {}).concat(rowsOf(P, P.notas || P.notes || {}), CLASSICS));
+  $("#view").innerHTML = `<div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos…</p></div>`;
+  const prog = x => { const p = $("#lprog"); if(p) p.style.width = Math.round(x * 100) + "%"; };
+  const [T, P] = await Promise.all([getJSON("dados/times.json"), getJSON("dados/partidas.json", prog)]);
+  TEAMS = Object.assign({}, IDX10.t, T); TAB = Object.assign({}, P.tab || {});
+  ingest(rowsOf(P, P.notas || P.notes || {}).concat(CLASSICS));
 }
 /* seleções e bandeiras: em segundo plano, uma vez só (sempre a mesma promise) */
 let SEL_READY = false, SEL_FAIL = false, SEL_P = null;
 function ensureSel(){
   if(SEL_P) return SEL_P;
-  SEL_P = Promise.all([getJSON("dados/selecoes.json"), getJSON("dados/selecoes-2010.json")]).then(([S, S0]) => {
-    Object.assign(TEAMS, S0.t || {}, S.t);
-    ingest(rowsOf(S0, S0.notas || {}).concat(rowsOf(S, S.notas || {})));
+  SEL_P = getJSON("dados/selecoes.json").then(S => {
+    Object.assign(TEAMS, S.t);
+    ingest(rowsOf(S, S.notas || {}));
     SEL_READY = true;
     if(state.user && state.user.sel && !TEAMS[state.user.sel]){ delete state.user.sel; save(); }
     greet();
@@ -1469,6 +1513,51 @@ function waitSel(el){
   (el || $("#view")).innerHTML = loadingSel();
   const n = RN;
   ensureSel().then(() => { if(RN === n && !SEL_FAIL) render(); });
+}
+/* jogos de 2010 a 2019 (partidas-2010.json e selecoes-2010.json): em segundo plano logo depois da primeira tela,
+   uma vez só (sempre a mesma promise, como ensureSel). Os dois arquivos descem juntos; as seleções antigas entram depois das atuais. */
+let ANT_READY = false, ANT_FAIL = false, ANT_P = null;
+const ANT_IN = {q: false, s: false};
+function ensureAntigos(){
+  if(ANT_P) return ANT_P;
+  const pS0 = getJSON("dados/selecoes-2010.json").catch(() => null);
+  ANT_P = getJSON("dados/partidas-2010.json").then(Q => {
+    Object.entries(Q.t || {}).forEach(([k, v]) => { if(!TEAMS[k]) TEAMS[k] = v; });
+    Object.entries(Q.tab || {}).forEach(([k, v]) => { if(!(k in TAB)) TAB[k] = v; });
+    Object.assign(CHX, Q.champ || {});
+    ingest(rowsOf(Q, Q.notas || {})); ANT_IN.q = true;
+    return Promise.all([ensureSel(), pS0]);
+  }).then(([, S0]) => {
+    if(!S0) throw new Error("selecoes-2010");
+    if(!SEL_FAIL){ Object.entries(S0.t || {}).forEach(([k, v]) => { if(!TEAMS[k]) TEAMS[k] = v; }); ingest(rowsOf(S0, S0.notas || {})); ANT_IN.s = true; }
+    ANT_READY = true;
+  }).catch(() => { ANT_FAIL = true; });
+  return ANT_P;
+}
+const loadingAnt = () => `<div class="card empty selwait"><span class="spin" aria-hidden="true"></span>${ANT_FAIL ? "Não deu para carregar os jogos de 2010 a 2019 agora." : "Carregando jogos de 2010 a 2019…"}</div>`;
+/* tela que depende dos jogos antigos: mostra o aviso e desenha de novo quando chegarem, se a pessoa ainda estiver nela */
+function waitAnt(el){
+  if(el) el.innerHTML = loadingAnt();
+  else { $("#view").innerHTML = (stack.length ? `<button class="back" id="back">‹ Voltar</button>` : "") + loadingAnt(); const bk = $("#back"); if(bk) bk.onclick = back; }
+  const n = RN;
+  ensureAntigos().then(() => { if(RN === n) render(); });
+}
+/* jogos de 2010 a 2019 de uma temporada (pelo índice), enquanto eles não chegam */
+const antN = (c, s) => (isNat(c) ? ANT_IN.s : ANT_IN.q) ? 0 : (IDX10.n[c + "|" + s] || 0);
+const antSeasons = ok => ANT_READY ? [] : Object.keys(IDX10.n).map(k => k.split("|")).filter(([c]) => ok(c)).map(([, y]) => +y);
+/* quais telas esperam os jogos antigos */
+function needAnt(top){
+  if(ANT_READY || ANT_FAIL) return false;
+  const miss = id => !!id && !MI.has(id);
+  if(top){
+    if(top.k === "time" || top.k === "h2h" || top.k === "comp" || top.k === "jog") return true;
+    if(top.k === "temp") return +String(top.id).split("|")[1] < 2020;
+    if(top.k === "lista"){ const l = allLists().find(x => x.id === top.id); return !!l && l.items.some(miss); }
+    return false;
+  }
+  if(tab === "diario") return Object.keys(state.logs).some(miss) || state.favs.some(miss);
+  if(tab === "listas") return state.lists.some(l => l.items.some(miss));
+  return false;
 }
 function searchKey(m){
   if(m._q) return m._q;
@@ -1497,6 +1586,7 @@ function render(){
   $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   greet();
   const top = stack[stack.length - 1];
+  if(needAnt(top)){ waitAnt(); return; }
   if(top) ({jogo:viewJogo, lista:viewLista, time:viewTime, h2h:viewH2H, comp:viewComp, temp:viewTemp, jog:viewJogador})[top.k](top.id, top);
   else ({inicio:viewInicio, explorar:viewExplorar, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
 }
@@ -1563,7 +1653,9 @@ const saveOk = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); re
    Ficam só neste aparelho, no IndexedDB (cabe muito mais que o localStorage).
    No registro do jogo vai só a lista de códigos (l.fotos); cada foto tem a versão grande e a miniatura (código + "t").
    Se o IndexedDB não abrir, a foto vai menor, dentro do próprio registro (data:image/jpeg). */
-const FOTO_MAX = 6;
+/* grátis: 1 foto por jogo; Sócio Golbook: quantas quiser. Quem deixa de ser sócio não perde nenhuma (só não adiciona além de 1). */
+const FOTO_GRATIS = 1;
+const fotoMax = () => camOn() ? Infinity : FOTO_GRATIS;
 const FOTO = {db: null, cache: new Map()};
 FOTO.open = () => FOTO.db || (FOTO.db = new Promise((res, rej) => {
   const t = setTimeout(() => rej(new Error("demorou")), 4000);
@@ -1585,7 +1677,7 @@ const fotoDel = k => { FOTO.cache.delete(k); FOTO.cache.delete(k + "t"); return 
 const fotoGet = k => FOTO.cache.has(k) ? Promise.resolve(FOTO.cache.get(k))
   : idbReq("readonly", st => st.get(k)).then(v => { if(okImg(v)){ FOTO.cache.set(k, v); return v; } return null; }, () => null);
 const isFotoId = x => typeof x === "string" && /^f[a-z0-9]{6,24}$/.test(x);
-const fotosDe = l => l && Array.isArray(l.fotos) ? l.fotos.filter(x => isFotoId(x) || okImg(x)).slice(0, FOTO_MAX) : [];
+const fotosDe = l => l && Array.isArray(l.fotos) ? l.fotos.filter(x => isFotoId(x) || okImg(x)) : [];
 const fotoId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 /* miniatura (th) ou foto grande; o que ainda não está na memória carrega depois (fillFotos) */
 function fotoImg(f, th, alt){
@@ -1662,9 +1754,13 @@ function capaCores(u){
   if(k === "cor") return [u.cor || "#ffd84a", "#101820"];
   return [T.c1, T.c2];
 }
+/* "como quer ser chamado", se preenchido */
+const nomeDe = u => String((u && u.nome) || "").trim();
+const nomeOuArroba = u => nomeDe(u) || "@" + ((u && u.name) || "");
 function avatar(u, size){
   const T = TEAMS[u.team] || TEAMS[u.sel] || {c1:"#2d5641", c2:"#fff"}, mb = TEAMS[u.team] ? u.team : TEAMS[u.sel] ? u.sel : "";
-  const ini = (u.nome || u.name || "?").trim().split(/[\s.]+/).slice(0, 2).map(x => x[0] || "").join("").toUpperCase();
+  /* uma letra só: a primeira do nome, ou do @ */
+  const ini = ([...(nomeDe(u) || String(u.name || "").replace(/^[^\p{L}\p{N}]+/u, ""))][0] || "?").toUpperCase();
   const ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
   return `<span class="ava ${size || ""}">${u.foto ? `<img src="${u.foto}" alt="">` : `<span class="mono" style="background:${T.c1};color:${ink}">${esc(ini)}</span>`}${mb ? `<span class="ava-b">${badge(mb, "xs")}</span>` : ""}</span>`;
 }
@@ -1715,6 +1811,7 @@ function onbSection(key, d, edit){
       <div class="field"><span class="lab">Onde você mais vê jogo</span><div class="seg" id="oOnde">${Object.keys(ONDE).map(k => `<button data-o="${k}" class="${(d.assiste || "casa") === k ? "on" : ""}">${ONDE[k]}</button>`).join("")}</div><div class="fhelp">Vira o padrão quando você dá nota rápida.</div></div>
       <div class="field"><label for="oEst">Estádio do coração <span class="opt">(opcional)</span></label><input type="text" id="oEst" maxlength="50" placeholder="ex.: Heriberto Hülse" value="${esc(d.estadio || "")}" list="oEstL"><datalist id="oEstL">${[...new Set(MATCHES.filter(m => m.h === d.team && m.stadium).map(m => m.stadium))].slice(0, 12).map(v => `<option value="${esc(v)}">`).join("")}</datalist></div>
       <div class="field"><label for="oBio">Bio <span class="opt">(opcional)</span></label><textarea id="oBio" maxlength="160" placeholder="Uma frase sobre você e o futebol">${esc(d.bio || "")}</textarea></div>
+      ${edit ? `<label class="switch"><input type="checkbox" id="oLem" ${d.semLembr ? "" : "checked"}><span class="sw" aria-hidden="true"></span><span>Mostrar lembranças</span></label><div class="fhelp">No aniversário de um jogo marcante que você viu ao vivo, ele aparece no Início. Só para o Sócio Golbook.</div>` : ""}
     </div>`;
   if(key === "visual") return `<div class="osec" data-sec="visual">
       <div class="field"><span class="lab">Foto de perfil</span><div class="photo"><span id="oAva">${avatar(d, "lg")}</span><div style="display:flex;flex-direction:column;gap:8px"><label class="btn sm" for="oFoto" style="margin:0;color:var(--ink)">Escolher foto</label><input type="file" id="oFoto" accept="image/*" hidden>${d.foto ? `<button class="btn sm ghost" id="oFotoRm">Tirar foto</button>` : ""}</div></div></div>
@@ -1739,6 +1836,7 @@ function renderOnb(edit, foco){
     set("nome", v("oNome")); set("nasc", v("oNasc")); set("uf", v("oUf")); set("cidade", v("oCid"));
     if($("#oUser")) d.name = $("#oUser").value.trim().toLowerCase().replace(/\s+/g, ".");
     if($("#oCidPub")) d.cidadePub = $("#oCidPub").checked;
+    if($("#oLem")) d.semLembr = !$("#oLem").checked;
     set("desde", v("oDesde")); set("idolo", v("oIdolo")); set("estadio", v("oEst")); set("bio", v("oBio")); set("cor", v("oCor"));
   };
   const nascMsg = msg => { const h = $("#oNascH"); if(h){ h.textContent = msg || NASC_HELP; h.classList.toggle("bad", !!msg); } };
@@ -1853,7 +1951,7 @@ function renderOnb(edit, foco){
       /* "nenhum": só fica marcado se não houver escolha; sem time, não há sócio-torcedor */
       if(state.user.team && TEAMS[state.user.team]) state.user.semTime = false; else state.user.team = "";
       if(state.user.sel) state.user.semSel = false;
-      ["semTime", "semSel"].forEach(k => { if(!state.user[k]) delete state.user[k]; });
+      ["semTime", "semSel", "semLembr"].forEach(k => { if(!state.user[k]) delete state.user[k]; });
       if(!state.user.team) delete state.user.socio;
       if(state.user.capa === "foto" && !okImg(state.user.capaFoto)) state.user.capa = "time";
       if(!saveOk() && state.user.capaFoto){ delete state.user.capaFoto; if(state.user.capa === "foto") state.user.capa = "time"; save(); toast("A foto da capa não coube no aparelho. Tente outra imagem."); }
@@ -2016,6 +2114,13 @@ function selSection(){
   const sj = (BYTEAM.get(sel) || []).filter(m => m.date && m.date <= today && played(m)).slice(0, 10);
   return sj.length ? `<h2>Sua seleção <button class="lnk" data-team="${sel}">Todos ${doT(sel)} ${esc(TN(sel))}</button></h2><div class="hs">${sj.map(m => miniCard(m)).join("")}</div>` : "";
 }
+function ndHTML(){
+  const md = today.slice(5);
+  const w = c => { const i = CORDER.indexOf(c); return i < 0 ? 99 : i; };
+  const nd = MATCHES.filter(m => m.date && m.date.slice(5) === md && m.date < today)
+    .sort((a, b) => (isMine(b) - isMine(a)) || w(a.c) - w(b.c) || b.date.localeCompare(a.date)).slice(0, 10);
+  return nd.length ? `<h2>Neste dia <small>em outros anos</small></h2><div class="hs">${nd.map(m => miniCard(m, true)).join("")}</div>` : "";
+}
 /* jogo mais recente da base nas competições principais (para quem não escolheu time) */
 const ultimoJogo = () => MATCHES.filter(m => m.date && m.date <= today && played(m) && ["bra1","lib","cdb","sul","wc","ca","euro","cwc"].includes(m.c))
   .sort((a, b) => b.date.localeCompare(a.date) || (b.hora || "").localeCompare(a.hora || ""))[0] || null;
@@ -2026,7 +2131,7 @@ function viewInicio(){
   const mine = meus[0] || (my ? null : ultimoJogo());
   const hr = new Date().getHours();
   const oi = hr >= 5 && hr < 12 ? "Bom dia" : hr >= 12 && hr < 18 ? "Boa tarde" : "Boa noite";
-  let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(firstName())}.</div></div>`;
+  let html = `<div class="hello"><div class="day">${DIAS[_d.getDay()]}, ${_d.getDate()} de ${MESL[_d.getMonth()]}</div><div class="hi">${oi}, ${esc(firstName())}.</div></div><div id="lemSec"></div>`;
   if(mine){
     const lg = state.logs[mine.id];
     html += `<div class="pitch mhero" ${zAttr(mine)}>
@@ -2047,12 +2152,8 @@ function viewInicio(){
   /* sua seleção (as seleções chegam depois da primeira tela) */
   if(state.user.sel){ if(my !== state.user.sel) html += `<div id="selSec">${SEL_READY ? selSection() : `<h2>Sua seleção</h2>${loadingSel()}`}</div>`; }
   else if(!state.user.semSel) html += `<div class="card selask"><div><b>Torce pra alguma seleção?</b><span>Os jogos dela aparecem aqui e no seu diário.</span></div><button class="btn sm" id="askSel">Escolher</button></div>`;
-  /* neste dia, em anos anteriores */
-  const md = today.slice(5);
-  const w = c => { const i = CORDER.indexOf(c); return i < 0 ? 99 : i; };
-  const nd = MATCHES.filter(m => m.date && m.date.slice(5) === md && m.date < today)
-    .sort((a, b) => (isMine(b) - isMine(a)) || w(a.c) - w(b.c) || b.date.localeCompare(a.date)).slice(0, 10);
-  if(nd.length) html += `<h2>Neste dia <small>em outros anos</small></h2><div class="hs">${nd.map(m => miniCard(m, true)).join("")}</div>`;
+  /* neste dia, em anos anteriores (espera os jogos de 2010 a 2019) */
+  html += `<div id="ndSec">${ANT_READY || ANT_FAIL ? ndHTML() : ""}</div>`;
   /* da galera */
   const fd = FEED.map((f, i) => [f, i]).filter(([f]) => M(f.match)).sort((a, b) => b[0].d.localeCompare(a[0].d)).slice(0, 2);
   if(fd.length) html += `<h2>Da galera <button class="lnk" id="toFeed">Ver tudo</button></h2><div class="list">${fd.map(([f, i]) => feedCard(f, i)).join("")}</div>`;
@@ -2065,6 +2166,14 @@ function viewInicio(){
     ensureSel().then(() => { if(!TEAMS[state.user.team] && tab === "inicio" && !stack.length && $("#view").contains(document.querySelector(".hello"))) rerender(); else if(box && box.isConnected){ box.innerHTML = selSection(); bindCommon(box); } });
   }
   const tf = $("#toFeed"); if(tf) tf.onclick = () => go("feed");
+  lemFill();
+  if(!ANT_READY && !ANT_FAIL){
+    ensureAntigos().then(() => {
+      /* time do perfil que só tem jogos de 2010 a 2019: desenha o Início de novo */
+      if(my && !meus.length && (BYTEAM.get(my) || []).length && tab === "inicio" && !stack.length && document.querySelector(".hello")){ rerender(); return; }
+      const b = $("#ndSec"); if(b && b.isConnected){ b.innerHTML = ndHTML(); bindCommon(b); }
+    });
+  }
   const qk = $("#quick");
   if(qk) qk.querySelectorAll("button").forEach(b => b.onclick = () => quickRate(mine.id, +b.dataset.n));
 }
@@ -2092,15 +2201,16 @@ function viewExplorar(){
     <div id="lista"></div>
     <p class="fine" id="fontes"></p>`;
   /* conta de verdade quantos placares têm duas ou mais fontes (a fonte de cada jogo aparece na página dele) */
-  {
+  const fontes = () => {
     const P = MATCHES.filter(m => m.c !== "cl" && played(m) && m.src), um = P.filter(m => !m.src.includes(",")).length;
     const pct = P.length ? Math.floor((P.length - um) / P.length * 100) : 0;
     $("#fontes").textContent = `Placares de 2010 a 2026: ${pct}% conferidos em duas ou mais fontes (Wikipédia, ESPN, RSSSF, base de dados do Brasileirão, súmulas da Federação Catarinense e base de resultados internacionais). ${um ? `${um.toLocaleString("pt-BR")} ${um === 1 ? "jogo tem" : "jogos têm"} uma fonte só, indicada na página do jogo. ` : ""}Escudos e bandeiras: Wikipédia / Wikimedia Commons.`;
-  }
+  };
+  fontes();
 
   function drawFilters(){
     const base = MATCHES.filter(m => m.c !== "cl" && (fc === "todos" ? inScope(m.c) : m.c === fc) && (!ft || m.h === ft || m.a === ft));
-    const seasons = fc === "cl" ? [] : [...new Set(base.map(m => m.s))].sort((a, b) => b - a);
+    const seasons = fc === "cl" ? [] : [...new Set(base.map(m => m.s).concat(ft ? [] : antSeasons(c => c !== "cl" && (fc === "todos" ? inScope(c) : c === fc))))].sort((a, b) => b - a);
     if(fs !== "todas" && !seasons.includes(+fs)) fs = "todas";
     $("#cSeas").innerHTML = seasons.length ? [`<button data-s="todas" class="${fs === "todas" ? "on" : ""}">Todas</button>`].concat(seasons.map(s => `<button data-s="${s}" class="${String(fs) === String(s) ? "on" : ""}">${fc === "todos" ? s : sLbl(fc, s)}</button>`)).join("") : "";
     $("#cSeas").style.display = seasons.length ? "" : "none";
@@ -2128,11 +2238,11 @@ function viewExplorar(){
     let lista, group, ctx = false;
     const byTeam = L => L.filter(m => (!ft || m.h === ft || m.a === ft) && (!fo || m.h === fo || m.a === fo));
     $("#xFil").style.display = q ? "none" : "";
-    if(q && !SEL_READY && !SEL_FAIL){
-      /* a busca procura em clubes e seleções: espera as seleções chegarem */
+    if(!ANT_READY && !ANT_FAIL && (q || (fs !== "todas" && +fs < 2020))){
+      /* a busca procura em todos os anos, clubes e seleções; ano de 2010 a 2019: espera esses jogos chegarem */
       $("#xTeams").innerHTML = ""; $("#hBox").innerHTML = ""; $("#todosT").textContent = "";
-      const L = $("#lista"); L.innerHTML = loadingSel();
-      ensureSel().then(() => { if(L.isConnected && busca.trim()) drawList(); });
+      const L = $("#lista"); L.innerHTML = loadingAnt();
+      ensureAntigos().then(() => { if(L.isConnected){ drawFilters(); drawList(); fontes(); } });
       return;
     }
     if(q){
@@ -2164,6 +2274,8 @@ function viewExplorar(){
     pagedList($("#lista"), lista, {group, ctx, empty: q ? "Nenhum jogo encontrado." : "Nenhum jogo com esses filtros."});
   }
   drawFilters(); drawList();
+  /* quando os jogos de 2010 a 2019 chegarem, a lista e os filtros se completam sozinhos */
+  if(!ANT_READY && !ANT_FAIL){ const rn = RN; ensureAntigos().then(() => { if(RN !== rn || !$("#cSeas")) return; const y = window.scrollY; drawFilters(); drawList(); fontes(); window.scrollTo(0, y); }); }
   $$("#cComp [data-c]").forEach(b => b.onclick = () => { fc = b.dataset.c; ff = "todas"; if(fc === "cl") fs = "todas"; $$("#cComp [data-c]").forEach(x => x.classList.toggle("on", x === b)); drawFilters(); drawList(); });
 }
 function drawCamps(){
@@ -2172,11 +2284,12 @@ function drawCamps(){
     const last = [...CHAMP.values()].filter(x => x.c === c).sort((a, b) => b.s - a.s)[0];
     return `<button class="card cc" data-comp="${c}" style="--cc:${CCOL[c]}">${clogo(c)}
       <div class="cn">${esc(c === "cl" ? "Finais históricas" : chip(c))}</div>
-      <div class="cm">${c === "cl" ? "antes de 2020" : plural(L.length, "jogo", "jogos")}</div>
+      <div class="cm">${c === "cl" ? "antes de 2020" : plural(L.length + Object.keys(IDX10.n).filter(k => k.split("|")[0] === c).reduce((n, k) => n + antN(c, k.split("|")[1]), 0), "jogo", "jogos")}</div>
       ${last ? `<div class="ch">${badge(last.ch, "xs")}<span><b>${esc(TEAMS[last.ch].n)}</b><br>${campe(last.ch)} ${sLbl(c, last.s)}</span></div>` : ""}
     </button>`;
   }).join("") + `</div>`;
   bindCommon($("#xBody"));
+  if(!ANT_READY && !ANT_FAIL){ const rn = RN; ensureAntigos().then(() => { if(RN === rn && xs === "camps" && $("#xBody .cgrid")) drawCamps(); }); }
 }
 /* ---------- vezes que você assistiu ----------
    cada registro tem vz: [{t:"vivo"|"reprise", d:"AAAA-MM-DD", o:"estadio"|"casa"|"bar"}].
@@ -2449,7 +2562,7 @@ function migrateLog(m, D, l){
 async function migrateAll(){
   const has = l => Object.keys(l.pn || {}).some(isOld) || (l.cq && isOld(l.cq));
   if(!Object.values(state.logs).some(has)) return;
-  await ensureSel();
+  await ensureAntigos();
   let ch = false;
   for(const [id, l] of Object.entries(state.logs)){
     const m = M(id); if(!m || !has(l) || !escFile(m)) continue;
@@ -2457,9 +2570,19 @@ async function migrateAll(){
   }
   if(ch){ save(); if(!$("#sheet").classList.contains("show")) rerender(); }
 }
-/* jogadores.json: só carrega quando precisa (página do jogador) */
-let JGP = null;
-const getJG = () => JGP || (JGP = getJSON("dados/jogadores.json").then(o => o.j || {}).catch(e => { JGP = null; throw e; }));
+/* jogadores: só carrega quando precisa (página do jogador), e só as partes necessárias */
+/* jogadores.json foi dividido em 50 partes pelos dois últimos caracteres do código (dados/jogadores-00.json a -49.json).
+   No Golbook publicado cada parte fica guardada à parte; JGB diz onde está cada uma. */
+const JGB = {"00":"4928ef6bf01df78d649705b59769ff4d","01":"f14abbf3c71570f05da4fe5f1c3624a0","02":"865906a3a3063857efd348acdb7f6408","03":"cab8516430a4991d2e2df993a23f61b0","04":"4b2c9979b6845c6ed4119431f63c2496","05":"3bd8697901882549769c35d311848571","06":"1cda723ec9e21a2815f36cf852792c79","07":"6ce7abb2ec7cea34d8e3c7dfcc1e9766","08":"6308d2088fe5d1d08595aabd58aa068b","09":"ffeefeeb05a29cd2ee8fe1479b77585d","10":"54350e3982efd5686146c85f250bd89f","11":"9d33273bebdc2bcb8b30ee335f84ec46","12":"3b68b1ff67b9e55cd2e89593495c3dba","13":"a197d3067cd2432bd3489861d20a57b7","14":"38b6ea76b86a89057c1c7301dcd76eb7","15":"8bb3e8c42363ee0860456fc15f120625","16":"f5ea2d3a011d63c5cb4d89777ed6c8f0","17":"dacff78fceba61021dca0c61bcbdd951","18":"36ca667027ee6b8f7a82c10c53e354aa","19":"702f2b54659648a8b889ebd2c9b21c66","20":"297b6290e47bff6d22d2c4e6734f7f18","21":"34d5d3171cfadc1546463f72b1f7acdb","22":"5b150713b084b64b98371631b8d681ee","23":"bd13e18d1f2bca86bd9fcb13e3a75afd","24":"61f8ff7e9b5b54851d4766ef6da47390","25":"76cf15443b235027265c72b2a7993715","26":"bd057ec3297d54e226aeecd34c6d108a","27":"bbb43a7decac76539a9e2ab711617f0c","28":"dc8a32061ce5753e4564f30de80e6451","29":"c18b8c3795e1f228abb7d059ca6a356c","30":"96b0e344912d13a17cb100cb6c6e9de4","31":"e96d2fa6889ca9ae734d38fd13dc222c","32":"91fc743c16cc2a97019c77bc0cc526dd","33":"9db20665fd1464b13ed1deea58cc2cfe","34":"41e11847c5a33bab27e1270067dff8e2","35":"b7b09acfa2866e714e1dac2c2bb830c5","36":"231b43b744d320099c8b1ca835ce77ab","37":"803d3d44e678249493c061d2670ca030","38":"53dff1882ff0fa848c504b41f7e80599","39":"6ab0b1fd3308bb78510f4ea6a2a57fba","40":"25b79ac3253de8901e3dbaf544a2883c","41":"73ce4fd66e0b1f58f2725f13717d402a","42":"532a169770e962afd2ded9cd58f03373","43":"0c1c7dfb52c01801dcac3c0c4cdd6644","44":"677360b35879fe47747bc77b326ddda6","45":"9b22575fa0074a09742578bc586ead44","46":"5739457bf2a207e9254a9482725295ba","47":"0ee6ee6f59f7e45bb1466529a77f7a47","48":"eba2dea4046a6f74848623bbe09be6d7","49":"f4ea0af771f30e781492ac13ebd31220"}, JGC = new Map();
+const jgPart = k => { const x = String(k).slice(-2); return (/^\d\d$/.test(x) ? +x : parseInt(x, 36)) % 50; };
+function getJGk(keys){
+  const ps = [...new Set(keys.filter(k => k && !isOld(k)).map(jgPart))].filter(p => p >= 0 && p < 50);
+  return Promise.all(ps.map(p => {
+    const n = String(p).padStart(2, "0");
+    if(!JGC.has(p)) JGC.set(p, getJSON(JGB[n] ? "/_blob/" + JGB[n] : `dados/jogadores-${n}.json`).then(o => o.j || {}).catch(e => { JGC.delete(p); throw e; }));
+    return JGC.get(p);
+  })).then(L => Object.assign({}, ...L));
+}
 const STAR = "M0-5.6 1.7-1.9 5.6-1.6 2.6.9 3.5 4.8 0 2.7-3.5 4.8-2.6.9-5.6-1.6-1.7-1.9Z";
 const notaCor = v => v >= 9 ? "#3ddc84" : v >= 8 ? "#8be37a" : v >= 7 ? "#d4e86a" : v >= 6 ? "#ffd84a" : v >= 5 ? "#ffab5e" : "#ff7c6e";
 const PNL = v => v >= 9.5 ? "Monstro" : v >= 9 ? "Craque" : v >= 8 ? "Jogou muito" : v >= 7 ? "Jogou bem" : v >= 6 ? "Ok" : v >= 5 ? "Abaixo" : v >= 4 ? "Jogou mal" : "Pra esquecer";
@@ -2560,6 +2683,7 @@ function openPlayer(id, i){
 
 /* ---------- seus jogadores: junta as escalações de todos os jogos do diário, pelo código de cada jogador ---------- */
 async function buildJIX(){
+  await ensureAntigos();
   const logs = Object.entries(state.logs).map(([id, l]) => [M(id), l]).filter(([m]) => m && played(m));
   const files = new Map(); logs.forEach(([m]) => { const f = escFile(m); if(f && !files.has(f)) files.set(f, m); });
   const Ds = new Map();
@@ -2597,7 +2721,7 @@ async function buildJIX(){
   });
   /* nome que faltou (código sem escalação carregada): vem de jogadores.json */
   if([...P.values()].some(e => !e.n)){
-    const JG = await getJG().catch(() => ({}));
+    const JG = await getJGk([...P.values()].filter(e => !e.n).map(e => e.k)).catch(() => ({}));
     P.forEach(e => { if(!e.n) e.n = (JG[e.k] && JG[e.k].n) || "Jogador"; });
   }
   return {P, logs: logs.length, comEsc};
@@ -2657,7 +2781,7 @@ function viewJogador(k0){
     <div id="jogP"><div class="card selwait"><span class="spin" aria-hidden="true"></span>Juntando os jogos do seu diário…</div></div>`;
   bindCommon();
   const rn = RN;
-  Promise.all([buildJIX(), old ? null : getJG().catch(() => null)]).then(([J, JG]) => {
+  Promise.all([buildJIX(), old ? null : getJGk([k]).catch(() => null)]).then(([J, JG]) => {
     const box = $("#jogP"); if(RN !== rn || !box) return;
     const e = J.P.get(k), info = JG && JG[k];
     const nome = (e && e.n) || (info && info.n) || (old ? pkN(k) : "Jogador");
@@ -2692,7 +2816,7 @@ function viewJogador(k0){
 }
 
 function viewJogo(id){
-  const m = M(id); if(!m){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } back(); return; }
+  const m = M(id); if(!m){ if(!SEL_READY && !SEL_FAIL){ waitSel(); return; } if(!ANT_READY && !ANT_FAIL){ waitAnt(); return; } back(); return; }
   const lg = state.logs[id], cr = crowd(m), H = TEAMS[m.h], A = TEAMS[m.a];
   const leg = otherLeg(m), key = ck(m.c, m.s);
   let info = [];
@@ -2972,7 +3096,7 @@ function viewDiario(){
   const lugar = lugarDe(u);
   let html = `<div class="pcard">${u.capa === "foto" && okImg(u.capaFoto) ? `<div class="pcover foto" style="background-image:url('${u.capaFoto}')"></div>` : `<div class="pcover" style="--pc1:${pc1};--pc2:${pc2}">${T || S ? `<div class="pdeco">${badge(T ? u.team : u.sel, "xl")}</div>` : ""}</div>`}
     <div class="phead">${avatar(u, "xl")}<button class="btn sm" id="edProf">Editar perfil</button></div>
-    <div class="pinfo"><div class="who">${esc(u.nome || u.name)}</div><div class="handle">@${esc(u.name)}${lugar ? ` · ${esc(lugar)}` : ""}</div>
+    <div class="pinfo">${nomeDe(u) ? `<div class="who">${esc(nomeDe(u))}</div><div class="handle">@${esc(u.name)}${lugar ? ` · ${esc(lugar)}` : ""}</div>` : `<div class="who">@${esc(u.name)}</div>${lugar ? `<div class="handle">${esc(lugar)}</div>` : ""}`}
     ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ""}
     <div class="pchips">${T ? `<button class="pc" data-team="${u.team}">${badge(u.team, "xs")}<span>${esc(T.n)}${esc(desde)}</span></button>` : ""}${S ? `<button class="pc" data-team="${u.sel}">${badge(u.sel, "xs")}<span>${esc(S.n)}</span></button>` : ""}${camOn() ? `<button type="button" class="pc cam" id="camChip" aria-label="Sócio Golbook: ver carteirinha">${CAM_ICO}<span>Sócio Golbook</span></button>` : ""}${u.socio ? `<span class="pc acc">Sócio-torcedor</span>` : ""}${u.idolo ? `<span class="pc">Ídolo: ${esc(u.idolo)}</span>` : ""}${u.estadio ? `<span class="pc">Casa: ${esc(u.estadio)}</span>` : ""}</div></div></div>`;
   const falta = faltaPerfil(u);
@@ -3224,7 +3348,7 @@ function stats(){
 }
 function openFavPicker(slot){
   const cur = state.favs[slot];
-  const logged = Object.keys(state.logs).map(M).filter(Boolean).sort((a, b) => b.k.localeCompare(a.k));
+  let logged = Object.keys(state.logs).map(M).filter(Boolean).sort((a, b) => b.k.localeCompare(a.k));
   const row = m => `<button class="card pick" data-pf="${m.id}">${badge(m.h, "xs")}<span style="font-weight:600">${esc(TEAMS[m.h].s)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].s)}</span>${badge(m.a, "xs")}<span class="on">${state.favs.includes(m.id) ? "✓" : (m.date ? m.date.slice(0, 4) : m.s)}</span></button>`;
   openSheet(`<h3>Jogo favorito ${slot + 1}</h3>
     ${cur ? `<div class="actions" style="margin-top:12px"><button class="btn" id="pfOpen">Abrir jogo</button><button class="btn danger" id="pfRm">Remover</button></div>` : ""}
@@ -3238,6 +3362,11 @@ function openFavPicker(slot){
   const draw = () => {
     const q = norm($("#pfQ").value.trim());
     let html;
+    if(!ANT_READY && !ANT_FAIL){
+      $("#pfList").innerHTML = loadingAnt();
+      ensureAntigos().then(() => { if($("#pfList") && $("#pfList").isConnected){ logged = Object.keys(state.logs).map(M).filter(Boolean).sort((a, b) => b.k.localeCompare(a.k)); draw(); } });
+      return;
+    }
     if(q){
       const toks = q.split(/\s+/);
       const res = MATCHES.filter(m => { if(isFut(m)) return false; const s = searchKey(m); return toks.every(t => s.includes(t)); }).sort((a, b) => b.k.localeCompare(a.k));
@@ -3259,7 +3388,7 @@ function openFavPicker(slot){
 function openSheet(html){ $("#sheet").innerHTML = `<div class="grab"></div><button class="x" id="xBtn" aria-label="Fechar">✕</button>` + html; $("#xBtn").onclick = closeSheet; $("#scrim").classList.add("show"); document.body.classList.add("sheet-on"); $("#sheet").scrollTop = 0; requestAnimationFrame(() => { if($("#scrim").classList.contains("show")) $("#sheet").classList.add("show"); }); }
 function closeSheet(){ $("#sheet").classList.remove("show"); $("#scrim").classList.remove("show"); document.body.classList.remove("sheet-on"); }
 $("#scrim").onclick = closeSheet;
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(miniOn()) closeMini(); else closeSheet(); } });
 function ask(msg, ok, fn){
   openSheet(`<h3>${esc(msg)}</h3><div class="actions"><button class="btn" id="aNo">Cancelar</button><button class="btn danger" id="aOk">${esc(ok)}</button></div>`);
   $("#aNo").onclick = closeSheet; $("#aOk").onclick = () => { closeSheet(); fn(); };
@@ -3317,23 +3446,23 @@ function openLog(id, vi){
     $$("#sOnde button").forEach(b => b.onclick = () => { v.o = b.dataset.o; $$("#sOnde button").forEach(x => x.classList.toggle("on", x === b)); });
   };
   drawVz();
-  /* fotos: miniaturas com ✕, e o quadrado de adicionar até chegar em 6 */
+  /* fotos: miniaturas com ✕ e o quadrado de adicionar; no grátis, a segunda abre a ficha do Sócio */
   const drawF = () => {
     const box = $("#sFotos"); if(!box) return;
-    const add = fotos.length < FOTO_MAX;
+    const add = true, cam = camOn();
     box.innerHTML = (fotos.length || busy
       ? `<div class="fgrid">${fotos.map((f, i) => `<div class="ft">${fotoImg(f, true, `Foto ${i + 1}`)}<button type="button" class="rm" data-fr="${i}" aria-label="Tirar a foto ${i + 1}">✕</button></div>`).join("")}${busy ? `<div class="ft wait"><span class="spin" aria-hidden="true"></span></div>` : add ? `<button type="button" class="ft add" id="sFotoA" aria-label="Adicionar foto"><b>+</b><span>Foto</span></button>` : ""}</div>`
       : `<button type="button" class="btn block fadd" id="sFotoA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Adicionar fotos do jogo</button>`)
-      + `<div class="fhelp">${busy ? "Preparando as fotos…" : `${fotos.length ? `${fotos.length} de ${FOTO_MAX}. ` : `Até ${FOTO_MAX} fotos, da galeria ou da câmera. `}Elas ficam guardadas só neste aparelho.`}</div>`;
+      + `<div class="fhelp">${busy ? "Preparando as fotos…" : `${cam ? (fotos.length ? `${plural(fotos.length, "foto", "fotos")}. ` : "Quantas fotos quiser, da galeria ou da câmera. ") : fotos.length > FOTO_GRATIS ? `${plural(fotos.length, "foto guardada", "fotos guardadas")}. Mais fotos por jogo, só no Sócio Golbook. ` : fotos.length ? "1 foto por jogo no Golbook grátis. " : "1 foto por jogo, da galeria ou da câmera. "}Elas ficam guardadas só neste aparelho.`}</div>`;
     fillFotos(box);
     $$("#sFotos [data-fr]").forEach(b => b.onclick = () => { fotos.splice(+b.dataset.fr, 1); drawF(); });
-    const a = $("#sFotoA"); if(a) a.onclick = () => $("#sFotoF").click();
+    const a = $("#sFotoA"); if(a) a.onclick = () => { if(fotos.length >= fotoMax()) openFotoPlano(drawF); else $("#sFotoF").click(); };
   };
   drawF();
   $("#sFotoF").onchange = async e => {
     const all = [...e.target.files]; e.target.value = "";
-    const fs = all.slice(0, Math.max(0, FOTO_MAX - fotos.length));
-    if(!fs.length){ if(all.length) toast(`No máximo ${FOTO_MAX} fotos por jogo`); return; }
+    const fs = all.slice(0, Math.max(0, fotoMax() - fotos.length));
+    if(!fs.length){ if(all.length) openFotoPlano(drawF); return; }
     busy = true; drawF();
     const idb = await FOTO.ok();
     let falhou = 0;
@@ -3346,7 +3475,7 @@ function openLog(id, vi){
     }
     busy = false; drawF();
     if(falhou) toast(falhou === 1 ? "Não deu para abrir uma das imagens" : `Não deu para abrir ${falhou} imagens`);
-    else if(all.length > fs.length) toast(`No máximo ${FOTO_MAX} fotos por jogo`);
+    else if(all.length > fs.length) openFotoPlano(drawF);
   };
   const paintNota = () => {
     const f = Math.floor(nota), h = isHalf(nota), mb = $("#sMeio");
@@ -3470,7 +3599,7 @@ function drawCrest(ctx, t, x, y, s, img){
   }
   ctx.restore();
 }
-async function renderCard(id, themeKey){
+async function renderCard(id, themeKey, opt){
   const m = M(id), l = state.logs[id], u = state.user;
   const themes = cardThemes(m);
   const th = themes.find(t => t.k === themeKey) || themes[0];
@@ -3540,7 +3669,14 @@ async function renderCard(id, themeKey){
   ctx.font = FD(800, 78); let lx = 110;
   ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 16;
   [["G", "#f6f7f2"], ["O", "#ffd84a"], ["LBOOK", "#f6f7f2"]].forEach(([t, cc]) => { ctx.fillStyle = cc; ctx.fillText(t, lx, T - 70); lx += ctx.measureText(t).width + 4; });
-  ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MEU INGRESSO", 970, T - 80); sp("0px");
+  if(opt && opt.selo){
+    /* selo da lembrança: "1 ano atrás" */
+    const st = opt.selo.toUpperCase(); ctx.font = F(800, 30); sp("3px");
+    const pw = Math.ceil(ctx.measureText(st).width) + 60, ph = 62, px = 970 - pw, py = T - 128;
+    ctx.fillStyle = "#ffd84a"; ctx.beginPath(); ctx.moveTo(px + 31, py); ctx.arcTo(px + pw, py, px + pw, py + ph, 31); ctx.arcTo(px + pw, py + ph, px, py + ph, 31); ctx.arcTo(px, py + ph, px, py, 31); ctx.arcTo(px, py, px + pw, py, 31); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+    ctx.textAlign = "center"; ctx.fillStyle = "#16211b"; ctx.fillText(st, px + pw / 2, py + 42); sp("0px");
+  } else { ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MEU INGRESSO", 970, T - 80); sp("0px"); }
   ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
 
   /* o ingresso */
@@ -3636,10 +3772,10 @@ async function renderCard(id, themeKey){
   ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = F(500, 32); ctx.fillText("registrado no Golbook", 970, Y1 + 96);
   return c;
 }
-async function openCard(id){
+async function openCard(id, opt){
   const m = M(id), themes = cardThemes(m);
   let cur = (themes.find(t => t.team && t.team === state.user.team) || themes[0]).k;
-  openSheet(`<div class="cardwrap"><h3>Seu card</h3>
+  openSheet(`<div class="cardwrap"><h3>${opt && opt.selo ? "Sua lembrança" : "Seu card"}</h3>
     <div class="themes" id="cTh" role="radiogroup" aria-label="Tema do card">${themes.map(t => `<button data-k="${t.k}" role="radio" aria-checked="${t.k === cur}" class="${t.k === cur ? "on" : ""}"><i style="--a:${t.pc};--b:${t.k === "g" ? "#0b2416" : t.sc}"></i>${esc(t.lbl)}</button>`).join("")}</div>
     <div id="cv"><p class="note">Montando o card…</p></div>
     <div class="actions" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" id="dl">Baixar imagem</button><button class="btn primary" id="sh">Compartilhar</button></div>
@@ -3647,7 +3783,7 @@ async function openCard(id){
   let c = null, seq = 0;
   const draw = async () => {
     const my = ++seq;
-    const cv0 = await renderCard(id, cur);
+    const cv0 = await renderCard(id, cur, opt);
     const cv = $("#cv"); if(!cv || my !== seq) return;
     c = cv0; cv.innerHTML = ""; cv.appendChild(c);
   };
@@ -3811,6 +3947,8 @@ const camOn = () => !!(state.assin && CAM_PLANOS[state.assin.plano]);
 const CAM_ICO = `<svg class="camico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.2l-5.3 2.9 1.1-5.9-4.4-4.1 6-.8z"/></svg>`;
 const ICO_TACA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.6 3M17 6h3a3 3 0 0 1-3.6 3M12 13v4M8.5 20h7M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FOTO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="1.8" fill="currentColor"/><path d="M4.5 17.5l5-4.5 3.5 3 2.5-2 4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const ICO_LEMB = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.2l-2.6-2.4a1.6 1.6 0 0 1 2.6-1.8 1.6 1.6 0 0 1 2.6 1.8z" fill="currentColor"/></svg>`;
+const ICO_FOTOS = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="14" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5v9a3 3 0 0 0 3 3h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 12.5l3.2-3 2.3 2 1.6-1.4 2.9 2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const ICO_CART = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 16.2c.8-1.6 2-2.3 3.3-2.3s2.5.7 3.3 2.3M14 10h4.5M14 13.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const dataBR = ts => { const d = new Date(ts); return `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`; };
 const mesAnoTs = ts => { const d = new Date(ts); return `${MES[d.getMonth()]} ${d.getFullYear()}`; };
@@ -3826,19 +3964,20 @@ const meusTimes = () => { const u = state.user || {}; return [u.team, u.sel].fil
 const dosMeus = () => { const L = meusTimes(); return L.map(id => `${doT(id)} ${TEAMS[id].n}`).join(" e "); };
 
 /* ---------- carteirinha de sócio ---------- */
+/* número de sócio em ordem de entrada. Esta é a única função que gera o número: na versão real ela pega o próximo
+   número no servidor. No protótipo cada aparelho tem um sócio só, então é sempre o nº 1. */
+function proximoNumSocio(){ return 1; }
 function numSocio(){
-  const s = `${(state.user || {}).name || ""}|${(state.assin || {}).desde || 0}`;
-  let h = 7; for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  const n = String(100000 + h % 900000);
-  return n.slice(0, 3) + "." + n.slice(3);
+  const a = state.assin || {};
+  return String(a.num > 0 ? a.num : proximoNumSocio()).padStart(4, "0");
 }
 function carteira(){
   const u = state.user, a = state.assin || {plano:"anual", desde: Date.now()}, T = TEAMS[u.team], S = TEAMS[u.sel];
   const cor = T || S, c1 = cor ? teamTint(cor) : "#2d5641";
-  return `<div class="carte" style="--cc:${c1}" role="img" aria-label="Carteirinha de Sócio Golbook de ${esc(u.nome || u.name)}, número ${numSocio()}">
+  return `<div class="carte" style="--cc:${c1}" role="img" aria-label="Carteirinha de Sócio Golbook de ${esc(nomeOuArroba(u))}, número ${numSocio()}">
     <div class="ct-brilho" aria-hidden="true"></div>
     <div class="ct-top"><span class="ct-logo">GOL<b>BOOK</b></span><span class="ct-tipo">${CAM_ICO}Sócio</span></div>
-    <div class="ct-mid">${avatar(u, "lg")}<div class="ct-nome"><b>${esc(u.nome || u.name)}</b><span>@${esc(u.name)}</span></div></div>
+    <div class="ct-mid">${avatar(u, "lg")}<div class="ct-nome"><b>${esc(nomeOuArroba(u))}</b>${nomeDe(u) ? `<span>@${esc(u.name)}</span>` : ""}</div></div>
     <div class="ct-bot"><div><small>Nº de sócio</small><b>${numSocio()}</b></div><div><small>Desde</small><b>${mesAnoTs(a.desde || Date.now())}</b></div><div><small>Plano</small><b>${CAM_PLANOS[a.plano] ? CAM_PLANOS[a.plano].n : "Anual"}</b></div>
       <span class="ct-esc">${meusTimes().map(id => badge(id, "sm")).join("")}</span></div>
   </div>`;
@@ -3926,28 +4065,32 @@ function openTaca(id, c, modo, daSala){
 }
 
 /* ---------- virar sócio, carteirinha, cancelar ---------- */
-function openCam(){
-  const u = state.user, desde = torceDesde(u), dos = dosMeus();
+function openCam(o){
+  o = o || {};
+  const u = state.user, desde = torceDesde(u), dos = dosMeus(), open = o.mini ? openMini : openSheet, R = o.mini ? "#mini" : "#sheet";
   let plano = "anual";
-  openSheet(`<div class="camhero">${tacaSVG(u.team || !u.sel ? "bra1" : "ca")}${tacaSVG(u.team || !u.sel ? "lib" : "wc", "mid")}${tacaSVG(u.team || !u.sel ? "cdb" : "conf")}</div>
+  open(`<div class="camhero">${tacaSVG(u.team || !u.sel ? "bra1" : "ca")}${tacaSVG(u.team || !u.sel ? "lib" : "wc", "mid")}${tacaSVG(u.team || !u.sel ? "cdb" : "conf")}</div>
     <div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Vire sócio do Golbook</h3><p class="camsub">Seu clube, sua seleção e suas memórias em destaque no perfil.</p>
     <ul class="camben">
       <li><i>${ICO_TACA}</i><span><b>Sala de troféus</b>${dos ? `As taças reais ${esc(dos)} ${desde ? (u.desde === "nasci" ? "desde que você nasceu" : `desde ${desde}`) : "desde que você começou a torcer"}.` : "As taças reais do seu time e da sua seleção, assim que você escolher."}</span></li>
       <li><i>${ICO_FOTO}</i><span><b>Momentos históricos</b>Uma galeria no seu perfil com as fotos que marcaram você como torcedor.</span></li>
+      <li><i>${ICO_LEMB}</i><span><b>Lembranças</b>No aniversário de um jogo marcante que você viu, ele volta no Início com a sua foto e a sua resenha.</span></li>
+      <li><i>${ICO_FOTOS}</i><span><b>Fotos ilimitadas</b>Quantas fotos quiser em cada jogo. No grátis, é 1 por jogo.</span></li>
       <li><i>${ICO_CART}</i><span><b>Carteirinha de sócio</b>Seu número de sócio e o selo Sócio Golbook ao lado do seu nome.</span></li>
     </ul>
     <div class="planos" role="radiogroup" aria-label="Plano">${Object.entries(CAM_PLANOS).map(([k, p]) => `<button type="button" role="radio" class="plano${k === plano ? " on" : ""}" data-pl="${k}" aria-checked="${k === plano}"><i class="pdot" aria-hidden="true"></i><span class="pr"><b>${p.n}</b>${p.off ? `<em>${p.off}</em>` : ""}</span><span class="pv"><b>${p.p}</b><small>${p.per}</small></span><span class="pe">${p.eq}</span></button>`).join("")}</div>
     <button type="button" class="btn primary block" id="camGo">Virar sócio grátis (teste)</button>
     <p class="fine tcen">Protótipo: nenhum pagamento é feito e nenhum dado de cartão é pedido. Você pode cancelar quando quiser.</p>`);
-  $$("#sheet [data-pl]").forEach(b => b.onclick = () => { plano = b.dataset.pl; $$("#sheet [data-pl]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); });
+  $$(R + " [data-pl]").forEach(b => b.onclick = () => { plano = b.dataset.pl; $$(R + " [data-pl]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); });
   $("#camGo").onclick = () => {
-    state.assin = {plano, desde: Date.now()}; save();
-    if(tab === "diario" && !stack.length) rerender();
+    state.assin = {plano, desde: Date.now(), num: proximoNumSocio()}; save();
+    if((tab === "diario" || tab === "inicio") && !stack.length) rerender();
     /* boas-vindas com a carteirinha nova */
-    openSheet(`<div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Bem-vindo, sócio!</h3><p class="camsub">Esta é a sua carteirinha. A sala de troféus e a galeria de momentos já estão no seu perfil.</p>
+    open(`<div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Bem-vindo, sócio!</h3><p class="camsub">${o.mini ? "Esta é a sua carteirinha. Agora você pode pôr quantas fotos quiser neste jogo." : "Esta é a sua carteirinha. A sala de troféus e a galeria de momentos já estão no seu perfil."}</p>
       ${carteira()}
-      <button type="button" class="btn primary block" id="camVer" style="margin-top:18px">Ver minha sala de troféus</button>`);
+      <button type="button" class="btn primary block" id="camVer" style="margin-top:18px">${o.mini ? "Voltar ao jogo" : "Ver minha sala de troféus"}</button>`);
     $("#camVer").onclick = () => {
+      if(o.mini){ closeMini(); if(o.onDone) o.onDone(); return; }
       closeSheet();
       if(tab !== "diario" || stack.length) go("diario");
       const s = $("#camS"); if(s) window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.scrollY - 76));
@@ -3962,7 +4105,7 @@ function openCamGer(){
     <div class="camrows"><div><span>Plano</span><b>${p.n} · ${p.p}${p.per}</b></div><div><span>Sócio desde</span><b>${dataBR(a.desde || Date.now())}</b></div><div><span>Próxima renovação</span><b>${dataBR(maisMeses(a.desde || Date.now(), p.meses))}</b></div></div>
     <p class="fine">Protótipo: nada é cobrado, nem na renovação.</p>
     <div class="camacts"><button type="button" class="btn block" id="camTroca">Mudar para o plano ${CAM_PLANOS[outro].n.toLowerCase()} · ${CAM_PLANOS[outro].p}${CAM_PLANOS[outro].per}</button><button type="button" class="btn danger block" id="camSai">Cancelar assinatura</button></div>`);
-  $("#camTroca").onclick = () => { state.assin = {plano: outro, desde: a.desde || Date.now()}; save(); toast(`Plano ${CAM_PLANOS[outro].n.toLowerCase()} ativado`); if(tab === "diario" && !stack.length) rerender(); openCamGer(); };
+  $("#camTroca").onclick = () => { state.assin = {plano: outro, desde: a.desde || Date.now(), num: a.num > 0 ? a.num : proximoNumSocio()}; save(); toast(`Plano ${CAM_PLANOS[outro].n.toLowerCase()} ativado`); if(tab === "diario" && !stack.length) rerender(); openCamGer(); };
   $("#camSai").onclick = () => {
     openSheet(`<h3>Deixar de ser sócio?</h3><p class="tsub">A sala de troféus e a galeria de momentos saem do seu perfil. Suas fotos não são apagadas: ficam guardadas neste aparelho e voltam se você virar sócio de novo.</p>
       <div class="actions"><button type="button" class="btn" id="cNo">Continuar sócio</button><button type="button" class="btn danger" id="cOk">Cancelar assinatura</button></div>`);
@@ -4060,11 +4203,138 @@ function openMom(i){
   show();
 }
 
+/* ---------- Lembranças (Sócio Golbook) ----------
+   No aniversário de um jogo marcante que a pessoa viu ao vivo, o Início mostra um card no topo, só naquele dia.
+   state.lem = {ult: dia em que a última apareceu, id: o jogo dela, disp: [jogos dispensados, que não voltam],
+                tz: dia do último convite para quem não é sócio, tzx: convite dispensado}.
+   Para testar outra data: ?hoje=AAAA-MM-DD no endereço da página. */
+const diasEntre = (a, b) => Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 864e5);
+const okDia = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
+function lemSt(){
+  if(!state.lem || typeof state.lem !== "object" || Array.isArray(state.lem)) state.lem = {};
+  if(!Array.isArray(state.lem.disp)) state.lem.disp = [];
+  return state.lem;
+}
+const lemOn = () => !!state.user && !state.user.semLembr;
+/* final, ou jogo em que a pessoa marcou "Título", ou a final que deu a taça */
+const lemFinal = (m, l) => m.c === "cl" || /^Final/.test(m.f || "") || (Array.isArray(l.tags) && l.tags.includes("Título")) || factsOf(m).some(x => /campe(ão|ã|ões|ãs)$/.test(x));
+/* derrota do time ou da seleção da pessoa */
+const lemDerrota = m => { const r = result(m); return meusTimes().some(t => (m.h === t && r < 0) || (m.a === t && r > 0)); };
+/* jogos que podem virar lembrança hoje, do que vale mais para o que vale menos */
+function lemCands(){
+  const md = today.slice(5), y = +today.slice(0, 4), out = [];
+  Object.entries(state.logs).forEach(([id, l]) => {
+    const m = M(id); if(!m || !l || typeof l !== "object" || !played(m)) return;
+    const vs = vzList(l, m).filter(v => v.t === "vivo" && okDia(v.d) && v.d.slice(5) === md && +v.d.slice(0, 4) < y);
+    if(!vs.length) return;
+    const nota = +l.nota || 0;
+    /* lembrança é pra coisa boa */
+    if(l.humor === "frustrado" || l.humor === "revolta") return;
+    if(nota <= 4 && lemDerrota(m)) return;
+    const est = vs.some(v => v.o === "estadio"), foto = fotosDe(l)[0] || null, txt = String(l.txt || "").trim(), fin = lemFinal(m, l);
+    if(!(nota >= 8 || est || foto || txt || fin)) return;
+    const anos = y - +vs[0].d.slice(0, 4);
+    const pts = (est ? 3 : 0) + (foto ? 3 : 0) + (fin ? 3 : 0) + (txt ? 2 : 0) + (nota >= 9 ? 2 : nota >= 8 ? 1 : 0) + (DERBY[m.h + "|" + m.a] ? 1 : 0) + ([5, 10, 15].includes(anos) ? 2 : 0);
+    out.push({m, l, anos, est, foto, txt, nota, pts, o: vs[0].o});
+  });
+  return out.sort((a, b) => b.pts - a.pts || b.nota - a.nota || b.anos - a.anos || a.m.id.localeCompare(b.m.id));
+}
+/* a de hoje: no máximo uma por dia, com pelo menos 3 dias desde a anterior; dispensada não volta */
+function lemHoje(){
+  const L = lemSt(), disp = new Set(L.disp);
+  if(L.ult === today) return disp.has(L.id) ? null : (lemCands().find(c => c.m.id === L.id) || null);
+  if(okDia(L.ult) && Math.abs(diasEntre(L.ult, today)) < 3) return null;
+  return lemCands().find(c => !disp.has(c.m.id)) || null;
+}
+/* quem não é sócio: no máximo um convite por mês, no dia em que teria uma lembrança */
+function lemConvite(){
+  const L = lemSt(), disp = new Set(L.disp);
+  if(L.tz === today){ if(L.tzx) return null; }
+  else if(okDia(L.tz) && Math.abs(diasEntre(L.tz, today)) < 30) return null;
+  return lemCands().find(c => !disp.has(c.m.id)) || null;
+}
+const ESTC = {"Heriberto Hülse":"Hülse", "Orlando Scarpelli":"Scarpelli"};
+const estCurto = s => { const x = String(s || "").replace(/,.*$/, "").replace(/\s*\([^)]*\)$/, "").replace(/^Estádio\s+/, "").trim(); return ESTC[x] || x; };
+const naNo = s => /^(Arena|Vila|Ilha|Ressacada|Fonte|Serrinha|Curuzu|Bombonera|Toca)\b|\bArena$/.test(s) ? "na" : "no";
+const anosAtras = n => `${n} ${n === 1 ? "ano" : "anos"} atrás`;
+function lemTitulo(c){
+  const st = estCurto(c.m.stadium);
+  if(c.est && st) return `${anosAtras(c.anos)} você estava ${naNo(st)} ${st}`;
+  return `${anosAtras(c.anos)} você viu este jogo ao vivo${c.o === "bar" ? ", no bar" : c.o === "casa" ? ", em casa" : ""}`;
+}
+const lemTrecho = t => { const x = t.replace(/\s+/g, " "); return x.length > 180 ? x.slice(0, 177).replace(/\s+\S*$/, "") + "…" : x; };
+function lemCard(c){
+  const m = c.m, d = new Date(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10));
+  return `<div class="card lem" id="lemCard" data-lid="${m.id}">
+    <div class="lemk">${CAM_ICO}<span>Lembrança · ${d.getDate()} de ${MESL[d.getMonth()]}</span></div>
+    <h3 class="lemt">${esc(lemTitulo(c))}</h3>
+    ${c.foto ? `<button type="button" class="lemf" data-fv="${m.id}" data-fi="0" aria-label="Ver sua foto do jogo">${fotoImg(c.foto, false, "Sua foto do jogo")}</button>` : ""}
+    <div class="list lemr">${matchRow(m)}</div>
+    ${c.txt ? `<blockquote class="lemq">“${esc(lemTrecho(c.txt))}”<cite>sua resenha${c.nota ? ` · nota ${notaT(c.nota)}` : ""}</cite></blockquote>` : c.nota ? `<p class="lemn">Sua nota: <span class="pnota" style="--nc:${notaCor(c.nota)}">${notaT(c.nota)}</span></p>` : ""}
+    <div class="lema"><button type="button" class="btn sm primary" id="lemVer">Ver o jogo</button><button type="button" class="btn sm" id="lemSh">Compartilhar</button><button type="button" class="btn sm ghost" id="lemX">Dispensar</button></div>
+  </div>`;
+}
+function lemConviteCard(c){
+  const m = c.m;
+  return `<div class="card lem lemtz" id="lemTz">
+    <button type="button" class="lemtzb" id="lemTzGo" aria-label="Você tem uma lembrança de hoje. Seja Sócio pra ver.">
+      <span class="lemblur" aria-hidden="true">${c.foto ? fotoImg(c.foto, true, "") : `<span class="lemcr">${badge(m.h, "lg")}${badge(m.a, "lg")}</span>`}</span>
+      <span class="lemtzt"><small>${CAM_ICO}Lembrança</small><b>Você tem uma lembrança de hoje</b><span>Seja Sócio pra ver</span></span>
+    </button>
+    <button type="button" class="lemtzx" id="lemTzX" aria-label="Dispensar">✕</button>
+  </div>`;
+}
+/* desenha o card no topo do Início (espera os jogos de 2010 a 2019, que também podem virar lembrança) */
+function lemFill(){
+  const put = () => {
+    const box = $("#lemSec"); if(!box || !box.isConnected || !state.user) return;
+    box.innerHTML = ""; if(!lemOn()) return;
+    const L = lemSt();
+    if(camOn()){
+      const c = lemHoje(); if(!c) return;
+      if(L.ult !== today || L.id !== c.m.id){ L.ult = today; L.id = c.m.id; save(); }
+      box.innerHTML = lemCard(c);
+      bindCommon(box);
+      $("#lemVer").onclick = () => push({k:"jogo", id:c.m.id});
+      $("#lemSh").onclick = () => openCard(c.m.id, {selo: anosAtras(c.anos)});
+      $("#lemX").onclick = () => { const S = lemSt(); if(!S.disp.includes(c.m.id)) S.disp.push(c.m.id); save(); box.innerHTML = ""; toast("Lembrança dispensada"); };
+      return;
+    }
+    const c = lemConvite(); if(!c) return;
+    if(L.tz !== today){ L.tz = today; L.tzx = false; save(); }
+    box.innerHTML = lemConviteCard(c);
+    fillFotos(box);
+    $("#lemTzGo").onclick = () => openCam();
+    $("#lemTzX").onclick = () => { const S = lemSt(); S.tzx = true; save(); box.innerHTML = ""; };
+  };
+  if(ANT_READY || ANT_FAIL) put(); else ensureAntigos().then(put);
+}
+
+/* ---------- ficha pequena por cima de outra (ex.: limite de fotos dentro da avaliação do jogo) ---------- */
+function openMini(html){
+  const s = $("#mini"), sc = $("#scrim2");
+  s.innerHTML = `<div class="grab"></div><button class="x" id="xMini" aria-label="Fechar">✕</button>` + html;
+  $("#xMini").onclick = closeMini; sc.onclick = closeMini;
+  sc.classList.add("show"); s.scrollTop = 0;
+  requestAnimationFrame(() => { if(sc.classList.contains("show")) s.classList.add("show"); });
+}
+function closeMini(){ $("#mini").classList.remove("show"); $("#scrim2").classList.remove("show"); }
+const miniOn = () => $("#scrim2").classList.contains("show");
+/* grátis: 1 foto por jogo; a segunda abre esta ficha */
+function openFotoPlano(onDone){
+  openMini(`<div class="camk">${CAM_ICO}Sócio Golbook</div><h3>Fotos ilimitadas são do Sócio Golbook</h3>
+    <p class="camsub">No Golbook grátis cabe 1 foto por jogo. Sócio põe quantas quiser. As fotos que você já tem ficam sempre guardadas.</p>
+    <div class="actions"><button type="button" class="btn" id="fpNo">Agora não</button><button type="button" class="btn primary" id="fpVer">Ver o plano</button></div>`);
+  $("#fpNo").onclick = closeMini;
+  $("#fpVer").onclick = () => openCam({mini: true, onDone});
+}
+
 /* ---------- início ---------- */
 loadData().then(() => {
   load();
   if(!state.user) renderOnb(); else go("inicio");
   setTimeout(ensureSel, 0);
+  setTimeout(ensureAntigos, 0);
   setTimeout(migrateAll, 50);
 }).catch(() => {
   $("#view").innerHTML = `<div class="card empty">Não foi possível carregar os jogos. <button class="btn block" id="retry" style="margin-top:12px">Tentar de novo</button></div>`;
