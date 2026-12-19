@@ -1368,6 +1368,22 @@ details.more summary{font-weight:600}
 .tt b{overflow-wrap:normal;word-break:normal;font-size:12px;letter-spacing:-.01em}
 .fav[data-z]{background:radial-gradient(130% 80% at 50% 0,color-mix(in srgb,var(--z1) 72%,transparent),transparent 78%),var(--s1)}
 h2 .lnk::after{width:13px;height:13px;border:0;transform:none;margin-left:2px;opacity:.9;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== 18.1: nada cortado ===== */
+/* logos altos (Copa do Mundo, Libertadores, Sul-Americana…) cabem inteiros na plaquinha */
+.clogo{grid-template:100%/100%}
+/* Quatro favoritos: altura pelo conteúdo, o ano nunca corta */
+.fav{aspect-ratio:auto;min-height:120px}
+.fav .fa{gap:7px;padding:10px 4px 4px}
+.fav .fy,.fav[data-z] .fy{height:26px;flex:none}
+.fav .flg.txt{height:24px;line-height:24px;margin:0;padding:0 2px;max-width:calc(100% - 4px);background:none;border-radius:0;box-shadow:none;font-family:var(--fb);font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2)}
+/* cards das faixas um pouco mais largos: nome do campeonato inteiro */
+.mini,.mini.duo{width:208px}
+/* telas estreitas (360px): nome do campeonato tem prioridade sobre o resultado */
+.camp.ctime{grid-template-columns:52px minmax(0,max-content) minmax(min-content,1fr)}
+.camp.ctime .r{justify-self:end}
+.cc .cn{font-size:min(17px,4.4vw)}
+.fav .flg.txt{padding:0;font-size:min(10.5px,2.8vw)}
 </style>
 </head>
 <body>
@@ -2369,7 +2385,7 @@ function matchRow(m, i, ctx){
 function miniCard(m, soAno){
   const r = result(m);
   return `<button class="card mini" data-open="${m.id}" ${zAttr(m)}>
-      <div class="yr">${ctag(logoC(m), chip(m.c))}<span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : isFut(m) && m.date ? `${+m.date.slice(8, 10)} ${MES[+m.date.slice(5, 7) - 1]}` : fdate(m)}</span></div>
+      <div class="yr">${ctag(logoC(m), chip(m.c))}<span>${soAno ? (m.date ? m.date.slice(0, 4) : m.s) : m.date && (isFut(m) || (!m.approx && m.date.slice(0, 4) === today.slice(0, 4))) ? `${+m.date.slice(8, 10)} ${MES[+m.date.slice(5, 7) - 1]}` : fdate(m)}</span></div>
       <div class="ln${r < 0 ? " lo" : ""}">${badge(m.h, "xs")}<span>${esc(TEAMS[m.h].n)}</span><b${isFut(m) ? ' class="soon"' : ""}>${isFut(m) ? esc(m.hora) : m.gh}</b></div>
       <div class="ln${r > 0 ? " lo" : ""}">${badge(m.a, "xs")}<span>${esc(TEAMS[m.a].n)}</span><b>${isFut(m) ? "" : m.ga}</b></div>
     </button>`;
@@ -2561,7 +2577,7 @@ const inScope = c => xsc === "selecoes" ? isNat(c) : !isNat(c);
 function viewExplorar(){
   let html = `<div class="xtop"><div class="seg2" id="xSeg" role="tablist"><button data-x="jogos" class="${xs === "jogos" ? "on" : ""}" role="tab" aria-selected="${xs === "jogos"}">Jogos</button><button data-x="camps" class="${xs === "camps" ? "on" : ""}" role="tab" aria-selected="${xs === "camps"}">Campeonatos</button></div>
     <div class="scope" id="xScope" role="radiogroup" aria-label="Clubes ou seleções"><button data-sc="clubes" class="${xsc === "clubes" ? "on" : ""}" role="radio" aria-checked="${xsc === "clubes"}">Clubes</button><button data-sc="selecoes" class="${xsc === "selecoes" ? "on" : ""}" role="radio" aria-checked="${xsc === "selecoes"}">Seleções</button></div></div>
-    <input type="search" id="busca" class="search" placeholder="Buscar time, estádio, campeonato ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos e times">
+    <input type="search" id="busca" class="search" placeholder="Time, estádio ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos e times">
     <div id="xBody"></div>`;
   $("#view").innerHTML = html;
   $$("#xSeg [data-x]").forEach(b => b.onclick = () => { xs = b.dataset.x; rerender(); });
@@ -3370,7 +3386,7 @@ function viewTime(id){
     const shown = tAllCamp ? cs : cs.slice(0, 6);
     html += `<h2>Campanhas${cs.length > 6 && !tAllCamp ? ` <button class="lnk" id="moreCamp">Ver todas</button>` : ""}</h2><div class="card" style="padding:2px 2px">` + shown.map(([c, s]) => {
       const cp = campaign(id, c, s);
-      return `<button class="camp" data-temp="${c}|${s}" data-mode="${hasTable(ck(c, s)) ? "tabela" : "jogos"}"><span class="y">${sLbl(c, s)}</span><span>${ctag(c, chip(c))}</span><span class="r${cp.top ? " c" : ""}">${esc(cp.r)}</span></button>`;
+      return `<button class="camp ctime" data-temp="${c}|${s}" data-mode="${hasTable(ck(c, s)) ? "tabela" : "jogos"}"><span class="y">${sLbl(c, s)}</span><span>${ctag(c, chip(c))}</span><span class="r${cp.top ? " c" : ""}">${esc(cp.r)}</span></button>`;
     }).join("") + `</div>`;
   }
   const nxt = all.filter(m => isFut(m) && m.date >= today).sort((a, b) => a.k.localeCompare(b.k));
@@ -3764,7 +3780,7 @@ function openFavPicker(slot){
   const row = m => `<button class="card pick" data-pf="${m.id}">${badge(m.h, "xs")}<span style="font-weight:600">${esc(TEAMS[m.h].s)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].s)}</span>${badge(m.a, "xs")}<span class="on">${state.favs.includes(m.id) ? "✓" : (m.date ? m.date.slice(0, 4) : m.s)}</span></button>`;
   openSheet(`<h3>Jogo favorito ${slot + 1}</h3>
     ${cur ? `<div class="actions" style="margin-top:12px"><button class="btn" id="pfOpen">Abrir jogo</button><button class="btn danger" id="pfRm">Remover</button></div>` : ""}
-    <input type="search" id="pfQ" class="search" style="margin-top:14px" placeholder="Buscar qualquer jogo: time, ano, campeonato" autocomplete="off" aria-label="Buscar jogo">
+    <input type="search" id="pfQ" class="search" style="margin-top:14px" placeholder="Time, ano ou campeonato" autocomplete="off" aria-label="Buscar jogo">
     <div id="pfList"></div>`);
   const bindRows = () => $$("[data-pf]").forEach(b => b.onclick = () => {
     const id = b.dataset.pf, j = state.favs.indexOf(id);
