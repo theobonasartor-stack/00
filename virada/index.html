@@ -216,7 +216,7 @@ claude-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;j
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const VIRA=4; // o dia vira às 4h da manhã
+const VIRA=0; // o dia vira à meia-noite
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hoje=()=>ds(new Date(Date.now()-VIRA*36e5));
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -406,7 +406,7 @@ ${!D.m.length&&ontem&&ontem.m.length?`<button class="link" data-act="ontem">Usar
 <li>O adversário faz um gol a menos que o número de metas (e pelo menos 1 se você não marcar nenhum). Ou seja: cumpriu todas, vence. Faltou uma, empata. Faltou mais, perde.</li>
 <li>Recaída num vício vale dois gols pra eles.</li>
 <li>Dia que passa sem meta nenhuma é W.O.: derrota por 3 a 0.</li>
-<li>Vitória vale 3 pontos, empate vale 1. O dia vira às 4h da manhã.</li></ul></details>
+<li>Vitória vale 3 pontos, empate vale 1. O dia vira à meia-noite: às 23:59 ainda é hoje, às 00:00 já é amanhã.</li></ul></details>
 
 <h2>Vícios ${S.vicios.length?'<small>recaída = 2 gols deles</small>':''}</h2>
 <div class="lista">${S.vicios.map(linhaVicio).join('')||'<p class="vazio">Escreve aqui o que você quer largar. O contador mostra há quantos dias você está sem.</p>'}</div>
@@ -423,7 +423,7 @@ ${outros(T)}
 
 <h2>História</h2>
 ${historia(L)}
-<p class="rodape sub">O dia vira às 4h da manhã.</p>`}
+<p class="rodape sub">O dia vira à meia-noite: às 23:59 ainda é hoje, às 00:00 já é amanhã.</p>`}
 function tabela(T,mini){
   return `<table class="tab"><thead><tr><th class="c-ps">#</th><th class="c-n">Clube</th><th class="c-p">P</th><th class="c-x">J</th><th class="c-x">V</th><th class="c-x">E</th><th class="c-x">D</th><th class="c-sg">SG</th></tr></thead><tbody>
 ${T.cls.map((x,i)=>{const c=clubeDe(T,x.i),pos=i+1;return `<tr class="${x.i===0?'eu':''} ${pos<=2&&T.dv<3?'sobe':''} ${pos>=7&&T.dv>0?'cai':''}"><td class="c-ps">${pos}</td><td class="c-n"><div class="nm">${escudo(c.cor,'')}<span>${esc(c.curto)}</span></div></td><td class="c-p">${x.p}</td><td>${x.j}</td><td>${x.v}</td><td>${x.e}</td><td>${x.d}</td><td>${x.gp-x.gc>0?'+':''}${x.gp-x.gc}</td></tr>`}).join('')}
