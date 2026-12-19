@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07110c">
 <title>Jogo da Virada</title>
-<meta name="claude:search" content="Jogo da Virada é um diário pessoal de metas e vícios com cara de futebol. Todo dia você escreve as metas do dia e marca o que cumpriu; só quando cumpre tudo, sem recaída, a bola anda uma casa no campo rumo ao gol, e cada gol sobe uma divisão, do Terrão ao Mundial. Tem contador de dias sem cada vício e um calendário dos dias vencidos.">
+<meta name="claude:search" content="Jogo da Virada é um diário pessoal de metas e vícios com cara de futebol. Todo dia você escreve as metas do dia e marca o que cumpriu; só quando cumpre tudo, sem recaída, a bola anda uma casa no campo rumo ao gol, e cada gol sobe uma divisão, do Terrão ao Mundial. Tem uma carreira de jogador com nota que sobe e cai conforme os dias, níveis de Promessa a Convocado pra Seleção, trajetória, contador de dias sem cada vício e calendário.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..700&display=swap" rel="stylesheet">
@@ -99,6 +99,28 @@ claude-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;j
 .leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .rodape{margin-top:40px;text-align:center}
+.jog{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:20px;color:#241306;background:linear-gradient(140deg,#eab785,#a8673a);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.jog.n1{background:linear-gradient(140deg,#f3f6f8,#9ea9b0);color:#12181c}
+.jog.n2{background:linear-gradient(140deg,#f8e295,#c99a2e);color:#241703}
+.jog.n3{background:linear-gradient(140deg,#2c2510,#0f0e0a);color:#ffe28a;box-shadow:0 0 0 2px #d9b44a,0 14px 30px rgba(0,0,0,.4)}
+.jog.n4{background:linear-gradient(140deg,#ffd23f 20%,#1f8a4c);color:#06210f}
+.jog .cam{width:70px;height:auto}
+.jog h1{font-size:clamp(28px,7vw,38px);font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jog .tt{font-weight:700;font-size:15px;opacity:.85;line-height:1.3}
+.jog .ed{font-size:13px;font-weight:700;text-decoration:underline;min-height:32px;opacity:.75}
+.nota{text-align:center}
+.nota b{display:block;font:900 56px/.9 var(--fd);font-stretch:62%}
+.nota span{font-size:13px;font-weight:700;white-space:nowrap}
+.regra{font-size:14px;color:var(--mut);margin-top:10px}
+.prog{font-size:15px;color:var(--mut);margin-top:10px}
+.traj{list-style:none;padding:0;margin:0 0 0 8px;border-left:2px solid var(--s3)}
+.traj li{position:relative;padding:8px 0 8px 20px}
+.traj li::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.traj li span{color:var(--mut);font-size:14px;margin-right:8px}
+.traj li.prox{color:var(--mut)}
+.traj li.prox::before{background:var(--bg);border:2px solid var(--dim)}
+.lb{display:block;font-weight:650;margin:14px 0 6px}
+.fld{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line2)}
 
 /* camadas */
 .modal{position:fixed;inset:0;z-index:40;background:rgba(2,6,4,.74);display:flex;align-items:flex-end;justify-content:center}
@@ -156,20 +178,25 @@ const ICOK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
 /* ---------- o jogo ---------- */
 const DIV=['Terrão','Série D','Série C','Série B','Série A','Libertadores','Mundial'];
 const PASSOS=7; // dias vencidos pra fazer o gol e subir
+const NIV=[[0,'Promessa'],[60,'Titular'],[70,'Destaque'],[80,'Craque'],[90,'Convocado pra Seleção']];
+const nivI=n=>NIV.reduce((a,[m],i)=>n>=m?i:a,0);
+const MESC=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fdc=s=>{const d=pd(s);return d.getDate()+' '+MESC[d.getMonth()]};
 
 /* ---------- estado ---------- */
 const KEY='virada-v1';
 let S=null,REF=null,pronto=false,modal=null,editDia=null;
-const novo=()=>({v:2,upd:0,dias:{},vicios:[]});
+const novo=()=>({v:2,upd:0,dias:{},vicios:[],perfil:{ap:'',num:'10'}});
 function converter(x){
   if(!x)return null;
   x=JSON.parse(JSON.stringify(x));
-  if(x.v===2){x.dias=x.dias||{};x.vicios=x.vicios||[];return x}
+  if(x.v===2){x.dias=x.dias||{};x.vicios=x.vicios||[];x.perfil=x.perfil||{ap:'',num:'10'};return x}
   // versão anterior (a do campeonato): aproveita os vícios e as metas já marcadas
   const n=novo();
   (x.vicios||[]).forEach(v=>n.vicios.push({id:v.id||uid(),n:v.n,ini:v.ini||hoje(),rec:(v.rec||[]).slice()}));
   Object.entries(x.hist||{}).forEach(([d,h])=>{if(h.m&&h.m.length)n.dias[d]={m:h.m.map(([t,ok])=>({t,ok:!!ok}))}});
   if(x.dia&&x.dia.metas&&x.dia.metas.length)n.dias[x.dia.date]={m:x.dia.metas.map(m=>({t:m.t,ok:!!m.ok}))};
+  if(x.perfil)n.perfil={ap:x.perfil.ap||'',num:x.perfil.num||'10'};
   n.upd=x.upd||0;
   return n}
 function local(){try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}}
@@ -207,6 +234,24 @@ const vencido=d=>{const x=S.dias[d];return !!(x&&x.m.length&&x.m.every(m=>m.ok)&
 function vitorias(){return Object.keys(S.dias).filter(d=>d<=hoje()&&vencido(d)).length}
 function sequencia(){let d=hoje(),n=0;if(!vencido(d))d=addD(d,-1);while(vencido(d)){n++;d=addD(d,-1)}return n}
 function semDias(v){const ult=v.rec.reduce((m,d)=>d>m?d:m,v.ini);return Math.max(0,dif(ult,hoje()))}
+// a carreira sai do histórico: nota começa em 50, +1 por dia vencido, -1 por dia que passou sem vencer, -2 com recaída
+function carreira(){
+  const h=hoje(),ks=Object.keys(S.dias).filter(d=>S.dias[d].m.length&&d<=h).sort();
+  const C={nota:50,dh:0,w:0,marcos:[]};
+  if(!ks.length)return C;
+  C.marcos.push({d:ks[0],t:'Estreia no Terrão'});
+  let topo=0;
+  for(let d=ks[0];d<=h;d=addD(d,1)){
+    let dl=0;
+    if(vencido(d)){dl=1;C.w++;if(C.w%PASSOS===0){const o=onde(C.w);C.marcos.push({d,t:o.lenda?(o.tit===1?'Campeão do mundo':'Título mundial nº '+o.tit):'Acesso pra '+DIV[o.t]})}}
+    else if(recaiu(d))dl=-2;
+    else if(d<h)dl=-1;
+    const antes=C.nota;C.nota=Math.max(40,Math.min(99,C.nota+dl));
+    if(d===h)C.dh=C.nota-antes;
+    const ni=nivI(C.nota);if(ni>topo){topo=ni;C.marcos.push({d,t:'Virou '+NIV[ni][1]})}
+  }
+  return C}
+const camisa=(nome,num)=>`<svg class="cam" viewBox="0 0 120 112" aria-hidden="true"><path d="M40 8L16 18 4 44l18 8 6-10v64h64V42l6 10 18-8-12-26L80 8c-4 6-11 9-20 9s-16-3-20-9z" fill="#ffd23f" stroke="#111" stroke-width="4" stroke-linejoin="round"/><text x="60" y="40" text-anchor="middle" font-family="Archivo,Arial Narrow,sans-serif" font-stretch="75%" font-weight="800" font-size="11" fill="#111">${esc(String(nome).toUpperCase().slice(0,12))}</text><text x="60" y="92" text-anchor="middle" font-family="Archivo,Arial Narrow,sans-serif" font-stretch="66%" font-weight="900" font-size="46" fill="#111">${esc(num)}</text></svg>`;
 function onde(w){
   if(w>=DIV.length*PASSOS)return{t:DIV.length-1,pos:(w-DIV.length*PASSOS)%PASSOS,lenda:true,tit:1+Math.floor((w-DIV.length*PASSOS)/PASSOS)};
   return{t:Math.floor(w/PASSOS),pos:w%PASSOS,lenda:false,tit:0}}
@@ -240,10 +285,10 @@ function render(){
   const prox=o.t+1<DIV.length?'acesso pra '+DIV[o.t+1]:'título mundial';
   const pend=D.m.filter(m=>!m.ok).length;
   let st;
-  if(!D.m.length)st='<div class="status">Escreve o que você vai cumprir hoje. A bola só anda se você cumprir tudo.</div>';
-  else if(rc)st='<div class="status mal"><b>Teve recaída hoje.</b> A bola não anda hoje. Amanhã é outro jogo.</div>';
-  else if(okHoje)st='<div class="status ok"><b>Dia vencido.</b> A bola andou uma casa.</div>';
-  else st=`<div class="status"><b>${pend===1?'Falta 1':'Faltam '+pend}.</b> Cumpre tudo e a bola anda.</div>`;
+  if(!D.m.length)st='<div class="status">Escreve o que você vai cumprir hoje. A bola só anda e a nota só sobe se você cumprir tudo.</div>';
+  else if(rc)st='<div class="status mal"><b>Teve recaída hoje.</b> A nota caiu 2 e a bola não anda hoje. Amanhã é outro jogo.</div>';
+  else if(okHoje)st='<div class="status ok"><b>Dia vencido.</b> A bola andou uma casa e a nota subiu.</div>';
+  else st=`<div class="status"><b>${pend===1?'Falta 1':'Faltam '+pend}.</b> Cumpre tudo e a bola anda. Se o dia acabar assim, a nota cai 1.</div>`;
   const ontem=S.dias[addD(h,-1)];
   // calendário: 5 semanas, começando na segunda
   let ini=addD(h,-28);ini=addD(ini,-((pd(ini).getDay()+6)%7));
@@ -253,10 +298,16 @@ function render(){
     const x=S.dias[d],cls=vencido(d)?'v':(d<h&&((x&&x.m.length)||recaiu(d)))?'x':'';
     cal+=`<button class="${cls} ${d===h?'hj':''}" data-act="verdia" data-d="${d}" ${d>h?'disabled':''} aria-label="${fd(d)}${vencido(d)?', dia vencido':''}">${pd(d).getDate()}</button>`}
   const maior=S.vicios.length?Math.max(...S.vicios.map(semDias)):null;
+  const C=carreira(),ni=nivI(C.nota),prxN=NIV[ni+1],ap=S.perfil.ap||'Você',num=S.perfil.num||'10';
+  const dhTxt=C.dh>0?'+'+C.dh+' hoje':C.dh<0?'−'+Math.abs(C.dh)+' hoje':okHoje||rc?'':'vence hoje: +1';
+  const ult=C.marcos.slice(-8);
+  const traj=ult.map(m=>`<li><span>${fdc(m.d)}</span>${esc(m.t)}</li>`).join('')+`<li class="prox"><span>próximo</span>${o.lenda?'Mais um título mundial':o.t+1<DIV.length?'Acesso pra '+esc(DIV[o.t+1]):'Título mundial'} · faltam ${falta} ${falta===1?'dia vencido':'dias vencidos'}</li>`;
   $('#app').innerHTML=`
 <section class="topo">
- <div class="div"><h1>${o.lenda?'Campeão do mundo':esc(DIV[o.t])}</h1><p>${o.lenda?`${o.tit} ${o.tit===1?'título':'títulos'}. Mais ${falta} ${falta===1?'dia vencido':'dias vencidos'} e vem outro.`:`Faltam ${falta} ${falta===1?'dia vencido':'dias vencidos'} pro gol. O gol vale ${esc(prox)}.`}</p></div>
+ <div class="jog n${ni}">${camisa(ap,num)}<div><h1>${esc(ap)}</h1><p class="tt">${esc(NIV[ni][1])} · ${o.lenda?'Campeão do mundo':esc(DIV[o.t])}</p><button class="ed" data-act="perfil">Editar nome e número</button></div><div class="nota" aria-label="Nota ${C.nota}"><b>${C.nota}</b><span>${dhTxt}</span></div></div>
+ <p class="regra">A nota sobe 1 a cada dia vencido, cai 1 a cada dia que passa sem vencer e cai 2 com recaída.${prxN?` Faltam ${prxN[0]-C.nota} pra virar ${esc(prxN[1])}.`:''}</p>
  <div class="campo">${campo(w,okHoje)}</div>
+ <p class="prog">${o.lenda?`${o.tit} ${o.tit===1?'título mundial':'títulos mundiais'}. Mais ${falta} ${falta===1?'dia vencido':'dias vencidos'} e vem outro.`:`Faltam ${falta} ${falta===1?'dia vencido':'dias vencidos'} pro gol. O gol vale ${esc(prox)}.`}</p>
  <div class="nums"><div><b>${w}</b><span>dias vencidos</span></div><div><b>${sequencia()}</b><span>dias seguidos</span></div><div><b>${maior==null?'–':maior}</b><span>dias sem vício (maior)</span></div></div>
  <div class="trilha" aria-label="Divisões">${DIV.map((n,i)=>`<span class="${i===o.t?'atual':i<o.t?'feito':''}">${esc(n)}</span>`).join('')}</div>
 </section>
@@ -270,6 +321,9 @@ ${!D.m.length&&ontem&&ontem.m.length?`<button class="link" data-act="ontem">Usar
 <h2>Vícios ${S.vicios.length?'<small>recaída trava a bola no dia</small>':''}</h2>
 <div class="lista">${S.vicios.map(linhaVicio).join('')||'<p class="vazio">Escreve aqui o que você quer largar. O contador mostra há quantos dias você está sem.</p>'}</div>
 <form class="add" data-form="vicio"><input id="vn" maxlength="30" placeholder="Vício que você quer largar" aria-label="Nome do vício" autocomplete="off"><input id="vd" class="n" inputmode="numeric" maxlength="4" placeholder="Dias sem" aria-label="Há quantos dias você já está sem"><button class="b2">Adicionar</button></form>
+
+<h2>Trajetória</h2>
+${C.marcos.length?`<ol class="traj">${traj}</ol>`:'<p class="vazio">Sua carreira começa no primeiro dia em que você escrever uma meta.</p>'}
 
 <h2>Histórico</h2>
 <div class="cal">${cal}</div>
@@ -310,27 +364,34 @@ function fx(big,txt){
   el.innerHTML=conf+`<div class="fxc"><b>${esc(big)}</b><p>${esc(txt)}</p></div>`;el.hidden=false;
   clearTimeout(fxT);fxT=setTimeout(()=>{el.hidden=true},2400)}
 // comemora quando a bola anda no dia de hoje
-function comemorar(antes){
-  const depois=vitorias();if(depois<=antes)return;
-  const o=onde(depois);
-  if(o.pos===0)fx('GOL',o.lenda?(o.tit===1?'Campeão do mundo!':`Mais um título mundial. Já são ${o.tit}.`):`Acesso! Agora é ${DIV[o.t]}.`);
-  else fx('DIA VENCIDO',`A bola andou. Faltam ${PASSOS-o.pos} pro gol.`)}
+const foto=()=>{const C=carreira();return{w:C.w,n:nivI(C.nota)}};
+function comemorar(a){
+  const C=carreira(),n=nivI(C.nota);
+  if(C.w>a.w){const o=onde(C.w);if(o.pos===0){fx('GOL',o.lenda?(o.tit===1?'Campeão do mundo!':`Mais um título mundial. Já são ${o.tit}.`):`Acesso! Agora é ${DIV[o.t]}.`);return}}
+  if(n>a.n){fx('SUBIU',`Agora você é ${NIV[n][1]}. Nota ${C.nota}.`);return}
+  if(C.w>a.w){const o=onde(C.w);fx('DIA VENCIDO',`Nota ${C.nota}. A bola andou: faltam ${PASSOS-o.pos} pro gol.`)}}
+function telaPerfil(){
+  return `<button class="ic fx-x" data-act="fechar" aria-label="Fechar">${ICX}</button><h2>Seu jogador</h2>
+<form data-form="perfil"><label class="lb" for="pf-ap">Nome ou apelido</label><input class="fld" id="pf-ap" maxlength="16" value="${esc(S.perfil.ap)}" autocomplete="nickname">
+<label class="lb" for="pf-num">Número da camisa</label><input class="fld" id="pf-num" maxlength="2" inputmode="numeric" value="${esc(S.perfil.num)}" style="max-width:120px">
+<button class="b2 acc" style="width:100%;margin-top:18px">Salvar</button></form>`}
 
 /* ---------- ações ---------- */
 const qual=b=>b.dataset.d==='hoje'?hoje():b.dataset.d;
 const A={
-  tog(b){const d=qual(b),m=dia(d).m[+b.dataset.i];if(!m)return;const antes=vitorias();m.ok=!m.ok;salvar();redesenhar();if(d===hoje())comemorar(antes)},
-  delmeta(b){const d=qual(b),antes=vitorias();dia(d).m.splice(+b.dataset.i,1);salvar();redesenhar();if(d===hoje())comemorar(antes)},
+  tog(b){const d=qual(b),m=dia(d).m[+b.dataset.i];if(!m)return;const antes=foto();m.ok=!m.ok;salvar();redesenhar();if(d===hoje())comemorar(antes)},
+  delmeta(b){const d=qual(b),antes=foto();dia(d).m.splice(+b.dataset.i,1);salvar();redesenhar();if(d===hoje())comemorar(antes)},
   ontem(){const h=hoje(),o=S.dias[addD(h,-1)];if(!o)return;dia(h).m=o.m.map(m=>({t:m.t,ok:false}));salvar();render()},
   recai(b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Recaí'}},4000);return}
     const v=S.vicios.find(x=>x.id===b.dataset.id),h=hoje();if(!v)return;if(!v.rec.includes(h))v.rec.push(h);salvar();render();toast('Registrado. Levanta a cabeça: amanhã é outro jogo.')},
-  desfaz(b){const v=S.vicios.find(x=>x.id===b.dataset.id),h=hoje();if(!v)return;const antes=vitorias();v.rec=v.rec.filter(d=>d!==h);salvar();render();comemorar(antes)},
+  desfaz(b){const v=S.vicios.find(x=>x.id===b.dataset.id),h=hoje();if(!v)return;const antes=foto();v.rec=v.rec.filter(d=>d!==h);salvar();render();comemorar(antes)},
   delvicio(b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.innerHTML='<span style="font-size:13px;color:var(--loss);font-weight:700">Apagar?</span>';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.innerHTML=ICX}},4000);return}
     S.vicios=S.vicios.filter(v=>v.id!==b.dataset.id);salvar();render()},
   verdia(b){const d=b.dataset.d;if(d===hoje()){$('#nova').scrollIntoView({block:'center'});$('#nova').focus({preventScroll:true});return}editDia=d;abrir('dia',telaDia(d))},
   recdia(b){const v=S.vicios.find(x=>x.id===b.dataset.id),d=b.dataset.d;if(!v)return;if(v.rec.includes(d))v.rec=v.rec.filter(x=>x!==d);else v.rec.push(d);salvar();redesenhar()},
   fechar(){fechar()},
   dados(){abrir('dados',telaDados())},
+  perfil(){abrir('perfil',telaPerfil())},
   copiar(){const t=JSON.stringify(S);const mostra=()=>{$('#imp').value=t;toast('Copia o texto do campo abaixo.')};try{navigator.clipboard.writeText(t).then(()=>toast('Backup copiado.'),mostra)}catch(e){mostra()}},
   importar(){try{const R=converter(JSON.parse($('#imp').value));if(!R||!R.dias)throw 0;S=R;salvar();fechar();toast('Backup restaurado.')}catch(e){toast('Esse texto não parece um backup do Jogo da Virada.')}}
 };
@@ -346,6 +407,7 @@ document.addEventListener('submit',e=>{
     if(modal==='dia'){redesenhar();$('#nova-dia').focus()}else{render();$('#nova').focus()}}
   else if(k==='vicio'){const n=$('#vn').value.trim().slice(0,30);if(!n)return;const dd=Math.max(0,Math.min(9999,parseInt($('#vd').value,10)||0));
     S.vicios.push({id:uid(),n,ini:addD(hoje(),-dd),rec:[]});salvar();render()}
+  else if(k==='perfil'){S.perfil={ap:$('#pf-ap').value.trim().slice(0,16),num:($('#pf-num').value.replace(/\D/g,'')||'10').slice(0,2)};salvar();fechar()}
   else if(k==='apagar'){if($('#apg').value.trim().toUpperCase()!=='APAGAR'){toast('Digite APAGAR pra confirmar.');return}S=novo();salvar();fechar();toast('Tudo apagado.')}});
 
 /* ---------- início ---------- */
