@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a100d">
+<meta name="theme-color" content="#0f0e0d">
 <title>Golbook · protótipo</title>
 <meta name="claude:search" content="Golbook é um diário de futebol no estilo Letterboxd, com os jogos de 2010 a 2026 do Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, estaduais, Mundial e seleções. O torcedor dá nota de 1 a 10 em um toque, registra quando e onde assistiu, avalia jogadores, escolhe o craque, monta listas e gera um card de ingresso para os stories. Perfil com capa em foto, 30 conquistas e o Sócio Golbook, com a sala de troféus do seu clube e da sua seleção e uma galeria de momentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============ Golbook · visual v11 ============
    Uma regra só para tudo:
@@ -993,23 +993,398 @@ svg.taca{display:block;overflow:visible}
 /* ficha por cima da ficha */
 #scrim2{z-index:22}
 .sheet.sheet2{z-index:23}
+
+/* ============ v18 · visual novo ============
+   Identidade do Golbook, sem imitar ninguém:
+   - fundo preto quente, superfícies em degraus discretos e linhas finas (nada de caixa dentro de caixa);
+   - Archivo larga para a marca, os títulos e os números; Geist para o texto;
+   - amarelo só na bola da marca, na SUA nota e no botão principal;
+   - a cor de cada campeonato vira só um brilho leve no canto, sem listras;
+   - títulos em frase normal (nada de caixa-alta espaçada). */
+:root{
+  --bg:#0f0e0d; --s1:#191816; --s2:#232220; --s3:#2e2c29; --s4:#3a3834;
+  --line:rgba(255,244,226,.075); --line2:rgba(255,244,226,.14);
+  --ink:#f5f2eb; --ink2:#d8d3c8; --muted:#a19b8f; --dim:#6f6a61;
+  --acc:#ffd84a; --acc-ink:#1b1600; --win:#5cc98a; --draw:#bdb7aa; --loss:#f27463; --danger:#f27463;
+  --plate:#f4f1ea; --sel:#f5f2eb; --sel-ink:#151412;
+  --r:18px; --rc:12px; --gut:20px;
+  --fd:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fb:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html,body{background:var(--bg)}
+/* a Archivo sai sempre na largura 112%; a Geist não tem larguras e fica igual */
+body{font-stretch:112%;font-size:15px;line-height:1.5;text-rendering:optimizeLegibility}
+::selection{background:var(--acc);color:var(--acc-ink)}
+main{padding:6px var(--gut) 24px}
+.app{padding-bottom:96px}
+
+/* ---------- marca ---------- */
+.logo{font-family:var(--fd);font-weight:800;font-size:23px;letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:baseline;color:var(--ink)}
+.logo b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--acc);margin:0 .035em 0 .03em;align-self:baseline;transform:translateY(.005em)}
+
+/* ---------- cabeçalho ---------- */
+header.top{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);padding:calc(12px + env(safe-area-inset-top)) var(--gut) 12px;border-bottom:1px solid var(--line)}
+.brand{min-height:34px}
+.hme{width:34px;height:34px}
+.hme .ava{width:32px;height:32px}
+.hme .ava .mono{font-size:13px}
+/* páginas internas: o "Voltar" ocupa o lugar da marca, no cabeçalho */
+body.interna header.top .logo{visibility:hidden}
+body.interna #view > .back:first-child{position:fixed;z-index:7;top:calc(12px + env(safe-area-inset-top));left:max(calc(var(--gut) - 10px),calc(50% - 280px + var(--gut) - 10px));margin:0;height:34px;min-height:34px;padding:0 12px 0 6px;border-radius:99px}
+.back{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font-family:var(--fb);font-weight:500;font-size:15px;padding:4px 10px 4px 4px;min-height:40px;margin:0 0 6px -4px;border-radius:99px}
+.back svg{width:22px;height:22px;flex:none}
+.back:hover{background:var(--s2)}
+
+/* ---------- barra de baixo ---------- */
+nav.tabs{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid var(--line)}
+nav.tabs button{padding:10px 0 9px;font-size:11px;font-weight:500;color:var(--dim);gap:4px;letter-spacing:0;transition:color .15s}
+nav.tabs svg{width:24px;height:24px;padding:0;border-radius:0}
+nav.tabs button.on{color:var(--ink);font-weight:600}
+nav.tabs button.on svg{background:none;color:var(--ink)}
+nav.tabs button.on svg .f{fill:currentColor}
+
+/* ---------- tipografia ---------- */
+h2{font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-.02em;margin:38px 0 12px;line-height:1.2}
+h2 small{font-family:var(--fb);font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+h2 .lnk{font-family:var(--fb);font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;display:inline-flex;align-items:center;gap:2px;padding:6px 0}
+h2 .lnk::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-left:4px;opacity:.8}
+h2 .lnk:hover{color:var(--ink)}
+.group{font-family:var(--fb);font-size:13px;font-weight:600;color:var(--muted);margin:28px 0 2px;letter-spacing:0}
+.group::after{display:none}
+.fine,.note{color:var(--muted);font-size:13px}
+.hint{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:15px}
+
+/* ---------- saudação ---------- */
+.hello{margin:10px 0 18px}
+.hello .day{font-size:14px;color:var(--muted);font-weight:400}
+.hello .hi{font-family:var(--fd);font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-top:2px}
+
+/* ---------- superfícies ---------- */
+.card{background:var(--s1);border:0;border-radius:var(--r);padding:16px}
+.list{gap:0}
+.banner{background:var(--s1);border:0;border-radius:var(--rc);color:var(--ink2)}
+
+/* ---------- escudos, logos e bandeiras ---------- */
+.crest{background:var(--plate);box-shadow:none}
+.crest.xs{width:18px;height:18px;box-shadow:none}
+.crest.sm{width:24px;height:24px}
+.crest.lg{width:60px;height:60px;box-shadow:none}
+.crest.xl{width:84px;height:84px;box-shadow:none}
+.crest.mono{border-width:0!important;font-family:var(--fd);font-weight:800;letter-spacing:-.01em}
+.crest.xs.mono{font-size:7px}.crest.sm.mono{font-size:9px}.crest.lg.mono{font-size:18px}.crest.xl.mono{font-size:24px}
+.clogo{background:var(--plate);box-shadow:none}
+.clogo.xs{width:18px;height:18px;border-radius:5px}
+.clogo.wide.xs img{height:13px}
+.clogo.none{background:color-mix(in srgb,var(--cc) 26%,var(--s2))}
+.ct{font-weight:500;color:var(--ink2);gap:6px}
+
+/* ---------- linha de jogo ---------- */
+.row{padding:14px 0;gap:14px;border-bottom:1px solid var(--line)}
+.row:hover{background:none}
+.row:active{background:rgba(255,255,255,.02)}
+.row .teams{gap:5px}
+.row .line{font-size:15px;font-weight:500;gap:10px;letter-spacing:-.005em}
+.row .line .g{font-family:var(--fd);font-weight:700;font-size:17px;min-width:14px}
+.row .line.lo{color:var(--muted);font-weight:400}
+.row .when{font-size:12.5px;margin-top:3px;gap:3px 6px;color:var(--muted)}
+.row .when .ct{color:var(--ink2);font-weight:500}
+.row .when b{font-weight:500;color:var(--ink2)}
+.row .num{font-family:var(--fd);font-weight:700;color:var(--dim);font-size:15px;width:18px}
+.mynota{width:36px;height:36px;border-radius:11px;font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:-.02em}
+.mynota.meio{min-width:40px;font-size:15px}
+.when b.soon,.soon{color:var(--acc);font-weight:600}
+
+/* ---------- etiquetas ---------- */
+.pill{font-size:12.5px;padding:4px 10px;background:var(--s2);color:var(--ink2);font-weight:500;border:0}
+.pill.done{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:600}
+.pill.rev{background:rgba(140,190,255,.13);color:#b4d4ff;font-weight:600}
+.tag{font-size:12.5px;background:none;border:1px solid var(--line2);color:var(--ink2);font-weight:500;padding:3px 10px}
+.hum{font-size:12.5px;font-weight:500;background:none;border:1px solid var(--line2);padding:3px 10px 3px 8px}
+.hum i{width:8px;height:8px}
+.cqtag{color:var(--acc)!important}
+.facts span{background:rgba(255,255,255,.06);border:0;color:var(--ink2);font-weight:500;font-size:12.5px;padding:4px 10px}
+.prov{font-weight:500}
+
+/* ---------- botões ---------- */
+.btn{background:var(--s2);border:0;border-radius:var(--rc);font-weight:600;font-size:15px;min-height:46px;letter-spacing:-.005em}
+.btn:hover{background:var(--s3)}
+.btn.primary{background:var(--acc);color:var(--acc-ink);font-weight:700;border:0}
+.btn.primary:hover{background:#ffe066}
+.btn.ghost{background:none;border:1px solid var(--line2)}
+.btn.danger{background:none;border:1px solid color-mix(in srgb,var(--danger) 40%,transparent)}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:14px;border-radius:10px}
+.avatar{background:var(--s3);font-family:var(--fd);font-weight:700;font-size:13px}
+
+/* ---------- filtros, escolhas e campos ---------- */
+.chips{margin:0 calc(-1 * var(--gut)) 10px;padding:0 var(--gut) 2px}
+.tchips{margin:6px calc(-1 * var(--gut)) 6px;padding:0 var(--gut) 4px}
+.chips button{background:none;border:1px solid var(--line2);color:var(--ink2);font-weight:500;font-size:14px;padding:6px 14px;min-height:36px}
+.chips button.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.chips button i{width:7px;height:7px}
+.tagset button{background:none;border:1px solid var(--line2);color:var(--ink2);font-weight:500;font-size:14px;padding:8px 14px;min-height:40px}
+.tagset button.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.tchips button{background:var(--s1);font-weight:500;font-size:14px}
+.seg2{background:var(--s2);border-radius:12px;padding:3px;gap:2px}
+.seg2 button{font-weight:500;color:var(--muted);font-size:14px;min-height:36px;border-radius:9px;padding:7px 16px}
+.seg2 button.on{background:var(--s4);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.scope{background:var(--s2)}
+.scope button{font-weight:500;font-size:13.5px;min-height:34px}
+.scope button.on{background:var(--s4);color:var(--ink)}
+.seg button{background:var(--s2);font-weight:500;border:0}
+.seg button.on{background:var(--sel);color:var(--sel-ink)}
+.fbtn{border:1px solid var(--line2);font-weight:500;font-size:14px;min-height:38px;border-radius:99px;padding:5px 14px 5px 12px}
+.fbtn .lab{font-weight:400}
+.fbtn.on{background:var(--s2);border-color:transparent}
+input[type=text],input[type=search],input[type=date],input[type=email],textarea,select{background:var(--s2);border:1px solid transparent;border-radius:var(--rc);color:var(--ink)}
+input[type=text]:focus,input[type=search]:focus,textarea:focus{border-color:var(--line2);background:var(--s3)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+.search{background-color:var(--s2)!important;border-radius:14px!important;min-height:46px}
+.filters select{background:var(--s2);border-radius:var(--rc)}
+.field label,.field .lab{font-weight:500;color:var(--muted);font-size:13.5px}
+
+/* ---------- faixas horizontais ---------- */
+.hs{gap:10px;margin:0 calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut);scroll-padding:0 var(--gut)}
+.mini,.mini.duo{width:196px;padding:14px;gap:8px;border:0;border-radius:16px;background:var(--s1)}
+.mini[data-z]{border:0;background:radial-gradient(130% 110% at 100% 0,color-mix(in srgb,var(--z1) 75%,transparent),transparent 62%),var(--s1)}
+.mini .yr,.mini[data-z] .yr{font-size:12px;color:var(--muted);margin-bottom:4px}
+.mini .yr .ct{color:var(--ink2)}
+.mini .ln{font-size:14.5px;font-weight:500;gap:9px}
+.mini .ln b{font-family:var(--fd);font-size:17px;font-weight:700}
+.mini .ln.lo,.mini[data-z] .ln.lo{color:var(--muted);font-weight:400}
+
+/* ---------- jogo em destaque ---------- */
+.pitch,.pitch.duo{background:var(--s1);border-radius:22px}
+.pitch[data-z]{background:radial-gradient(120% 85% at 50% -10%,color-mix(in srgb,var(--z1) 90%,transparent),transparent 72%),var(--s1)}
+.pitch .comp,.pitch[data-z] .comp{color:var(--muted);font-size:12.5px}
+.pitch .comp .cl > span{color:var(--ink2);font-weight:500}
+.pitch .team{color:var(--ink);text-shadow:none;font-weight:600;font-size:14px;gap:12px}
+.pitch .hint{color:var(--muted)}
+.mhero{padding:16px 16px 18px}
+.match{margin:20px 0 8px}
+.team{font-weight:600;font-size:14px}
+.score{font-family:var(--fd);font-weight:800;letter-spacing:-.03em}
+/* placar: só os números, grandes e limpos */
+.placar{gap:12px}
+.placar span{background:none;box-shadow:none;font-family:var(--fd);font-weight:800;font-size:48px;min-width:0;height:auto;padding:0;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.mhero .placar span{font-size:54px;min-width:0;height:auto}
+.placar span::after{display:none}
+.placar i{font-size:0;width:14px;height:2px;background:var(--dim);border-radius:2px}
+.placar.fut span{font-size:30px;letter-spacing:-.02em;min-width:0}
+.mhero .placar.fut span{font-size:34px;min-width:0}
+@media (max-width:390px){.mhero .placar span{font-size:46px;min-width:0;height:auto;padding:0}}
+
+/* ---------- nota em 1 toque ---------- */
+.rate-row{gap:0;margin-top:18px;padding:3px;border-radius:14px;background:rgba(255,255,255,.055)}
+.card .rate-row{background:var(--s2)}
+.rate-row button,.card .rate-row button{height:40px;border:0;background:none;border-radius:11px;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--ink2);transition:background .12s,color .12s}
+.rate-row button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.rate-row button.on,.card .rate-row button.on{background:var(--acc);color:var(--acc-ink);border:0}
+.rate-row button.on.meio{font-size:13px}
+
+/* ---------- números ---------- */
+.nums{background:var(--s1);border:0;border-radius:var(--r);margin-top:18px}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{font-family:var(--fd);font-weight:800;font-size:23px;letter-spacing:-.03em}
+.nums.n5 b{font-size:20px}
+.nums span{font-size:11.5px;color:var(--muted)}
+.stat .n,.tile .n{font-family:var(--fd);font-weight:800;letter-spacing:-.03em}
+.tile{background:var(--s1);border:0}
+
+/* ---------- registro no diário ---------- */
+.ticket{-webkit-mask:none;mask:none;border-radius:18px;background:var(--s1);grid-template-columns:minmax(0,1fr) 74px}
+.ticket[data-z]{background:radial-gradient(90% 90% at 0 0,color-mix(in srgb,var(--z1) 70%,transparent),transparent 70%),var(--s1)}
+.ticket .main{padding:16px 14px 16px 16px}
+.ticket .stub{border-left:1px solid var(--line);gap:2px}
+.ticket .stub .n{font-family:var(--fd);font-weight:800;font-size:34px;color:var(--acc);letter-spacing:-.04em;line-height:1}
+.ticket .stub .l{font-size:11px;font-weight:500;color:var(--muted)}
+.ticket .stub .nl{font-size:11px;font-weight:500;color:var(--ink2)}
+.ticket .tk-comp{font-size:12.5px}
+.ticket .tk-m{font-weight:600;font-size:15px;margin-top:12px}
+.ticket .tk-m b{font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.02em;margin:0 4px}
+.ticket .txt{font-size:15px;line-height:1.55;color:var(--ink)}
+.ticket .meta{gap:6px 6px}
+
+/* ---------- amigos ---------- */
+.card.feed-item{background:none;border-radius:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.list > .card.feed-item:last-child{border-bottom:0}
+.feed-item .top{font-size:14px}
+.feed-item .top .who{font-weight:600}
+.feed-item .top .when{font-size:12.5px}
+.feed-item .m{font-weight:600;font-size:14.5px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--s1)}
+.feed-item .m .n{font-family:var(--fd);font-weight:800;font-size:18px;color:var(--acc)}
+.feed-item .txt{font-size:15px;line-height:1.55;margin-top:10px}
+.feed-item .meta{margin-top:10px}
+.like{font-size:14px;font-weight:500}
+
+/* ---------- listas ---------- */
+.lcard{border:0}
+.lcard .lt{font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.lcard .lm{font-size:13px;color:var(--muted)}
+
+/* ---------- ficha ---------- */
+.scrim{background:rgba(5,4,3,.66);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{background:#1a1917;border:0;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sheet h3{font-family:var(--fd);font-weight:800;font-size:23px;letter-spacing:-.03em}
+.grab{background:var(--s4);width:36px;height:4px}
+.x{background:var(--s2);color:var(--ink2)}
+
+/* ---------- aviso ---------- */
+.toast{font-weight:600;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ---------- campeonatos ---------- */
+.cc{background:var(--s1);border:0}
+.cc[style*="--cc"]{background:radial-gradient(150px 110px at 100% 0,color-mix(in srgb,var(--cc) 12%,transparent),transparent 75%),var(--s1)}
+.cc .cn{font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.03em}
+.cc .ch{border-top-color:var(--line)}
+.cc .ch b{font-weight:600}
+.cban{border:0;background:radial-gradient(260px 160px at 100% 0,color-mix(in srgb,var(--cc) 15%,transparent),transparent 75%),var(--s1)}
+.cban .cn,.chead .cn{font-family:var(--fd);font-weight:800;font-size:24px;letter-spacing:-.03em}
+.champ .nm{font-family:var(--fd);font-weight:800;font-size:24px;letter-spacing:-.03em}
+.champ .k{color:var(--acc);font-weight:600}
+
+/* ---------- cadastro ---------- */
+.onb .hero-onb,.onb .hero-onb.pitch{background:radial-gradient(90% 70% at 100% 0,rgba(255,216,74,.10),transparent 70%),var(--bg);border-radius:0}
+.onb .hero-onb .logo{color:var(--ink)!important}
+.onb h1{font-family:var(--fd);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+
+/* ---------- temporadas e campanhas ---------- */
+.camp{grid-template-columns:52px minmax(0,1fr) minmax(0,max-content);padding:12px 14px;min-height:54px}
+.camp .y{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.camp .r{font-weight:500;font-size:13.5px;color:var(--ink2)}
+.camp .r.c{color:var(--acc);font-weight:600}
+.cc .cn{font-size:17px;line-height:1.1}
+
+/* ---------- perfil ---------- */
+.pcard{border:0;border-radius:0;background:none;overflow:visible}
+.pcover{height:108px;border-radius:20px}
+.pcover::after{background:linear-gradient(180deg,rgba(15,14,13,0) 35%,rgba(15,14,13,.45))}
+.pcover.foto::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4))}
+.pdeco{opacity:.18}
+.phead{padding:0 2px 0 14px;margin-top:-42px}
+.phead .btn{background:var(--s2);border:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:2px}
+.ava img,.ava > .mono{box-shadow:0 0 0 4px var(--bg);font-family:var(--fd);font-weight:800}
+.ava.xl{width:88px;height:88px}.ava.xl .mono{font-size:34px}
+.ava-b .crest{box-shadow:0 0 0 3px var(--bg)}
+.pinfo{padding:12px 2px 0}
+.pinfo .who{font-family:var(--fd);font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.pinfo .handle{font-size:14px;margin-top:2px}
+.pinfo .bio{color:var(--ink2);font-size:15px}
+.pchips{gap:6px;margin-top:14px}
+.pc{background:var(--s1);border:0!important;box-shadow:none!important;font-weight:500;font-size:13px;min-height:30px;padding:3px 12px 3px 4px;color:var(--ink2)}
+span.pc{padding-left:12px}
+.pc.acc,.pc.cam{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.card.complete{margin-top:8px}
+.pnums{margin-top:20px}
+.pfine{margin:8px 2px 0;font-size:12.5px}
+/* abas do perfil: texto e um traço amarelo embaixo da aberta; ficam presas logo abaixo do cabeçalho */
+.ptabs{position:sticky;top:calc(59px + env(safe-area-inset-top));z-index:4;display:flex;gap:24px;margin:18px calc(-1 * var(--gut)) 0;padding:0 var(--gut);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;background:none;border:0;padding:14px 0 12px;font-size:15px;font-weight:500;color:var(--muted);position:relative;min-height:46px}
+.ptabs button.on{color:var(--ink);font-weight:600}
+.ptabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--acc)}
+.ptabs button:focus-visible{outline-offset:-2px}
+.ppan{padding-top:2px}
+.ppan > h2:first-child,.ppan > .card.complete:first-child + h2{margin-top:26px}
+.ppan > .group:first-child{margin-top:22px}
+.ppan > .card.empty:first-child{margin-top:22px}
+.ppan > #jogS:first-child{margin-top:22px}
+.entw{margin-bottom:12px}
+/* quatro favoritos */
+.favs{gap:10px}
+.fav{aspect-ratio:3/4.1;border-radius:14px;-webkit-mask:none;mask:none;background:var(--s1)}
+.fav[data-z]{background:radial-gradient(130% 80% at 50% 0,color-mix(in srgb,var(--z1) 90%,transparent),transparent 78%),var(--s1)}
+.fav .fa{gap:8px;padding:10px 4px 4px}
+.fav .sc{font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:-.02em}
+.fav .cr .crest{width:26px;height:26px}
+.fav[data-z] .cr .crest{box-shadow:0 0 0 2px var(--s1)}
+.fav .fy,.fav[data-z] .fy{height:28px;border-top:1px solid var(--line);font-family:var(--fb);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.fav.empty-slot{border:1px dashed var(--line2);background:none;color:var(--dim);font-size:22px;font-weight:300}
+.fav .flg.txt{background:rgba(255,255,255,.08);font-family:var(--fb);font-weight:600;letter-spacing:0}
+/* conquistas */
+.tier .th b{font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:-.01em}
+.md{border:0;background:var(--s1);width:136px;border-radius:16px}
+.md.ok{border:0;background:radial-gradient(110px 80px at 50% 0,color-mix(in srgb,var(--tc) 13%,transparent),transparent 80%),var(--s1)}
+.md b{font-weight:600}
+.md em{font-weight:600}
+/* sala de troféus e momentos */
+.tsala{border:0}
+.tsh .tq{font-family:var(--fd);font-weight:800;letter-spacing:-.03em}
+.tt{background:radial-gradient(ellipse 70% 55% at 50% 36%,#2b2926,#1d1c1a 74%)}
+.tt b{font-weight:600}
+.mt.add{border-color:var(--line2)}
+/* nada de caixa-alta espaçada */
+.camk,.camtz-t small,.tsh .tn small,.lemk,.lemtzt small{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.tsh .tn small{color:var(--muted);font-weight:500}
+/* mais vistos e jogadores */
+.card.mv,.card.jog{padding:14px}
+.camger{border:0!important;background:var(--s1)!important}
+
+/* ---------- time ---------- */
+.tban{border:0;border-radius:22px;padding:20px 16px;gap:16px;background:radial-gradient(110% 130% at 0 0,color-mix(in srgb,var(--t1) 30%,transparent),transparent 62%),var(--s1)}
+.tban .nm{font-family:var(--fd);font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.tban .fl{color:var(--muted);font-size:13.5px;margin-top:4px}
+.trec{margin-top:10px}
+.trec b.v{color:var(--win)}.trec b.d{color:var(--loss)}
+.tact{margin-top:12px}
+.tits{gap:8px}
+.tit{border:0;background:var(--s1);border-radius:14px;padding:10px 14px 10px 12px;font-weight:600;font-size:14px}
+.tit b{font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.tit .yrs{font-weight:400}
+.camp > span:nth-child(2){white-space:nowrap}
+.camp .r{max-width:11em}
+
+/* ---------- ficha de avaliação ---------- */
+.rate-big{gap:12px}
+.rate-big b{font-family:var(--fd);font-weight:800;font-size:62px;letter-spacing:-.05em}
+.rate-big span{font-family:var(--fd);font-weight:700;font-size:21px;letter-spacing:-.025em}
+.sheet .rate-row{background:var(--s2)}
+.sheet .rate-row button{background:none}
+.sheet .rate-row button.fill{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc)}
+.sheet .rate-row button.half{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 35%,transparent) 50%,transparent 50%);color:var(--acc)}
+.sheet .rate-row button.on{background:var(--acc);color:var(--acc-ink)}
+.rate-big .meio-btn{border:1px solid var(--line2);color:var(--ink);font-family:var(--fd);font-weight:700;font-size:18px}
+.rate-big .meio-btn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.humor button{background:var(--s2);border:1px solid transparent;font-weight:500;font-size:14px}
+.humor button i{width:9px;height:9px;opacity:1}
+.humor button.on{border-color:color-mix(in srgb,var(--hc) 70%,transparent);background:color-mix(in srgb,var(--hc) 12%,var(--s2))}
+.humor button.on i{box-shadow:0 0 0 3px color-mix(in srgb,var(--hc) 25%,transparent)}
+details.more{border:0;background:var(--s2);border-radius:14px}
+details.more summary{font-weight:600}
+.sheet .field{margin-top:22px}
+
+/* ---------- carteirinha ---------- */
+.ct-logo.logo{font-size:21px;letter-spacing:-.04em}
+.ct-logo.logo b{color:transparent}
+.ct-tipo{letter-spacing:0;text-transform:none;font-size:12px;font-weight:700}
+
+/* ---------- Explorar: abas no alto ---------- */
+.xtop{align-items:center;margin:0 0 12px}
+#xSeg{display:flex;gap:22px;background:none;padding:0;border-radius:0;margin:0}
+#xSeg button{background:none;box-shadow:none;padding:8px 0 10px;border-radius:0;font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--dim);min-height:44px;position:relative}
+#xSeg button.on{background:none;color:var(--ink);box-shadow:none}
+#xSeg button.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--acc)}
+#busca{margin-bottom:14px}
+.tt b{overflow-wrap:normal;word-break:normal;font-size:12px;letter-spacing:-.01em}
+.fav[data-z]{background:radial-gradient(130% 80% at 50% 0,color-mix(in srgb,var(--z1) 72%,transparent),transparent 78%),var(--s1)}
+h2 .lnk::after{width:13px;height:13px;border:0;transform:none;margin-left:2px;opacity:.9;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><div class="logo">G<b>O</b>LBOOK</div><button class="hme" id="hdrMe" type="button" aria-label="Abrir seu diário" hidden></button></div>
+    <div class="brand"><div class="logo" role="img" aria-label="Golbook">g<b aria-hidden="true"></b>lbook</div><button class="hme" id="hdrMe" type="button" aria-label="Abrir seu diário" hidden></button></div>
     <div class="sr" id="greeting">O diário do torcedor</div>
   </header>
   <main id="view"><div class="loading"><div class="lbar"><i id="lprog"></i></div><p>Carregando os jogos…</p></div></main>
 </div>
 
 <nav class="tabs"><div class="in">
-  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
-  <button data-tab="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Explorar</button>
-  <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg>Amigos</button>
-  <button data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path d="M13 7h8M13 16h8"/></svg>Listas</button>
-  <button data-tab="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7.5a1.5 1.5 0 0 0 0 3v6A1.5 1.5 0 0 0 5.5 18h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 1 0-3V7.5A1.5 1.5 0 0 0 18.5 6h-13A1.5 1.5 0 0 0 4 7.5z"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>Diário</button>
+  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.4 12 4.5l7.5 5.9v8.1a1.5 1.5 0 0 1-1.5 1.5h-3.6v-5.6H9.6V20H6a1.5 1.5 0 0 1-1.5-1.5z"/></svg>Início</button>
+  <button data-tab="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path class="f" d="m15.3 8.7-1.9 4.7-4.7 1.9 1.9-4.7z"/></svg>Explorar</button>
+  <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8.6" r="3.1"/><path d="M3.8 19.2c.7-3 2.8-4.8 5.4-4.8s4.7 1.8 5.4 4.8"/><path d="M15.6 5.8a3 3 0 0 1 0 5.6M17.4 14.6c1.5.6 2.5 2.1 2.9 4.6"/></svg>Amigos</button>
+  <button data-tab="listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle class="f" cx="4.8" cy="6.5" r="1.1"/><circle class="f" cx="4.8" cy="12" r="1.1"/><circle class="f" cx="4.8" cy="17.5" r="1.1"/></svg>Listas</button>
+  <button data-tab="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.8 7.2-5.8s6.3 2.1 7.2 5.8"/></svg>Perfil</button>
 </div></nav>
 
 <div class="scrim" id="scrim"></div>
@@ -1020,7 +1395,7 @@ svg.taca{display:block;overflow:visible}
 
 <div class="onb" id="onb"><div class="in">
   <div class="pitch hero-onb">
-    <div class="logo" style="color:#fff">G<b>O</b>LBOOK</div>
+    <div class="logo" role="img" aria-label="Golbook">g<b aria-hidden="true"></b>lbook</div>
     <h1 id="onbT">Todo jogo que você viu, num lugar só.</h1>
     <p id="onbP">Dê nota em um toque, conte como foi, monte listas e poste o card nos stories.</p>
   </div>
@@ -1538,7 +1913,7 @@ const loadingAnt = () => `<div class="card empty selwait"><span class="spin" ari
 /* tela que depende dos jogos antigos: mostra o aviso e desenha de novo quando chegarem, se a pessoa ainda estiver nela */
 function waitAnt(el){
   if(el) el.innerHTML = loadingAnt();
-  else { $("#view").innerHTML = (stack.length ? `<button class="back" id="back">‹ Voltar</button>` : "") + loadingAnt(); const bk = $("#back"); if(bk) bk.onclick = back; }
+  else { $("#view").innerHTML = (stack.length ? `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>` : "") + loadingAnt(); const bk = $("#back"); if(bk) bk.onclick = back; }
   const n = RN;
   ensureAntigos().then(() => { if(RN === n) render(); });
 }
@@ -1586,6 +1961,8 @@ function render(){
   $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   greet();
   const top = stack[stack.length - 1];
+  /* páginas internas: o "Voltar" vai para o cabeçalho, no lugar da marca */
+  document.body.classList.toggle("interna", !!top);
   if(needAnt(top)){ waitAnt(); return; }
   if(top) ({jogo:viewJogo, lista:viewLista, time:viewTime, h2h:viewH2H, comp:viewComp, temp:viewTemp, jog:viewJogador})[top.k](top.id, top);
   else ({inicio:viewInicio, explorar:viewExplorar, feed:viewFeed, listas:viewListas, diario:viewDiario})[tab]();
@@ -2010,7 +2387,7 @@ function entryCard(l, withMatch, v){
         ${full && l.txt ? `<div class="txt">${esc(l.txt)}</div>` : ""}
         ${full && fotosDe(l).length ? `<div class="fstrip">${fotosDe(l).slice(0, 4).map((f, i, a) => `<button type="button" class="fth" data-fv="${m.id}" data-fi="${i}" aria-label="Ver foto ${i + 1}">${fotoImg(f, true)}${i === 3 && fotosDe(l).length > 4 ? `<b>+${fotosDe(l).length - 3}</b>` : ""}</button>`).join("")}</div>` : ""}
         ${full ? `<div class="meta">${pl}${nv ? `<span class="pill">${nv}ª vez</span>` : ""}${l.humor && HUM[l.humor] ? `<span class="hum" style="--hc:${HUM[l.humor].c}"><i></i>${HUM[l.humor].n}</span>` : ""}${(l.tags || []).map(t => `<span class="tag">${esc(TAGFIX[t] || t)}</span>`).join("")}${l.craque ? `<span class="cqtag">★ Craque: ${esc(l.craque)}</span>` : ""}${l.pn && Object.keys(l.pn).length ? `<span>${Object.keys(l.pn).length} ${Object.keys(l.pn).length === 1 ? "jogador" : "jogadores"} com nota</span>` : ""}</div>` : `<div class="meta">${pl}<span class="pill">${nv}ª vez</span>${v.t === "vivo" && v.d ? "" : `<span>${esc(fdia(v.d))}</span>`}</div>`}
-        <div class="actions">${full ? `<button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm primary" data-card="${m.id}">Gerar card</button>` : `<button class="btn sm" data-edit="${m.id}" data-vi="${v.i}">Editar</button>`}</div>
+        <div class="actions">${full ? `<button class="btn sm" data-edit="${m.id}">Editar</button><button class="btn sm" data-card="${m.id}">Gerar card</button>` : `<button class="btn sm" data-edit="${m.id}" data-vi="${v.i}">Editar</button>`}</div>
       </div>
       <div class="stub"><span class="l">nota</span><span class="n">${notaH(l.nota)}</span><span class="nl">${esc(notaL(l.nota))}</span></div>
     </div>`;
@@ -2182,9 +2559,9 @@ function viewInicio(){
 let busca = "", fc = "todos", fs = "todas", ff = "todas", ft = null, fo = null, xs = "jogos", xsc = "clubes";
 const inScope = c => xsc === "selecoes" ? isNat(c) : !isNat(c);
 function viewExplorar(){
-  let html = `<input type="search" id="busca" class="search" placeholder="Buscar time, estádio, campeonato ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos e times">
-    <div class="xtop"><div class="seg2" id="xSeg" role="tablist"><button data-x="jogos" class="${xs === "jogos" ? "on" : ""}" role="tab" aria-selected="${xs === "jogos"}">Jogos</button><button data-x="camps" class="${xs === "camps" ? "on" : ""}" role="tab" aria-selected="${xs === "camps"}">Campeonatos</button></div>
+  let html = `<div class="xtop"><div class="seg2" id="xSeg" role="tablist"><button data-x="jogos" class="${xs === "jogos" ? "on" : ""}" role="tab" aria-selected="${xs === "jogos"}">Jogos</button><button data-x="camps" class="${xs === "camps" ? "on" : ""}" role="tab" aria-selected="${xs === "camps"}">Campeonatos</button></div>
     <div class="scope" id="xScope" role="radiogroup" aria-label="Clubes ou seleções"><button data-sc="clubes" class="${xsc === "clubes" ? "on" : ""}" role="radio" aria-checked="${xsc === "clubes"}">Clubes</button><button data-sc="selecoes" class="${xsc === "selecoes" ? "on" : ""}" role="radio" aria-checked="${xsc === "selecoes"}">Seleções</button></div></div>
+    <input type="search" id="busca" class="search" placeholder="Buscar time, estádio, campeonato ou ano" value="${esc(busca)}" autocomplete="off" aria-label="Buscar jogos e times">
     <div id="xBody"></div>`;
   $("#view").innerHTML = html;
   $$("#xSeg [data-x]").forEach(b => b.onclick = () => { xs = b.dataset.x; rerender(); });
@@ -2777,7 +3154,7 @@ function anos(ys){
 }
 function viewJogador(k0){
   const k = isOld(k0) && MIGR.has(k0) ? MIGR.get(k0) : k0, old = isOld(k);
-  $("#view").innerHTML = `<button class="back" id="back">‹ Voltar</button>
+  $("#view").innerHTML = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div id="jogP"><div class="card selwait"><span class="spin" aria-hidden="true"></span>Juntando os jogos do seu diário…</div></div>`;
   bindCommon();
   const rn = RN;
@@ -2830,7 +3207,7 @@ function viewJogo(id){
   if(m.f === "Final" && ch && (!leg || m.iv === "Volta") && !factsOf(m).includes(`${TEAMS[ch.ch].n} ${campe(ch.ch)}`)) info.push(`<b>${esc(TEAMS[ch.ch].n)} ${campe(ch.ch)}</b>`);
   const tbl = m.c !== "cl" && (isNat(m.c) ? groupsOf(key).includes(phaseGroup(m)) : ((isLeague(m) && TAB[key]) || (m.f === "Fase de grupos" && TAB[key + "-" + m.d]) || (m.f === "Primeira fase" && !!firstPos(key, m.h))));
   const fut = isFut(m);
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="pitch mhero" ${zAttr(m)}>
       <div class="comp"><span class="cl">${clogo(logoC(m), "xs")}<span>${esc(compOf(m))}</span></span><span>${fdate(m)}</span></div>
       <div class="match"><button class="team tbtn" data-team="${m.h}">${badge(m.h, "lg")}${esc(H.n)}</button>${placar(m)}<button class="team tbtn" data-team="${m.a}">${badge(m.a, "lg")}${esc(A.n)}</button></div>
@@ -2882,7 +3259,7 @@ function viewH2H(id){
   const L = (BYTEAM.get(a) || []).filter(m => m.h === b || m.a === b);
   const r = record(L, a);
   const big = t => L.filter(m => played(m) && (m.h === t ? m.gh - m.ga : m.ga - m.gh) > 0).sort((x, y) => Math.abs(y.gh - y.ga) - Math.abs(x.gh - x.ga) || (y.gh + y.ga) - (x.gh + x.ga))[0];
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="card">${recBar(r, a, b)}</div>`;
   const ba = big(a), bb = big(b);
   if(ba || bb) html += `<h2>Maiores vitórias</h2><div class="rows">${[ba, bb].filter(Boolean).map(m => matchRow(m)).join("")}</div>`;
@@ -2898,7 +3275,7 @@ function viewComp(c){
   if(isNat(c) && !SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const L = MATCHES.filter(m => m.c === c);
   const wcq = LOGO[c];
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="cban" style="--cc:${CCOL[c]}">${clogo(c, "lg")}<div><div class="cn">${esc(c === "cl" ? "Finais históricas" : COMPN[c])}</div><div class="tm">${esc(CDESC[c])} · ${plural(L.length, "jogo", "jogos")}</div></div></div>`;
   if(c === "cl"){
     html += `<div id="cLista" style="margin-top:10px"></div>`;
@@ -2926,7 +3303,7 @@ function viewTemp(id, top){
   top.ff = top.ff || "todas";
   const seasons = [...new Set(MATCHES.filter(m => m.c === c).map(m => m.s))].sort((a, b) => b - a);
   const my = state.user.team;
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="card"><button class="chead tbtn" data-comp="${c}" style="--cc:${CCOL[c]};text-align:left">${clogo(c)}<div><div class="cn">${esc(compName(c, s))} ${sLbl(c, s)}</div><div class="tm">${plural(L.length, "jogo", "jogos")} na base</div></div></button>
     ${ch ? `<div class="champ">${badge(ch.ch, "lg")}<div><div class="k">${Cap(campe(ch.ch))}</div><button class="nm tbtn" data-team="${ch.ch}">${esc(TEAMS[ch.ch].n)}</button>${ch.vi ? `<div class="vi">Vice: <button class="tlink" data-team="${ch.vi}">${esc(TEAMS[ch.vi].n)}</button></div>` : `<div class="vi">Venceu os dois turnos, sem final</div>`}</div></div>` : ""}
     </div>
@@ -2970,9 +3347,10 @@ function viewTime(id){
   const comps = COMPC.filter(([k]) => k === "todos" || all.some(m => m.c === k));
   const mine = state.user.team === id;
   const vistos = all.filter(m => state.logs[m.id]).length;
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="tban" style="--t1:${teamTint(T)}">${badge(id, "xl")}<div><div class="nm">${esc(T.n)}</div>${T.f ? `<div class="fl">${esc(T.f)}</div>` : ""}
-      <div class="rec"><span><b>${r.j}</b> jogos</span><span><b class="v">${r.v}</b> V</span><span><b>${r.e}</b> E</span><span><b class="d">${r.d}</b> D</span></div></div></div>
+</div></div>
+    <div class="nums trec"><div><b>${r.j}</b><span>${r.j === 1 ? "jogo" : "jogos"}</span></div><div><b class="v">${r.v}</b><span>${r.v === 1 ? "vitória" : "vitórias"}</span></div><div><b>${r.e}</b><span>${r.e === 1 ? "empate" : "empates"}</span></div><div><b class="d">${r.d}</b><span>${r.d === 1 ? "derrota" : "derrotas"}</span></div></div>
     <div class="tact">${T.k ? (state.user.sel === id ? `<span class="pill done">Sua seleção</span>` : `<button class="btn sm" id="setSel">Torcer ${paraT(id)} ${esc(T.n)}</button>`) : mine ? `<span class="pill done">Seu time</span>` : `<button class="btn sm" id="setFav">Torcer para o ${esc(T.n)}</button>`}${vistos ? `<span class="pill">Você registrou ${plural(vistos, "jogo", "jogos")}</span>` : ""}</div>`;
   /* títulos */
   const tits = new Map();
@@ -3088,6 +3466,8 @@ function drawMV(D){
   bindCommon(box);
   const a = $("#mvAll"); if(a) a.onclick = () => openTop({title: c.t, sub: `${L.length.toLocaleString("pt-BR")} no total`, ph: c.ph, list: L, row: c.row, name: c.name});
 }
+/* aba aberta no perfil */
+let pTab = "geral";
 function viewDiario(){
   if(!SEL_READY && !SEL_FAIL){ waitSel(); return; }
   const s = stats(), T = TEAMS[state.user.team];
@@ -3100,42 +3480,74 @@ function viewDiario(){
     ${u.bio ? `<p class="bio">${esc(u.bio)}</p>` : ""}
     <div class="pchips">${T ? `<button class="pc" data-team="${u.team}">${badge(u.team, "xs")}<span>${esc(T.n)}${esc(desde)}</span></button>` : ""}${S ? `<button class="pc" data-team="${u.sel}">${badge(u.sel, "xs")}<span>${esc(S.n)}</span></button>` : ""}${camOn() ? `<button type="button" class="pc cam" id="camChip" aria-label="Sócio Golbook: ver carteirinha">${CAM_ICO}<span>Sócio Golbook</span></button>` : ""}${u.socio ? `<span class="pc acc">Sócio-torcedor</span>` : ""}${u.idolo ? `<span class="pc">Ídolo: ${esc(u.idolo)}</span>` : ""}${u.estadio ? `<span class="pc">Casa: ${esc(u.estadio)}</span>` : ""}</div></div></div>`;
   const falta = faltaPerfil(u);
-  if(falta.length) html += `<button class="card complete" id="completa"><span><b>Complete seu perfil</b><span>Falta: ${esc(falta.join(", "))}.</span></span><i aria-hidden="true">›</i></button>`;
-  html += `<div class="nums n5"><div><b>${s.n}</b><span>${s.n === 1 ? "jogo" : "jogos"}</span></div><div><b>${s.vezes}</b><span>${s.vezes === 1 ? "vez assistida" : "vezes assistidas"}</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
-  if(s.pe !== null && T) html += `<p class="fine" style="margin-top:6px">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio, ao vivo.</p>`;
-  html += camHTML();
+  html += `<div class="nums n5 pnums"><div><b>${s.n}</b><span>${s.n === 1 ? "jogo" : "jogos"}</span></div><div><b>${s.vezes}</b><span>${s.vezes === 1 ? "vez assistida" : "vezes assistidas"}</span></div><div><b>${s.n ? fmt1(s.media) : "–"}</b><span>nota média</span></div><div><b>${s.est}</b><span>no estádio</span></div><div><b class="a">${s.pe === null ? "–" : s.pe + "%"}</b><span>pé-quente</span></div></div>`;
+  if(s.pe !== null && T) html += `<p class="fine pfine">Pé-quente: vitórias ${doT(state.user.team)} ${esc(T.n)} nos jogos em que você estava no estádio, ao vivo.</p>`;
   const cq = conquistas(s), got = cq.filter(x => x.ok).length;
-  html += `<h2>Conquistas <small>${got} de ${cq.length}</small></h2>` + TIERS.map(([t, nome, dif]) => {
-    const G = cq.filter(x => x.t === t).map((x, j) => [x, j]).sort((a, b) => (b[0].ok - a[0].ok) || (b[0].k / b[0].N - a[0].k / a[0].N) || a[1] - b[1]).map(x => x[0]);
-    return `<div class="tier t-${t}"><div class="th"><b>${nome}</b><span>${dif} · ${G.filter(x => x.ok).length} de ${G.length}</span></div><div class="hs mds">${G.map(medalHTML).join("")}</div></div>`;
-  }).join("");
-  html += `<h2>Quatro favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
+  const MVD = s.n ? mvData(s) : null;
+  const temJog = s.n && s.logs.some(l => escFile(l.m));
+  /* o perfil em quatro abas; a aba escolhida continua aberta quando a tela é redesenhada */
+  const PT = [["geral", "Geral"], ["diario", "Diário"], ["jog", "Jogadores"], ["trof", "Troféus"]];
+  if(!PT.some(x => x[0] === pTab)) pTab = "geral";
+  html += `<div id="ptAnc"></div><div class="ptabs" role="tablist" aria-label="Seu perfil">${PT.map(([k, n]) => `<button type="button" role="tab" id="pt-${k}" data-pt="${k}" aria-controls="pp-${k}" aria-selected="${k === pTab}" class="${k === pTab ? "on" : ""}">${n}</button>`).join("")}</div>`;
+  /* uma entrada por vez que você assistiu, pela data em que assistiu (ao vivo: a data do jogo) */
+  const E = []; s.logs.forEach(l => vzList(l, l.m).forEach(v => E.push([l, v, v.d || l.m.k])));
+  E.sort((a, b) => b[2].localeCompare(a[2]) || b[0].ts - a[0].ts || b[1].i - a[1].i);
+  /* Geral */
+  let G = "";
+  if(falta.length) G += `<button class="card complete" id="completa"><span><b>Complete seu perfil</b><span>Falta: ${esc(falta.join(", "))}.</span></span><i aria-hidden="true">›</i></button>`;
+  G += `<h2>Quatro favoritos</h2><div class="favs">` + state.favs.map((id, i) => {
     const m = id && M(id);
     return m ? `<button class="fav" data-fav="${i}" ${zAttr(m)} aria-label="Favorito ${i + 1}: ${esc(TEAMS[m.h].n)} ${m.gh} x ${m.ga} ${esc(TEAMS[m.a].n)}"><span class="fa">${favLogo(m)}<span class="cr">${badge(m.h, "sm")}${badge(m.a, "sm")}</span><span class="sc">${m.gh} x ${m.ga}</span></span><span class="fy">${m.date ? m.date.slice(0, 4) : m.s}</span></button>`
       : `<button class="fav empty-slot" data-fav="${i}" aria-label="Escolher favorito ${i + 1}">+</button>`;
   }).join("") + `</div>`;
-  if(s.n >= 3) html += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
+  if(E.length){
+    const ult = [], vis = new Set();
+    E.forEach(([l]) => { if(!vis.has(l.m.id) && ult.length < 3){ vis.add(l.m.id); ult.push(l.m); } });
+    G += `<h2>Últimos registros <button type="button" class="lnk" id="toDiario">Ver o diário</button></h2><div class="rows">${ult.map(m => matchRow(m)).join("")}</div>`;
+  }
+  if(s.n >= 3) G += `<h2>Suas notas</h2><div class="card">${bars(s.counts, 0)}</div>`;
   /* times, campeonatos e estádios que você mais viu: top 5 e a lista completa */
-  const MVD = s.n ? mvData(s) : null;
-  if(MVD) html += `<h2>Mais vistos</h2><div class="card mv"><div class="seg2 wide n3" id="mvT">${Object.entries(MVT).map(([k, c]) => `<button type="button" data-mv="${k}" class="${k === mvTab ? "on" : ""}" aria-pressed="${k === mvTab}">${c.n}</button>`).join("")}</div><div id="mvL"></div></div>`;
-  if(s.n && s.logs.some(l => escFile(l.m))) html += `<h2>Seus jogadores</h2><div id="jogS" class="card jog"><div class="selwait"><span class="spin" aria-hidden="true"></span>Juntando as escalações dos seus jogos…</div></div>`;
-  html += `<h2>Seu diário</h2>`;
-  if(!s.n){ html += `<div class="card empty">Nenhum jogo ainda. Abra uma partida em Início ou Explorar e toque numa nota.</div>`; }
+  if(MVD) G += `<h2>Mais vistos</h2><div class="card mv"><div class="seg2 wide n3" id="mvT">${Object.entries(MVT).map(([k, c]) => `<button type="button" data-mv="${k}" class="${k === mvTab ? "on" : ""}" aria-pressed="${k === mvTab}">${c.n}</button>`).join("")}</div><div id="mvL"></div></div>`;
+  if(camOn()) G += `<button type="button" class="camger" id="camGer">${CAM_ICO}<span><b>Sócio Golbook</b> · plano ${CAM_PLANOS[state.assin.plano].n.toLowerCase()}</span><i>Carteirinha</i></button>`;
+  G += `<div style="margin-top:28px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
+  /* Diário */
+  let D = "";
+  if(!s.n){ D += `<div class="card empty">Nenhum jogo ainda. Abra uma partida em Início ou Explorar e toque numa nota.</div>`; }
   else {
-    /* uma entrada por vez que você assistiu, pela data em que assistiu (ao vivo: a data do jogo) */
     let g = "";
-    const E = []; s.logs.forEach(l => vzList(l, l.m).forEach(v => E.push([l, v, v.d || l.m.k])));
-    html += E.sort((a, b) => b[2].localeCompare(a[2]) || b[0].ts - a[0].ts || b[1].i - a[1].i).map(([l, v]) => {
+    D += E.map(([l, v]) => {
       const k = v.t === "reprise" ? `${MESL[+v.d.slice(5, 7) - 1]} de ${v.d.slice(0, 4)}` : monthGroup(l.m); let h = "";
       if(k !== g){ g = k; h = `<div class="group">${esc(Cap(k))}</div>`; }
-      return h + `<div style="margin-bottom:12px">${entryCard(l, true, v)}</div>`;
+      return h + `<div class="entw">${entryCard(l, true, v)}</div>`;
     }).join("");
   }
-  if(camOn()) html += `<button type="button" class="camger" id="camGer">${CAM_ICO}<span><b>Sócio Golbook</b> · plano ${CAM_PLANOS[state.assin.plano].n.toLowerCase()}</span><i>Carteirinha</i></button>`;
-  html += `<div style="margin-top:22px"><button class="btn ghost block" id="reset">Recomeçar protótipo</button></div>`;
+  /* Jogadores */
+  const J = temJog ? `<div id="jogS" class="card jog"><div class="selwait"><span class="spin" aria-hidden="true"></span>Juntando as escalações dos seus jogos…</div></div>`
+    : `<div class="card empty">${s.n ? "Os jogos do seu diário ainda não têm escalação na base." : "Os jogadores aparecem aqui quando você registrar jogos com escalação."}</div>`;
+  /* Troféus */
+  const TR = camHTML() + `<h2>Conquistas <small>${got} de ${cq.length}</small></h2>` + TIERS.map(([t, nome, dif]) => {
+    const G2 = cq.filter(x => x.t === t).map((x, j) => [x, j]).sort((a, b) => (b[0].ok - a[0].ok) || (b[0].k / b[0].N - a[0].k / a[0].N) || a[1] - b[1]).map(x => x[0]);
+    return `<div class="tier t-${t}"><div class="th"><b>${nome}</b><span>${dif} · ${G2.filter(x => x.ok).length} de ${G2.length}</span></div><div class="hs mds">${G2.map(medalHTML).join("")}</div></div>`;
+  }).join("");
+  html += [["geral", G], ["diario", D], ["jog", J], ["trof", TR]].map(([k, x]) => `<section class="ppan" id="pp-${k}" role="tabpanel" aria-labelledby="pt-${k}" data-pp="${k}"${k === pTab ? "" : " hidden"}>${x}</section>`).join("");
   $("#view").innerHTML = html;
   bindCommon();
   $("#edProf").onclick = () => renderOnb(true);
+  /* abas: troca sem redesenhar; se a página já desceu, volta para o começo da aba */
+  const ptSet = x => {
+    const anc = $("#ptAnc"), hh = $("header.top").offsetHeight, y = anc ? Math.round(anc.getBoundingClientRect().top + window.scrollY - hh) : 0;
+    pTab = x;
+    $$(".ptabs [data-pt]").forEach(b => { const on = b.dataset.pt === x; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    $$(".ppan").forEach(p => p.hidden = p.dataset.pp !== x);
+    if(window.scrollY > y) window.scrollTo(0, y);
+  };
+  $$(".ptabs [data-pt]").forEach(b => { b.tabIndex = b.dataset.pt === pTab ? 0 : -1; b.onclick = () => ptSet(b.dataset.pt); });
+  $(".ptabs").onkeydown = e => {
+    const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(!d) return;
+    const B = [...$$(".ptabs [data-pt]")], n = B[(B.findIndex(b => b.dataset.pt === pTab) + d + B.length) % B.length];
+    ptSet(n.dataset.pt); n.focus(); e.preventDefault();
+  };
+  const tdi = $("#toDiario"); if(tdi) tdi.onclick = () => ptSet("diario");
   bindCam();
   if(MVD){
     drawMV(MVD);
@@ -3170,7 +3582,7 @@ function viewLista(id){
   if(!SEL_READY && !SEL_FAIL && l.items.some(x => !MI.has(x))){ waitSel(); return; }
   const ms = l.items.map(M).filter(Boolean);
   const vistos = ms.filter(m => state.logs[m.id]).length;
-  let html = `<button class="back" id="back">‹ Voltar</button>
+  let html = `<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Voltar</button>
     <div class="card"><div class="stk" style="margin-bottom:12px">${crestStack(l.items)}</div><div class="lt" style="font-size:22px;line-height:1.15">${esc(l.name)}</div>
     <div class="lm" style="margin-top:6px">${l.mine ? "Sua lista" : "por @" + esc(l.who)} · ${plural(ms.length, "jogo", "jogos")} · você registrou ${vistos}</div>
     ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}</div><div class="rows" style="margin-top:12px">`;
@@ -3594,7 +4006,7 @@ function drawCrest(ctx, t, x, y, s, img){
     const r = s / 2 - 6, ink = T.c1 === T.c2 ? "#f3f4f6" : T.c2;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = T.c1; ctx.fill();
     ctx.lineWidth = 9; ctx.strokeStyle = ink; ctx.stroke();
-    ctx.fillStyle = ink; ctx.font = `900 54px "Sofia Sans Condensed", system-ui, sans-serif`;
+    ctx.fillStyle = ink; ctx.font = `semi-expanded 800 50px "Archivo", system-ui, sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(T.s, x, y + 3);
   }
   ctx.restore();
@@ -3604,12 +4016,12 @@ async function renderCard(id, themeKey, opt){
   const themes = cardThemes(m);
   const th = themes.find(t => t.k === themeKey) || themes[0];
   const [ih, ia, il] = await Promise.all([crestImg(m.h), crestImg(m.a), logoImg(logoC(m))]);
-  try{ await Promise.all([document.fonts.load('800 72px "Sofia Sans Condensed"'), document.fonts.load('900 72px "Sofia Sans Condensed"'), document.fonts.load('700 44px "Sofia Sans Condensed"'), document.fonts.load('600 40px "Sofia Sans"'), document.fonts.load('700 40px "Sofia Sans"'), document.fonts.load('italic 500 50px "Sofia Sans"')]); }catch(e){}
+  try{ await Promise.all([document.fonts.load('semi-expanded 800 72px "Archivo"'), document.fonts.load('semi-expanded 700 44px "Archivo"'), document.fonts.load('500 40px "Geist"'), document.fonts.load('600 40px "Geist"'), document.fonts.load('700 40px "Geist"')]); }catch(e){}
   const W = 1080, H = 1920;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
-  const F = (w, s) => `${w} ${s}px "Sofia Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif`;
-  const FD = (w, s) => `${w} ${s}px "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif`;
+  const F = (w, s) => `${w} ${s}px "Geist", system-ui, -apple-system, Segoe UI, Roboto, sans-serif`;
+  const FD = (w, s) => `semi-expanded ${w} ${s}px "Archivo", system-ui, -apple-system, sans-serif`;
   const sp = v => { if("letterSpacing" in ctx) ctx.letterSpacing = v; };
   const fit = (txt, w0, max, min, wgt, fam) => { let s = max; do { ctx.font = (fam || F)(wgt, s); s -= 2; } while(ctx.measureText(txt).width > w0 && s > min); };
 
@@ -3622,9 +4034,7 @@ async function renderCard(id, themeKey, opt){
     ctx.fillStyle = "rgba(255,255,255,.035)"; for(let y = 0; y < H; y += 160) ctx.fillRect(0, y, W, 80);
     ctx.strokeStyle = "rgba(255,255,255,.09)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(W / 2, H / 2, 230, 0, Math.PI * 2); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
   } else if(th.team){
-    ctx.save(); ctx.globalAlpha = .08; ctx.fillStyle = th.sc; for(let x = 35; x < W; x += 150) ctx.fillRect(x, 0, 75, H); ctx.restore();
-  } else {
-    ctx.save(); ctx.globalAlpha = .06; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 28; for(let x = -H; x < W; x += 120){ ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + H, 0); ctx.stroke(); } ctx.restore();
+    const gl = ctx.createRadialGradient(W, 0, 0, W, 0, 1100); gl.addColorStop(0, "rgba(255,255,255,.10)"); gl.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
   }
   /* marca d'água: escudo do time ou logo do campeonato */
   const wm = th.team ? (th.team === m.h ? ih : ia) : th.comp ? il : null, wmFlag = !!(th.team && TEAMS[th.team] && TEAMS[th.team].k);
@@ -3641,7 +4051,7 @@ async function renderCard(id, themeKey, opt){
 
   /* planeja o miolo do ingresso para saber a altura dele */
   const X0 = 110, X1 = 970, R = 34, NR = 36, TW = X1 - X0, STUB = 360;
-  const paper = "#f6f2e7", ink = "#16211b", muted = "#6c736b";
+  const paper = "#f7f4ec", ink = "#151412", muted = "#6f6a61";
   const st = (m.stadium || "").split(",")[0];
   ctx.font = F(700, 30);
   /* "Eu estava lá" só se você viu ao vivo no estádio; se a última vez foi reprise, "Revi esse jogo" */
@@ -3654,7 +4064,7 @@ async function renderCard(id, themeKey, opt){
   ctx.font = F(700, 32); const mk = marks.length ? wrap(ctx, marks.join("  ·  "), 780).slice(0, 2) : [];
   let hb = (twoRows ? 74 : 0) + 86 + (mk.length ? mk.length * 46 + 22 : 0);
   const craqueH = l.craque ? 72 : 0, MAXB = 460;
-  ctx.font = F("italic 500", 44);
+  ctx.font = F(500, 44);
   let ql = l.txt ? wrap(ctx, `“${l.txt}”`, 780) : [];
   const qn = Math.max(0, Math.min(6, ql.length, Math.floor((MAXB - hb - craqueH) / 58)));
   if(ql.length > qn && qn) ql = ql.slice(0, qn), ql[qn - 1] = ql[qn - 1].replace(/\s*\S*$/, "") + "…”"; else ql = ql.slice(0, qn);
@@ -3666,17 +4076,19 @@ async function renderCard(id, themeKey, opt){
 
   /* topo */
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  ctx.font = FD(800, 78); let lx = 110;
+  ctx.font = FD(800, 84); let lx = 110; sp("-3px");
   ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 16;
-  [["G", "#f6f7f2"], ["O", "#ffd84a"], ["LBOOK", "#f6f7f2"]].forEach(([t, cc]) => { ctx.fillStyle = cc; ctx.fillText(t, lx, T - 70); lx += ctx.measureText(t).width + 4; });
+  ctx.fillStyle = "#f5f2eb"; ctx.fillText("g", lx, T - 70); lx += ctx.measureText("g").width + 4;
+  const bd = 42; ctx.fillStyle = "#ffd84a"; ctx.beginPath(); ctx.arc(lx + bd / 2, T - 70 - bd / 2 - 1, bd / 2, 0, Math.PI * 2); ctx.fill(); lx += bd + 4;
+  ctx.fillStyle = "#f5f2eb"; ctx.fillText("lbook", lx, T - 70); sp("0px");
   if(opt && opt.selo){
     /* selo da lembrança: "1 ano atrás" */
-    const st = opt.selo.toUpperCase(); ctx.font = F(800, 30); sp("3px");
+    const st = opt.selo.charAt(0).toUpperCase() + opt.selo.slice(1); ctx.font = F(700, 32); sp("0px");
     const pw = Math.ceil(ctx.measureText(st).width) + 60, ph = 62, px = 970 - pw, py = T - 128;
     ctx.fillStyle = "#ffd84a"; ctx.beginPath(); ctx.moveTo(px + 31, py); ctx.arcTo(px + pw, py, px + pw, py + ph, 31); ctx.arcTo(px + pw, py + ph, px, py + ph, 31); ctx.arcTo(px, py + ph, px, py, 31); ctx.arcTo(px, py, px + pw, py, 31); ctx.closePath(); ctx.fill();
     ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
-    ctx.textAlign = "center"; ctx.fillStyle = "#16211b"; ctx.fillText(st, px + pw / 2, py + 42); sp("0px");
-  } else { ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MEU INGRESSO", 970, T - 80); sp("0px"); }
+    ctx.textAlign = "center"; ctx.fillStyle = "#151412"; ctx.fillText(st, px + pw / 2, py + 42); sp("0px");
+  } else { ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = F(600, 32); ctx.fillText("Meu ingresso", 970, T - 80); }
   ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
 
   /* o ingresso */
@@ -3713,14 +4125,11 @@ async function renderCard(id, themeKey, opt){
   const CY = T + 342;
   drawCrest(ctx, m.h, 262, CY, 176, ih); drawCrest(ctx, m.a, 818, CY, 176, ia);
   const tile = (v, x) => {
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
-    ctx.fillStyle = "#18241d"; ctx.beginPath(); ctx.roundRect(x, CY - 84, 116, 168, 16); ctx.fill(); ctx.restore();
-    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.roundRect(x, CY - 84, 116, 84, [16, 16, 0, 0]); ctx.fill();
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
-    fit(String(v), 100, 132, 70, 800, FD); ctx.fillText(String(v), x + 58, CY + 8);
-    ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(x, CY - 2, 116, 4);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = ink; sp("-4px");
+    fit(String(v), 120, 150, 80, 800, FD); ctx.fillText(String(v), x + 58, CY + 6); sp("0px");
   };
-  tile(m.gh, 540 - 22 - 116); tile(m.ga, 540 + 22);
+  tile(m.gh, 540 - 30 - 116); tile(m.ga, 540 + 30);
+  ctx.fillStyle = "rgba(21,20,18,.28)"; ctx.beginPath(); ctx.roundRect(540 - 16, CY - 3, 32, 6, 3); ctx.fill();
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center"; ctx.fillStyle = ink;
   [[m.h, 262], [m.a, 818]].forEach(([tm, x]) => { fit(TEAMS[tm].n, 290, 40, 24, 700); ctx.fillText(TEAMS[tm].n, x, T + 492); });
@@ -3746,17 +4155,17 @@ async function renderCard(id, themeKey, opt){
     mk.forEach(s => { ctx.fillText(s, 150, y); y += 46; });
     y += 22;
   }
-  if(ql.length){ ctx.fillStyle = ink; ctx.font = F("italic 500", 44); ql.forEach(s => { ctx.fillText(s, 150, y + 6); y += 58; }); }
+  if(ql.length){ ctx.fillStyle = ink; ctx.font = F(500, 44); ql.forEach(s => { ctx.fillText(s, 150, y + 6); y += 58; }); }
   if(l.craque){ ctx.fillStyle = muted; ctx.font = F(600, 32); ctx.fillText(`Craque do jogo: ${l.craque}`, 150, y + 24); }
 
   /* canhoto: a nota */
-  ctx.textAlign = "left"; ctx.fillStyle = sink; ctx.globalAlpha = .75; ctx.font = F(700, 28); sp("6px"); ctx.fillText("MINHA NOTA", 150, YP + 76); sp("0px"); ctx.globalAlpha = 1;
+  ctx.textAlign = "left"; ctx.fillStyle = sink; ctx.globalAlpha = .75; ctx.font = F(600, 32); ctx.fillText("Minha nota", 150, YP + 76); ctx.globalAlpha = 1;
   const nInt = String(Math.floor(l.nota)), nHalf = isHalf(l.nota);
   ctx.font = FD(800, 250); ctx.fillText(nInt, 138, YP + 298);
   let nw = ctx.measureText(nInt).width;
   if(nHalf){ ctx.font = FD(800, 140); ctx.fillText(",5", 138 + nw, YP + 298); nw += ctx.measureText(",5").width; }
   ctx.globalAlpha = .55; ctx.font = FD(800, 90); ctx.fillText("/10", 150 + nw, YP + 298); ctx.globalAlpha = 1;
-  ctx.textAlign = "right"; fit(notaL(l.nota), 380, 70, 40, 800, FD); ctx.fillText(notaL(l.nota).toUpperCase(), 930, YP + 162);
+  ctx.textAlign = "right"; fit(notaL(l.nota), 380, 70, 40, 800, FD); ctx.fillText(notaL(l.nota), 930, YP + 162);
   for(let i = 0; i < 10; i++){
     const x = 566 + i * 37, full = i < Math.floor(l.nota);
     ctx.globalAlpha = full ? 1 : .22; ctx.fillStyle = sink; ctx.beginPath(); ctx.roundRect(x, YP + 192, 31, 20, 10); ctx.fill();
@@ -3976,7 +4385,7 @@ function carteira(){
   const cor = T || S, c1 = cor ? teamTint(cor) : "#2d5641";
   return `<div class="carte" style="--cc:${c1}" role="img" aria-label="Carteirinha de Sócio Golbook de ${esc(nomeOuArroba(u))}, número ${numSocio()}">
     <div class="ct-brilho" aria-hidden="true"></div>
-    <div class="ct-top"><span class="ct-logo">GOL<b>BOOK</b></span><span class="ct-tipo">${CAM_ICO}Sócio</span></div>
+    <div class="ct-top"><span class="ct-logo logo" role="img" aria-label="Golbook">g<b aria-hidden="true"></b>lbook</span><span class="ct-tipo">${CAM_ICO}Sócio</span></div>
     <div class="ct-mid">${avatar(u, "lg")}<div class="ct-nome"><b>${esc(nomeOuArroba(u))}</b>${nomeDe(u) ? `<span>@${esc(u.name)}</span>` : ""}</div></div>
     <div class="ct-bot"><div><small>Nº de sócio</small><b>${numSocio()}</b></div><div><small>Desde</small><b>${mesAnoTs(a.desde || Date.now())}</b></div><div><small>Plano</small><b>${CAM_PLANOS[a.plano] ? CAM_PLANOS[a.plano].n : "Anual"}</b></div>
       <span class="ct-esc">${meusTimes().map(id => badge(id, "sm")).join("")}</span></div>
